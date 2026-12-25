@@ -1,0 +1,191 @@
+[
+  {
+    "name": "bg-ch1-math",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第一章「数学本」整页纸样预览（纸底/版式线/装订/地板/页眉贴纸）",
+    "inline": "仅参考 / 或整张 PNG 作静态背景预览；游戏内必须按规范程序化绘制并随屏幕高度 H 自适应"
+  },
+  {
+    "name": "bg-ch2-grid",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第二章「方格本」整页纸样预览（纸底/版式线/装订/地板/页眉贴纸）",
+    "inline": "仅参考 / 或整张 PNG 作静态背景预览；游戏内必须按规范程序化绘制并随屏幕高度 H 自适应"
+  },
+  {
+    "name": "bg-ch3-essay",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第三章「作文本」整页纸样预览（纸底/版式线/装订/地板/页眉贴纸）",
+    "inline": "仅参考 / 或整张 PNG 作静态背景预览；游戏内必须按规范程序化绘制并随屏幕高度 H 自适应"
+  },
+  {
+    "name": "scene-ch1-math",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第一章「数学本」整屏场景样张（含占位角色/球、篮架、障碍、HUD 页眉、公式卡）",
+    "inline": "仅评审参考；角色与球为现有造型占位，待角色美术阶段替换"
+  },
+  {
+    "name": "scene-ch2-grid",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第二章「方格本」整屏场景样张（含占位角色/球、篮架、障碍、HUD 页眉、公式卡）",
+    "inline": "仅评审参考；角色与球为现有造型占位，待角色美术阶段替换"
+  },
+  {
+    "name": "scene-ch3-essay",
+    "w": 600,
+    "h": 1000,
+    "png": true,
+    "bg": null,
+    "use": "第三章「作文本」整屏场景样张（含占位角色/球、篮架、障碍、HUD 页眉、公式卡）",
+    "inline": "仅评审参考；角色与球为现有造型占位，待角色美术阶段替换"
+  },
+  {
+    "name": "card-win-ch1",
+    "w": 444,
+    "h": 408,
+    "png": true,
+    "bg": null,
+    "use": "第一章「数学本」过关弹窗「进啦!」纸卡（412×376 卡片 + 16px 透明留白给投影/胶带）",
+    "inline": "仅参考：按 ART_GUIDE_SCENE.md §3 参数在 drawPaperCard / drawWinCard 中程序化实现"
+  },
+  {
+    "name": "card-win-ch2",
+    "w": 444,
+    "h": 408,
+    "png": true,
+    "bg": null,
+    "use": "第二章「方格本」过关弹窗「进啦!」纸卡（412×376 卡片 + 16px 透明留白给投影/胶带）",
+    "inline": "仅参考：按 ART_GUIDE_SCENE.md §3 参数在 drawPaperCard / drawWinCard 中程序化实现"
+  },
+  {
+    "name": "card-win-ch3",
+    "w": 444,
+    "h": 408,
+    "png": true,
+    "bg": null,
+    "use": "第三章「作文本」过关弹窗「进啦!」纸卡（412×376 卡片 + 16px 透明留白给投影/胶带）",
+    "inline": "仅参考：按 ART_GUIDE_SCENE.md §3 参数在 drawPaperCard / drawWinCard 中程序化实现"
+  },
+  {
+    "name": "card-levels",
+    "w": 520,
+    "h": 548,
+    "png": true,
+    "bg": null,
+    "use": "选关弹窗「选择笔记本」纸卡（486×512 卡片 + 17/16px 透明留白；9 格：3 章按行分组，第 9 格为「待续」占位）",
+    "inline": "仅参考：按 ART_GUIDE_SCENE.md §4 参数在 levelsModalLayout / drawLevelsCard 中程序化实现"
+  },
+  {
+    "name": "level-cells",
+    "w": 606,
+    "h": 150,
+    "png": true,
+    "bg": null,
+    "use": "选关卡片 4 种状态对照：已通关★★★（+优章）/ 已通关★★ / 当前关（章色内框+继续旗）/ 未解锁",
+    "inline": "仅参考：状态参数见 §4.3，绘制入口 drawLevelsCard 的 cell 循环"
+  },
+  {
+    "name": "banner-ch1",
+    "w": 380,
+    "h": 120,
+    "png": true,
+    "bg": null,
+    "use": "第一章「数学本」新章节贴纸横幅（380×120，用于章节切换动画居中弹出）",
+    "inline": "仅参考：按 §6 参数在 drawChapterTurn 中程序化绘制（文字与底色取自 CHAPTERS）"
+  },
+  {
+    "name": "banner-ch2",
+    "w": 380,
+    "h": 120,
+    "png": true,
+    "bg": null,
+    "use": "第二章「方格本」新章节贴纸横幅（380×120，用于章节切换动画居中弹出）",
+    "inline": "仅参考：按 §6 参数在 drawChapterTurn 中程序化绘制（文字与底色取自 CHAPTERS）"
+  },
+  {
+    "name": "banner-ch3",
+    "w": 380,
+    "h": 120,
+    "png": true,
+    "bg": null,
+    "use": "第三章「作文本」新章节贴纸横幅（380×120，用于章节切换动画居中弹出）",
+    "inline": "仅参考：按 §6 参数在 drawChapterTurn 中程序化绘制（文字与底色取自 CHAPTERS）"
+  },
+  {
+    "name": "title-logo",
+    "w": 640,
+    "h": 280,
+    "png": true,
+    "bg": null,
+    "use": "标题 Logo「手绘投篮 · 笔记本大作战」（640×280，透明底）",
+    "inline": "推荐内联 SVG（<img> 或 data URI）：用作分享封面 / 加载页 / README 头图；游戏内无标题页，可不加"
+  },
+  {
+    "name": "stickers-ch1",
+    "w": 520,
+    "h": 320,
+    "png": true,
+    "bg": null,
+    "use": "数学本贴纸合辑：纸飞机、云、星星贴纸、算式涂鸦、纸胶带、折角（520×320 合辑，可整体参考或按坐标裁切单个贴纸）",
+    "inline": "仅参考：页眉装饰按 §2.6 坐标预渲染进 bgCanvas；不逐帧绘制"
+  },
+  {
+    "name": "stickers-ch2",
+    "w": 520,
+    "h": 320,
+    "png": true,
+    "bg": null,
+    "use": "方格本贴纸合辑：直尺、三角尺、云、便利贴 πr²、折线图、纸胶带、小芽（520×320 合辑，可整体参考或按坐标裁切单个贴纸）",
+    "inline": "仅参考：页眉装饰按 §2.6 坐标预渲染进 bgCanvas；不逐帧绘制"
+  },
+  {
+    "name": "stickers-ch3",
+    "w": 520,
+    "h": 320,
+    "png": true,
+    "bg": null,
+    "use": "作文本贴纸合辑：红印章「优」、纸鹤、竖排字、墨点、叶枝、格纹胶带、田字格「文」（520×320 合辑，可整体参考或按坐标裁切单个贴纸）",
+    "inline": "仅参考：页眉装饰按 §2.6 坐标预渲染进 bgCanvas；不逐帧绘制"
+  },
+  {
+    "name": "hud-header",
+    "w": 600,
+    "h": 300,
+    "png": true,
+    "bg": null,
+    "use": "HUD 页眉三章对照（每行 100px：数学本 · 2 / 方格本 · 4 / 作文本 · 7），含标题高亮、8 点进度、四圆按钮",
+    "inline": "仅参考：按 §5 参数在 drawHudIcon / drawHUD 中实现"
+  },
+  {
+    "name": "formula-card",
+    "w": 520,
+    "h": 180,
+    "png": true,
+    "bg": null,
+    "use": "公式草稿卡升级样例（286×128 卡片；章节胶带 + 标题高亮 + 空行补 g 常量小字）",
+    "inline": "仅参考：按 §5.4 参数改 drawFormula"
+  },
+  {
+    "name": "chapter-transition",
+    "w": 840,
+    "h": 470,
+    "png": true,
+    "bg": null,
+    "use": "章节切换分镜（翻页卷起 → 贴纸弹出 → 贴纸收起），3 帧 240×400 缩略页",
+    "inline": "仅参考：动画实现要点见 §6，状态字段 S.chapterTurn"
+  }
+]

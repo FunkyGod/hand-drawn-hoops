@@ -1,0 +1,2434 @@
+{
+ "style": "v2 精致治愈系校园插画 · 场景/UI/三章主题资产包（干净造型 + 渐变 + 光影 + 材质 + 统一左上暖光 + 前后景深）",
+ "pack": "scene/UI/chapters（三章背景分层 + 场景元素 + UI 控件词表 + 标题分层 + 全通关奖状）",
+ "generated": "2026-12-24 18:08:17",
+ "basePath": "art/v2/",
+ "count": 113,
+ "totalKB": 1534.3,
+ "maxKB": 126.6,
+ "budget": {
+  "chapterSceneKB": 743.5,
+  "chapterSceneLimitKB": 1024,
+  "uiKB": 441.1,
+  "titleEndingKB": 349.7,
+  "note": "三章背景+场景元素合计 743.5KB ≤1.0MB 预算；全部 113 项合计 ~1.5MB（内联 base64 后约 2.0MB，需按 VA 只选实际用到的 P0 项）。单张背景硬上限 ≤260KB；实测最大为 bg_ch3_fg 126.6KB。"
+ },
+ "canvas": {
+  "logicalW": 600,
+  "logicalH": 1000,
+  "sourceScale": 1.5,
+  "note": "背景/地板/证书 1.5x 导出（900×1500）；UI/篮架/方块/墙 2x 导出；均满足 DPR2 放大倍率 R≤1.5（背景）与 ≤1.25（图标/角色/道具，按建议显示尺寸）。"
+ },
+ "palette": {
+  "ink": "#2A2F45",
+  "inkLight": "#3D4566",
+  "inkDeep": "#1B2033",
+  "paper": "#FBF3E2",
+  "paperLight": "#FFF9EC",
+  "paperDeep": "#EADCC0",
+  "paperDark": "#D5BF97",
+  "sun": "#FFC83D",
+  "sunLight": "#FFE08A",
+  "sunHi": "#FFF3C2",
+  "sunDeep": "#E8962E",
+  "coral": "#FF6B4A",
+  "coralLight": "#FF9A7A",
+  "coralDeep": "#E0502F",
+  "coralDark": "#B8381F",
+  "sky": "#6FA8E8",
+  "skyLight": "#A9D2F5",
+  "skyDeep": "#3D77BE",
+  "leaf": "#6DBE6A",
+  "leafLight": "#B7E59A",
+  "leafDeep": "#3C8A52",
+  "mint": "#63C7B2",
+  "mintLight": "#A6E6D6",
+  "mintDeep": "#2F9683",
+  "wood": "#D9945C",
+  "woodLight": "#F3C08B",
+  "woodDeep": "#9C5E33",
+  "brass": "#F6C453",
+  "brassLight": "#FFEAAE",
+  "brassDeep": "#B57A22",
+  "plum": "#4A3B63",
+  "plumDeep": "#2C2340",
+  "chapterMathAccent": "#4A7FC0",
+  "chapterArtAccent": "#2F8F86",
+  "chapterNatureAccent": "#C9573F",
+  "chapterMathPaper": "#FBF3E2",
+  "chapterArtPaper": "#EEF7EC",
+  "chapterNaturePaper": "#FBF1DC"
+ },
+ "light": "主光统一来自左上暖光（暖黄高光 #FFF3C2/#FFFFFF，光照方向约 -35°）；右下环境影偏梅子紫 #4A3B63 / 深棕；贴地物体带接触阴影，悬空方块/球带外扩软影；三章光源方向一致，仅色温不同（数学=清晨暖阳、美术=午后蜜桃/薄荷、自然=黄昏琥珀）。",
+ "notes": "所有素材 WebP（q76–88，method 6，alpha 92），透明 UI/元素为 RGBA，背景/地板/证书为 RGB；file 相对 art/v2/；w/h 物理像素；logicalW/logicalH 为 W=600 逻辑像素；anchor 为逻辑坐标（原点素材左上角）；nineSlice ltrb_px 为源图像素；sizeKB 为 WebP 文件大小。内联前建议按 VA 只选 P0；iOS Safari 14+ 若 WebP 解码异常由开发 A 降级 PNG/矢量兜底。",
+ "assetGroups": {
+  "chapterBackgrounds": "3 章 × (base + fg) = 6：bg_ch1/2/3_base + bg_ch1/2/3_fg（逻辑 600×1000，1.5x）",
+  "floors": "3 章地板/桌面层 el_floor_1/2/3（600×78 逻辑，横向铺满）",
+  "hoops": "三章篮架 top + pole（几何一致、配色/徽章变化）+ 通用呼吸光环 el_hoop_glow",
+  "walls": "三章静态墙 el_wall_static_* + 移动墙 el_wall_move_*（金色描边/箭头/高光）+ 滑轨 el_rail_*（三章各 240×480/600×64 源）",
+  "blocks": "三章悬空方块 el_block_1/2/3（180×150 逻辑，9-slice）",
+  "fansWind": "el_fan_2/3_right|left + 纯扇叶 el_fan_blades_2/3 + 风带流线 el_wind_ribbon_right/left（可平铺）",
+  "decor": "el_paperplane、el_leaf_gold",
+  "title": "title_bg + title_fg + title_logo + title_mascot + title_books + ui_btn_start",
+  "ending": "ending_cert + ui_card_fullclear/ui_panel_gold + ui_medal_graduation + ui_ribbon_gold + ui_seal_math/art/nature",
+  "buttons": "主按钮三态、次按钮三态、文字按钮三态、开始按钮、关闭按钮两态（ui_btn_*）",
+  "panels": "纸卡 ui_panel_paper、亚克力 ui_panel_acrylic、木牌 ui_panel_wood、金边 ui_panel_gold/ui_card_fullclear",
+  "tabsCardsBadges": "章节标签三态、关卡卡四态、锁/完美/新纪录徽章、已通关印章、评星两态",
+  "hud": "圆按钮底座三态 + 6 图标（levels/formula_on/off/sound_on/off/restart）+ 公式卡底板 + 力度条底框/填充",
+  "cardsIcons": "章节横幅三章、4 张机制说明卡图标、3 张引导图示、引导气泡/尾巴/手指、三本笔记图标、3 枚章节印章、毕业章"
+ },
+ "vaAliasHints": {
+  "bg.math": "bg_ch1_base（叠加 bg_ch1_fg 作前景/视差层）",
+  "bg.art": "bg_ch2_base（叠加 bg_ch2_fg）",
+  "bg.nature": "bg_ch3_base（叠加 bg_ch3_fg）",
+  "bg.title": "title_bg（叠加 title_fg）",
+  "title.logo": "title_logo",
+  "title.books": "title_books（可选，title_bg 已含书本）",
+  "panel.win": "ui_panel_paper（可加 ui_tape_coral + ui_ribbon_coral + ui_stamp_cleared）",
+  "panel.levels": "ui_panel_paper（配合 ui_tab_* + ui_level_card_* + ui_badge_*）",
+  "panel.tutorial": "ui_panel_paper（配合 ui_guide_hold/pull/shoot）",
+  "panel.tip": "ui_panel_acrylic（配合 ui_tip_wind/wallMove/hoopMove/block）",
+  "panel.reset": "ui_panel_wood",
+  "panel.fullclear": "ui_panel_gold 或 ui_card_fullclear（两者相同）",
+  "btn.yellow": "ui_btn_primary_normal/press/disabled（9-slice）",
+  "btn.paper": "ui_btn_secondary_normal/press/disabled（9-slice）",
+  "hud.btn.normal": "ui_hud_btn_normal + 对应 ui_icon_*",
+  "hoop.top.math": "el_hoop_top",
+  "hoop.pole.math": "el_hoop_pole",
+  "obstacles.staticWall.math": "el_wall_static_1",
+  "obstacles.movingWall.math": "el_wall_move_1",
+  "stackLayers": "游戏背景建议：base（缓存）→ fg（视差/光效，α 0→1）→ floor（底部）→ 静态墙/方块/轨道 → 移动墙/风扇/风带(α≤.35) → 篮架 top+pole → 球/星/预测线 → 角色 → HUD/公式卡/弹窗"
+ },
+ "assets": {
+  "bg_ch1_base": {
+   "file": "assets_scene/bg_ch1_base.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；游戏内 cover 铺满 600×H（安全区留白见 ART_DIRECTION_SCENE）"
+   },
+   "priority": "P0",
+   "sizeKB": 20.2,
+   "usage": "第1章数学本背景 base（低对比横线纸 + 顶部木桌沿 + 盆栽/便签/尺笔 + 底部书本与文具）；逻辑 600×1000（1.5x，DPR2 下 R=1.33≤1.5）。按 theme+H+dpr 离屏缓存；左/右/底部边缘装饰，中央玩法区保持低对比。",
+   "vaKey": "bg.math",
+   "theme": "math"
+  },
+  "bg_ch1_fg": {
+   "file": "assets_scene/bg_ch1_fg.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "与 base 同画布对齐；视差层最大位移建议 8–14 逻辑px"
+   },
+   "priority": "P0",
+   "sizeKB": 108.1,
+   "usage": "第1章 数学课/数学本：暖阳教室书桌 + 横线本 + 文具 的前景光影叠加层（透明底 RGBA）：左上暖光斜束/浮尘 bokeh/纸屑或叶片；α 由程序按 0→1 淡入（入场窗光感谢 260–460ms），视差仅平移 ±6–12 逻辑px，不遮球/筐/星。",
+   "vaKey": "bg.math.fg",
+   "theme": "math"
+  },
+  "bg_ch2_base": {
+   "file": "assets_scene/bg_ch2_base.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；游戏内 cover 铺满 600×H（安全区留白见 ART_DIRECTION_SCENE）"
+   },
+   "priority": "P0",
+   "sizeKB": 27.9,
+   "usage": "第2章美术本背景 base（低对比方格纸 + 木桌沿/彩旗 + 笔筒画架/调色盘/水彩盘 + 色卡）；逻辑 600×1000（1.5x，DPR2 下 R=1.33≤1.5）。按 theme+H+dpr 离屏缓存；左/右/底部边缘装饰，中央玩法区保持低对比。",
+   "vaKey": "bg.art",
+   "theme": "art"
+  },
+  "bg_ch2_fg": {
+   "file": "assets_scene/bg_ch2_fg.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "与 base 同画布对齐；视差层最大位移建议 8–14 逻辑px"
+   },
+   "priority": "P0",
+   "sizeKB": 115.9,
+   "usage": "第2章 美术课/美术本：午后教室方格画纸 + 画具/水彩 的前景光影叠加层（透明底 RGBA）：左上暖光斜束/浮尘 bokeh/纸屑或叶片；α 由程序按 0→1 淡入（入场窗光感谢 260–460ms），视差仅平移 ±6–12 逻辑px，不遮球/筐/星。",
+   "vaKey": "bg.art.fg",
+   "theme": "art"
+  },
+  "bg_ch3_base": {
+   "file": "assets_scene/bg_ch3_base.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；游戏内 cover 铺满 600×H（安全区留白见 ART_DIRECTION_SCENE）"
+   },
+   "priority": "P0",
+   "sizeKB": 34.8,
+   "usage": "第3章自然本背景 base（低对比田字格 + 木桌沿/风铃 + 标本瓶搁板/压花 + 绿植与标本信封）；逻辑 600×1000（1.5x，DPR2 下 R=1.33≤1.5）。按 theme+H+dpr 离屏缓存；左/右/底部边缘装饰，中央玩法区保持低对比。",
+   "vaKey": "bg.nature",
+   "theme": "nature"
+  },
+  "bg_ch3_fg": {
+   "file": "assets_scene/bg_ch3_fg.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "与 base 同画布对齐；视差层最大位移建议 8–14 逻辑px"
+   },
+   "priority": "P0",
+   "sizeKB": 126.6,
+   "usage": "第3章 自然课/自然本：黄昏暖光田字格自然笔记 + 绿植/标本/风铃 的前景光影叠加层（透明底 RGBA）：左上暖光斜束/浮尘 bokeh/纸屑或叶片；α 由程序按 0→1 淡入（入场窗光感谢 260–460ms），视差仅平移 ±6–12 逻辑px，不遮球/筐/星。",
+   "vaKey": "bg.nature.fg",
+   "theme": "nature"
+  },
+  "el_block_1": {
+   "file": "assets_scene/el_block_1.webp",
+   "w": 360,
+   "h": 300,
+   "logicalW": 180,
+   "logicalH": 150,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 90,
+    "y": 75,
+    "space": "logical",
+    "desc": "中心；9-slice 拉伸时保持四角/标签不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 7.7,
+   "usage": "第1章悬空方块：蓝数学积木盒 + 奶油 π 标签 + 黄铜护角，底部柔影表现悬空；逻辑 180×150，9-slice slice=[L96,T100,R96,B96] px（源图 360×300 2x）；宽高按物理矩形拉伸，内不放正文；底边外扩 24px 软影需由程序/贴图外沿保留（留白已在图内）。",
+   "nineSlice": {
+    "ltrb_px": [
+     96,
+     100,
+     96,
+     96
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "block.math",
+   "theme": "math"
+  },
+  "el_block_2": {
+   "file": "assets_scene/el_block_2.webp",
+   "w": 360,
+   "h": 300,
+   "logicalW": 180,
+   "logicalH": 150,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 90,
+    "y": 75,
+    "space": "logical",
+    "desc": "中心；9-slice 拉伸时保持四角/标签不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 8.4,
+   "usage": "第2章悬空方块：薄荷颜料盒 + 奶油调色盘标签 + 三色彩点 + 黄铜护角；逻辑 180×150，9-slice slice=[L96,T100,R96,B96] px（源图 360×300 2x）；宽高按物理矩形拉伸，内不放正文；底边外扩 24px 软影需由程序/贴图外沿保留（留白已在图内）。",
+   "nineSlice": {
+    "ltrb_px": [
+     96,
+     100,
+     96,
+     96
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "block.art",
+   "theme": "art"
+  },
+  "el_block_3": {
+   "file": "assets_scene/el_block_3.webp",
+   "w": 360,
+   "h": 300,
+   "logicalW": 180,
+   "logicalH": 150,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 90,
+    "y": 75,
+    "space": "logical",
+    "desc": "中心；9-slice 拉伸时保持四角/标签不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 8.1,
+   "usage": "第3章悬空方块：暖木标本盒 + 叶花标签 + 木/黄铜护角；逻辑 180×150，9-slice slice=[L96,T100,R96,B96] px（源图 360×300 2x）；宽高按物理矩形拉伸，内不放正文；底边外扩 24px 软影需由程序/贴图外沿保留（留白已在图内）。",
+   "nineSlice": {
+    "ltrb_px": [
+     96,
+     100,
+     96,
+     96
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "block.nature",
+   "theme": "nature"
+  },
+  "el_fan_2_left": {
+   "file": "assets_scene/el_fan_2_left.webp",
+   "w": 280,
+   "h": 280,
+   "logicalW": 140,
+   "logicalH": 140,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 70,
+    "y": 66,
+    "space": "logical",
+    "desc": "扇叶圆心（源图 140,132 px → 逻辑 70,66）；底部底座落在 y≈131"
+   },
+   "priority": "P0",
+   "sizeKB": 11.2,
+   "usage": "美术本薄荷/暖橙风扇完整风扇（朝左，含方向箭头徽章 + 底座 + 5 片扇叶 + 网罩）；逻辑 140×140，2x；方向必须与物理 fan.ax 符号一致（朝左（ax<0，−左）），可整体 2.0–4.0s 线性旋转或叠加 el_fan_blades 加速旋转；不遮球/星/预测线。",
+   "vaKey": "fan.art.left",
+   "theme": "art"
+  },
+  "el_fan_2_right": {
+   "file": "assets_scene/el_fan_2_right.webp",
+   "w": 280,
+   "h": 280,
+   "logicalW": 140,
+   "logicalH": 140,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 70,
+    "y": 66,
+    "space": "logical",
+    "desc": "扇叶圆心（源图 140,132 px → 逻辑 70,66）；底部底座落在 y≈131"
+   },
+   "priority": "P0",
+   "sizeKB": 11.2,
+   "usage": "美术本薄荷/暖橙风扇完整风扇（朝右，含方向箭头徽章 + 底座 + 5 片扇叶 + 网罩）；逻辑 140×140，2x；方向必须与物理 fan.ax 符号一致（朝右（ax>0，+右）），可整体 2.0–4.0s 线性旋转或叠加 el_fan_blades 加速旋转；不遮球/星/预测线。",
+   "vaKey": "fan.art.right",
+   "theme": "art"
+  },
+  "el_fan_3_left": {
+   "file": "assets_scene/el_fan_3_left.webp",
+   "w": 280,
+   "h": 280,
+   "logicalW": 140,
+   "logicalH": 140,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 70,
+    "y": 66,
+    "space": "logical",
+    "desc": "扇叶圆心（源图 140,132 px → 逻辑 70,66）；底部底座落在 y≈131"
+   },
+   "priority": "P0",
+   "sizeKB": 11.1,
+   "usage": "自然本叶绿/琥珀风扇完整风扇（朝左，含方向箭头徽章 + 底座 + 5 片扇叶 + 网罩）；逻辑 140×140，2x；方向必须与物理 fan.ax 符号一致（朝左（ax<0，−左）），可整体 2.0–4.0s 线性旋转或叠加 el_fan_blades 加速旋转；不遮球/星/预测线。",
+   "vaKey": "fan.nature.left",
+   "theme": "nature"
+  },
+  "el_fan_3_right": {
+   "file": "assets_scene/el_fan_3_right.webp",
+   "w": 280,
+   "h": 280,
+   "logicalW": 140,
+   "logicalH": 140,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 70,
+    "y": 66,
+    "space": "logical",
+    "desc": "扇叶圆心（源图 140,132 px → 逻辑 70,66）；底部底座落在 y≈131"
+   },
+   "priority": "P0",
+   "sizeKB": 11.0,
+   "usage": "自然本叶绿/琥珀风扇完整风扇（朝右，含方向箭头徽章 + 底座 + 5 片扇叶 + 网罩）；逻辑 140×140，2x；方向必须与物理 fan.ax 符号一致（朝右（ax>0，+右）），可整体 2.0–4.0s 线性旋转或叠加 el_fan_blades 加速旋转；不遮球/星/预测线。",
+   "vaKey": "fan.nature.right",
+   "theme": "nature"
+  },
+  "el_fan_blades_2": {
+   "file": "assets_scene/el_fan_blades_2.webp",
+   "w": 240,
+   "h": 240,
+   "logicalW": 120,
+   "logicalH": 120,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 60,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 4.1,
+   "usage": "美术本薄荷/暖橙风扇 的纯扇叶旋转层（透明底，不含网罩）；逻辑 120×120，与完整风扇同心叠放，按风带激活/球入风带 0.8–2.0s/圈 linear 旋转；省帧可用完整风扇图整体旋转。",
+   "vaKey": "fan.art.blades",
+   "theme": "art"
+  },
+  "el_fan_blades_3": {
+   "file": "assets_scene/el_fan_blades_3.webp",
+   "w": 240,
+   "h": 240,
+   "logicalW": 120,
+   "logicalH": 120,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 60,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 3.6,
+   "usage": "自然本叶绿/琥珀风扇 的纯扇叶旋转层（透明底，不含网罩）；逻辑 120×120，与完整风扇同心叠放，按风带激活/球入风带 0.8–2.0s/圈 linear 旋转；省帧可用完整风扇图整体旋转。",
+   "vaKey": "fan.nature.blades",
+   "theme": "nature"
+  },
+  "el_floor_1": {
+   "file": "assets_scene/el_floor_1.webp",
+   "w": 900,
+   "h": 117,
+   "logicalW": 600,
+   "logicalH": 78,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 300,
+    "y": 78,
+    "space": "logical",
+    "desc": "底部中心（贴合地板线/操作区底边）"
+   },
+   "priority": "P0",
+   "sizeKB": 4.8,
+   "usage": "第1章地板：叠放数学书（深蓝/珊瑚/暖黄）+ 金色书脊 + 中央「数学」书名贴；逻辑 600×78，横向铺满屏幕底部（y=H-78），宽屏可平铺或随 base 烘焙缓存；上方叠 14 逻辑px 向下投影。",
+   "vaKey": "floor.math",
+   "theme": "math",
+   "tile": "x"
+  },
+  "el_floor_2": {
+   "file": "assets_scene/el_floor_2.webp",
+   "w": 900,
+   "h": 117,
+   "logicalW": 600,
+   "logicalH": 78,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 300,
+    "y": 78,
+    "space": "logical",
+    "desc": "底部中心（贴合地板线/操作区底边）"
+   },
+   "priority": "P0",
+   "sizeKB": 4.1,
+   "usage": "第2章地板：叠放美术本（薄荷/暖橙/暖黄）+ 调色盘小徽 + 中央「美术」书名贴；逻辑 600×78，横向铺满屏幕底部（y=H-78），宽屏可平铺或随 base 烘焙缓存；上方叠 14 逻辑px 向下投影。",
+   "vaKey": "floor.art",
+   "theme": "art",
+   "tile": "x"
+  },
+  "el_floor_3": {
+   "file": "assets_scene/el_floor_3.webp",
+   "w": 900,
+   "h": 117,
+   "logicalW": 600,
+   "logicalH": 78,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 300,
+    "y": 78,
+    "space": "logical",
+    "desc": "底部中心（贴合地板线/操作区底边）"
+   },
+   "priority": "P0",
+   "sizeKB": 4.2,
+   "usage": "第3章地板：叠放自然本（叶绿/朱红/木托板）+ 枝叶徽 + 中央「自然」书名贴；逻辑 600×78，横向铺满屏幕底部（y=H-78），宽屏可平铺或随 base 烘焙缓存；上方叠 14 逻辑px 向下投影。",
+   "vaKey": "floor.nature",
+   "theme": "nature",
+   "tile": "x"
+  },
+  "el_hoop_glow": {
+   "file": "assets_scene/el_hoop_glow.webp",
+   "w": 600,
+   "h": 340,
+   "logicalW": 300,
+   "logicalH": 170,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 150,
+    "y": 85,
+    "space": "logical",
+    "desc": "中心；对齐篮圈中心（呼吸/移动篮筐 1-5/2-5/3-2~3-5 光环）"
+   },
+   "priority": "P0",
+   "sizeKB": 39.4,
+   "usage": "移动/呼吸篮筐金色椭圆呼吸光环 + 星芒（三章通用）；以 1.8–2.4s 周期 α 0.35–0.85、scale 0.96–1.04 呼吸；仅装饰，不改变碰撞。",
+   "vaKey": "hoop.glow"
+  },
+  "el_hoop_pole": {
+   "file": "assets_scene/el_hoop_pole.webp",
+   "w": 120,
+   "h": 600,
+   "logicalW": 60,
+   "logicalH": 300,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 30,
+    "y": 0,
+    "space": "logical",
+    "desc": "顶部中心（套环接背板立柱槽）；底部中心 (30,300) 落在 floor 顶线"
+   },
+   "priority": "P0",
+   "sizeKB": 3.5,
+   "usage": "第1章 数学篮架：奶油亚克力篮板 + 黄铜边框 + 白板瞄准框 + 珊瑚篮圈/白网 + 蓝立柱 的立柱；120×600（2x），上下 9-slice 思路：顶部套环 52px / 底部法兰 56px 固定，中段纵向拉伸 1–2x 适配 H；与 top 同层绘制。",
+   "vaKey": "hoop.pole.math",
+   "theme": "math"
+  },
+  "el_hoop_pole_2": {
+   "file": "assets_scene/el_hoop_pole_2.webp",
+   "w": 120,
+   "h": 600,
+   "logicalW": 60,
+   "logicalH": 300,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 30,
+    "y": 0,
+    "space": "logical",
+    "desc": "顶部中心（套环接背板立柱槽）；底部中心 (30,300) 落在 floor 顶线"
+   },
+   "priority": "P0",
+   "sizeKB": 4.7,
+   "usage": "第2章 美术篮架：薄荷奶油画板篮板 + 调色盘徽章 + 珊瑚篮圈/白网 + 薄荷立柱 的立柱；120×600（2x），上下 9-slice 思路：顶部套环 52px / 底部法兰 56px 固定，中段纵向拉伸 1–2x 适配 H；与 top 同层绘制。",
+   "vaKey": "hoop.pole.art",
+   "theme": "art"
+  },
+  "el_hoop_pole_3": {
+   "file": "assets_scene/el_hoop_pole_3.webp",
+   "w": 120,
+   "h": 600,
+   "logicalW": 60,
+   "logicalH": 300,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 30,
+    "y": 0,
+    "space": "logical",
+    "desc": "顶部中心（套环接背板立柱槽）；底部中心 (30,300) 落在 floor 顶线"
+   },
+   "priority": "P0",
+   "sizeKB": 4.7,
+   "usage": "第3章 自然篮架：暖木画板篮板 + 叶花徽章 + 珊瑚篮圈/白网 + 木色立柱 的立柱；120×600（2x），上下 9-slice 思路：顶部套环 52px / 底部法兰 56px 固定，中段纵向拉伸 1–2x 适配 H；与 top 同层绘制。",
+   "vaKey": "hoop.pole.nature",
+   "theme": "nature"
+  },
+  "el_hoop_top": {
+   "file": "assets_scene/el_hoop_top.webp",
+   "w": 440,
+   "h": 640,
+   "logicalW": 220,
+   "logicalH": 320,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 80,
+    "y": 140,
+    "space": "logical",
+    "desc": "篮圈中心（源图 160×280 px）；背板右缘接立柱/立柱独立叠放"
+   },
+   "priority": "P0",
+   "sizeKB": 20.1,
+   "usage": "第1章 数学篮架：奶油亚克力篮板 + 黄铜边框 + 白板瞄准框 + 珊瑚篮圈/白网 + 蓝立柱；2x 位图，三章几何完全一致（仅配色/徽章变化），保证篮筐 1 秒可辨；挂到 rimX/rimBaseY，移动篮筐时整体平移。",
+   "vaKey": "hoop.top.math",
+   "theme": "math"
+  },
+  "el_hoop_top_2": {
+   "file": "assets_scene/el_hoop_top_2.webp",
+   "w": 440,
+   "h": 640,
+   "logicalW": 220,
+   "logicalH": 320,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 80,
+    "y": 140,
+    "space": "logical",
+    "desc": "篮圈中心（源图 160×280 px）；背板右缘接立柱/立柱独立叠放"
+   },
+   "priority": "P0",
+   "sizeKB": 20.5,
+   "usage": "第2章 美术篮架：薄荷奶油画板篮板 + 调色盘徽章 + 珊瑚篮圈/白网 + 薄荷立柱；2x 位图，三章几何完全一致（仅配色/徽章变化），保证篮筐 1 秒可辨；挂到 rimX/rimBaseY，移动篮筐时整体平移。",
+   "vaKey": "hoop.top.art",
+   "theme": "art"
+  },
+  "el_hoop_top_3": {
+   "file": "assets_scene/el_hoop_top_3.webp",
+   "w": 440,
+   "h": 640,
+   "logicalW": 220,
+   "logicalH": 320,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 80,
+    "y": 140,
+    "space": "logical",
+    "desc": "篮圈中心（源图 160×280 px）；背板右缘接立柱/立柱独立叠放"
+   },
+   "priority": "P0",
+   "sizeKB": 20.4,
+   "usage": "第3章 自然篮架：暖木画板篮板 + 叶花徽章 + 珊瑚篮圈/白网 + 木色立柱；2x 位图，三章几何完全一致（仅配色/徽章变化），保证篮筐 1 秒可辨；挂到 rimX/rimBaseY，移动篮筐时整体平移。",
+   "vaKey": "hoop.top.nature",
+   "theme": "nature"
+  },
+  "el_leaf_gold": {
+   "file": "assets_scene/el_leaf_gold.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32,
+    "y": 32,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 2.5,
+   "usage": "自然本金叶/彩蛋装饰（透明底）：可作 3-x 飘落叶、结算彩蛋或全通关点缀，缓慢摆动 ±6°；不抢主视觉。",
+   "vaKey": "decor.leafGold",
+   "theme": "nature"
+  },
+  "el_paperplane": {
+   "file": "assets_scene/el_paperplane.webp",
+   "w": 160,
+   "h": 110,
+   "logicalW": 80,
+   "logicalH": 55,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40,
+    "y": 27,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 1.4,
+   "usage": "数学本纸飞机（透明底）：可作 1-1/1-2/1-3 可动装饰，沿曲线缓漂（周期 5–8s、幅度≤14 逻辑px、α≤0.35）；不进入弹道/星 24px 禁区。",
+   "vaKey": "decor.paperplane",
+   "theme": "math"
+  },
+  "el_rail_1": {
+   "file": "assets_scene/el_rail_1.webp",
+   "w": 600,
+   "h": 64,
+   "logicalW": 300,
+   "logicalH": 32,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 16,
+    "space": "logical",
+    "desc": "左侧中心；横向平铺或按移动范围拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 2.5,
+   "usage": "第1章滑轨：木条 + 金色虚线轨道 + 两端方向箭头 + 3 个黄铜滑块；逻辑 300×32，横向平铺/拉伸至移动墙行程宽度（≥ 墙行程 + 32px 余量）；绘制在移动墙之后、墙本体之下，α 0.85–0.95；虚线/箭头为提示非实体。",
+   "vaKey": "obstacles.wallRail.math",
+   "theme": "math",
+   "tile": "x"
+  },
+  "el_rail_2": {
+   "file": "assets_scene/el_rail_2.webp",
+   "w": 600,
+   "h": 64,
+   "logicalW": 300,
+   "logicalH": 32,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 16,
+    "space": "logical",
+    "desc": "左侧中心；横向平铺或按移动范围拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 2.6,
+   "usage": "第2章滑轨：木条 + 金色虚线轨道 + 两端方向箭头 + 3 个黄铜滑块；逻辑 300×32，横向平铺/拉伸至移动墙行程宽度（≥ 墙行程 + 32px 余量）；绘制在移动墙之后、墙本体之下，α 0.85–0.95；虚线/箭头为提示非实体。",
+   "vaKey": "obstacles.wallRail.art",
+   "theme": "art",
+   "tile": "x"
+  },
+  "el_rail_3": {
+   "file": "assets_scene/el_rail_3.webp",
+   "w": 600,
+   "h": 64,
+   "logicalW": 300,
+   "logicalH": 32,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 16,
+    "space": "logical",
+    "desc": "左侧中心；横向平铺或按移动范围拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 2.6,
+   "usage": "第3章滑轨：胡桃木条 + 金色虚线轨道 + 两端方向箭头 + 3 个黄铜滑块；逻辑 300×32，横向平铺/拉伸至移动墙行程宽度（≥ 墙行程 + 32px 余量）；绘制在移动墙之后、墙本体之下，α 0.85–0.95；虚线/箭头为提示非实体。",
+   "vaKey": "obstacles.wallRail.nature",
+   "theme": "nature",
+   "tile": "x"
+  },
+  "el_wall_books": {
+   "file": "assets_scene/el_wall_books.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心"
+   },
+   "priority": "P1",
+   "sizeKB": 9.2,
+   "usage": "第1章静态书墙（旧名兼容，与 el_wall_static_1 完全相同；新接入请用 el_wall_static_1）。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.staticWall.math.legacy",
+   "theme": "math"
+  },
+  "el_wall_move_1": {
+   "file": "assets_scene/el_wall_move_1.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；x 由物理 xw(t) 每帧驱动"
+   },
+   "priority": "P0",
+   "sizeKB": 14.3,
+   "usage": "第1章移动墙：书本柱 + 金色呼吸描边 + 顶部强调光带 + 左右箭头 + 两侧虚线轨道感；逻辑 120×240，9-slice 同静墙；金色描边/方向箭头/顶部高光带为「可动」线索（不参与碰撞，视觉盒子须与物理 xw(t) 同源）；可与滑轨叠加，当前相位可高亮一侧箭头。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.movingWall.math",
+   "theme": "math"
+  },
+  "el_wall_move_2": {
+   "file": "assets_scene/el_wall_move_2.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；x 由物理 xw(t) 每帧驱动"
+   },
+   "priority": "P0",
+   "sizeKB": 12.9,
+   "usage": "第2章移动墙：画屏 + 暖橙金呼吸描边 + 顶部彩带光 + 左右箭头 + 两侧虚线；逻辑 120×240，9-slice 同静墙；金色描边/方向箭头/顶部高光带为「可动」线索（不参与碰撞，视觉盒子须与物理 xw(t) 同源）；可与滑轨叠加，当前相位可高亮一侧箭头。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.movingWall.art",
+   "theme": "art"
+  },
+  "el_wall_move_3": {
+   "file": "assets_scene/el_wall_move_3.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；x 由物理 xw(t) 每帧驱动"
+   },
+   "priority": "P0",
+   "sizeKB": 14.8,
+   "usage": "第3章移动墙：叶篱木栅 + 金色呼吸描边 + 顶部强调光带 + 左右箭头 + 两侧虚线；逻辑 120×240，9-slice 同静墙；金色描边/方向箭头/顶部高光带为「可动」线索（不参与碰撞，视觉盒子须与物理 xw(t) 同源）；可与滑轨叠加，当前相位可高亮一侧箭头。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.movingWall.nature",
+   "theme": "nature"
+  },
+  "el_wall_static_1": {
+   "file": "assets_scene/el_wall_static_1.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；顶部按物理 topY 定位"
+   },
+   "priority": "P0",
+   "sizeKB": 9.2,
+   "usage": "第1章静态墙：叠放书本柱（珊瑚/深蓝/暖黄 + π/星星徽章 + 奶油页边）；逻辑 120×240，9-slice=[L60,T140,R60,B90] px（顶部装饰 140 / 底部装饰 90 / 中段可纵向拉伸），宽按物理宽度缩放；静墙无轨道/无箭头/无金色描边，与移动墙至少 3 处区分。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.staticWall.math",
+   "theme": "math"
+  },
+  "el_wall_static_2": {
+   "file": "assets_scene/el_wall_static_2.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；顶部按物理 topY 定位"
+   },
+   "priority": "P0",
+   "sizeKB": 7.8,
+   "usage": "第2章静态墙：木框画布屏风（薄荷/奶油抽象画 + 顶夹 + 调色盘徽章 + 画笔）；逻辑 120×240，9-slice=[L60,T140,R60,B90] px（顶部装饰 140 / 底部装饰 90 / 中段可纵向拉伸），宽按物理宽度缩放；静墙无轨道/无箭头/无金色描边，与移动墙至少 3 处区分。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.staticWall.art",
+   "theme": "art"
+  },
+  "el_wall_static_3": {
+   "file": "assets_scene/el_wall_static_3.webp",
+   "w": 240,
+   "h": 480,
+   "logicalW": 120,
+   "logicalH": 240,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60,
+    "y": 240,
+    "space": "logical",
+    "desc": "底部中心（贴地）；顶部按物理 topY 定位"
+   },
+   "priority": "P0",
+   "sizeKB": 8.9,
+   "usage": "第3章静态墙：木栅格叶篱（奶油网格 + 叶片花环 + 小花 + 叶徽章）；逻辑 120×240，9-slice=[L60,T140,R60,B90] px（顶部装饰 140 / 底部装饰 90 / 中段可纵向拉伸），宽按物理宽度缩放；静墙无轨道/无箭头/无金色描边，与移动墙至少 3 处区分。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     140,
+     60,
+     90
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "obstacles.staticWall.nature",
+   "theme": "nature"
+  },
+  "el_wind_ribbon_left": {
+   "file": "assets_scene/el_wind_ribbon_left.webp",
+   "w": 480,
+   "h": 140,
+   "logicalW": 240,
+   "logicalH": 70,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 35,
+    "space": "logical",
+    "desc": "左侧中心；横向平铺；方向向左（−左）"
+   },
+   "priority": "P0",
+   "sizeKB": 9.2,
+   "usage": "风带流线纹理（向左（−左））：渐变发光流线 + 两端方向小箭头 + 纸片，无实心粗描边；逻辑 240×70，横向平铺/拉伸至物理风带矩形；整层 α≤0.35（建议 0.18–0.30），置于玩法元素之下、背景之上；流向必须严格等于 ax 符号；循环 0.8–2.0s 无缝（平铺偏移 ±240 逻辑px 或等效 UV）。",
+   "vaKey": "fx.wind.left",
+   "tile": "x"
+  },
+  "el_wind_ribbon_right": {
+   "file": "assets_scene/el_wind_ribbon_right.webp",
+   "w": 480,
+   "h": 140,
+   "logicalW": 240,
+   "logicalH": 70,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 35,
+    "space": "logical",
+    "desc": "左侧中心；横向平铺；方向向右（+右）"
+   },
+   "priority": "P0",
+   "sizeKB": 9.3,
+   "usage": "风带流线纹理（向右（+右））：渐变发光流线 + 两端方向小箭头 + 纸片，无实心粗描边；逻辑 240×70，横向平铺/拉伸至物理风带矩形；整层 α≤0.35（建议 0.18–0.30），置于玩法元素之下、背景之上；流向必须严格等于 ax 符号；循环 0.8–2.0s 无缝（平铺偏移 ±240 逻辑px 或等效 UV）。",
+   "vaKey": "fx.wind.right",
+   "tile": "x"
+  },
+  "ending_cert": {
+   "file": "assets_scene/ending_cert.webp",
+   "w": 900,
+   "h": 1200,
+   "logicalW": 600,
+   "logicalH": 800,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 300,
+    "y": 400,
+    "space": "logical",
+    "desc": "中心；显示 520×430 或等比 600×800 页内居中"
+   },
+   "priority": "P0",
+   "sizeKB": 51.6,
+   "usage": "全通关奖状/证书底图（1.5x）：暖金边框 + 顶部丝带 + 毕业季纸纹 + 三章印位留白；标题「全部通关!」/数据/印章由 Canvas 叠加；与 ui_card_fullclear 二选一或叠加使用。",
+   "vaKey": "ending.cert"
+  },
+  "title_bg": {
+   "file": "assets_scene/title_bg.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；cover 铺满 600×H"
+   },
+   "priority": "P0",
+   "sizeKB": 50.4,
+   "usage": "标题页主视觉底图（1.5x）：暖窗光教室 + 书桌 + 三本笔记本与篮球/文具场景；含三本大笔记（数学/自然等）与桌角，已烘焙完整教室；Logo/角色/CTA 由上层叠放，不压主体脸。",
+   "vaKey": "bg.title"
+  },
+  "title_books": {
+   "file": "assets_scene/title_books.webp",
+   "w": 840,
+   "h": 248,
+   "logicalW": 420,
+   "logicalH": 124,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 210,
+    "y": 62,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 30.5,
+   "usage": "标题页三本笔记本独立图层（数学/美术/自然，透明底，840×248 2x）：供未烘焙书本的简化标题布局或选关页头复用；注意 title_bg 已含书桌书本，二者不要重复叠放（默认不启用，可替换到 VA title.books 槽）。",
+   "vaKey": "title.books"
+  },
+  "title_fg": {
+   "file": "assets_scene/title_fg.webp",
+   "w": 900,
+   "h": 1500,
+   "logicalW": 600,
+   "logicalH": 1000,
+   "dpr": 1.5,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "与 title_bg 同画布"
+   },
+   "priority": "P1",
+   "sizeKB": 101.4,
+   "usage": "标题页前景光效叠加（透明底）：左上暖阳斜束 + 浮尘 bokeh + 星芒 + 四周柔暗角；叠加在 title_bg 之上、Logo/角色/按钮之下；α 1.0（可随呼吸 ±0.03），帮助收拢焦点。",
+   "vaKey": "title.fg"
+  },
+  "title_logo": {
+   "file": "assets_scene/title_logo.webp",
+   "w": 960,
+   "h": 440,
+   "logicalW": 480,
+   "logicalH": 220,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 240,
+    "y": 110,
+    "space": "logical",
+    "desc": "中心；推荐显示 380×170 逻辑（DPR2 倍率 1.0）"
+   },
+   "priority": "P0",
+   "sizeKB": 76.8,
+   "usage": "标题 Logo「手绘投篮 · 笔记本大作战」（含暖橙描边/糖果质感/篮球与星星）；透明底 2x；显示逻辑 380×170（ART-03 R=(380×0.65×2)/(960×0.5)? 按 2x 素材显示 380 宽 = R≈0.79@DPR2，清晰），不裁切，不压角色脸；主副标题字已含在图中。",
+   "vaKey": "title.logo"
+  },
+  "title_mascot": {
+   "file": "assets_scene/title_mascot.webp",
+   "w": 700,
+   "h": 700,
+   "logicalW": 350,
+   "logicalH": 350,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 175,
+    "y": 350,
+    "space": "logical",
+    "desc": "底部中心（脚底/篮筐底部）；推荐显示 262×262 逻辑"
+   },
+   "priority": "P0",
+   "sizeKB": 39.0,
+   "usage": "标题主插画角色小橘（橙色小人 + 发带 + 篮球，透明底，已含自身软影）；2x 350×350 逻辑；置于 title_bg 三本书前/Logo 下，可加 2.6s 呼吸上浮 ±3 逻辑px，不遮挡 Logo 与 CTA。",
+   "vaKey": "title.mascot"
+  },
+  "ui_badge_lock": {
+   "file": "assets_scene/ui_badge_lock.webp",
+   "w": 120,
+   "h": 120,
+   "logicalW": 60,
+   "logicalH": 60,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 30.0,
+    "y": 30.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.7,
+   "usage": "黄铜锁徽章（透明底，锁身+锁梁+高光+柔影；用于锁卡中央/锁定标签，60×60 逻辑）（源图 2x，逻辑 60×60）。",
+   "vaKey": "badge.lock"
+  },
+  "ui_badge_new": {
+   "file": "assets_scene/ui_badge_new.webp",
+   "w": 160,
+   "h": 96,
+   "logicalW": 80,
+   "logicalH": 48,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40.0,
+    "y": 24.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 3.3,
+   "usage": "新纪录角标（珊瑚红纸签 + 白字「新纪录」+ 高光，透明底；左上角标 38×23 逻辑，80×48 逻辑）（源图 2x，逻辑 80×48）。",
+   "vaKey": "badge.new"
+  },
+  "ui_badge_perfect": {
+   "file": "assets_scene/ui_badge_perfect.webp",
+   "w": 144,
+   "h": 160,
+   "logicalW": 72,
+   "logicalH": 80,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36.0,
+    "y": 40.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 8.2,
+   "usage": "完美通关徽章（珊瑚金丝带 + 星星 + 高光，透明底；右上角标 30×33 或结算 44×44，72×80 逻辑）（源图 2x，逻辑 72×80）。",
+   "vaKey": "badge.perfect"
+  },
+  "ui_banner_art": {
+   "file": "assets_scene/ui_banner_art.webp",
+   "w": 680,
+   "h": 208,
+   "logicalW": 340,
+   "logicalH": 104,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 170,
+    "y": 52,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 10.3,
+   "usage": "章节开场横幅贴纸·美术本（纸带 + 左右主题徽章 + 缎带尾 + 顶部胶带，680×208 2x，逻辑 340×104）；中央 [x≈95..245, y≈30..76] 为文字安全区，由 Canvas 叠加「第X章 · 课程名」与「美术本」；不烘焙文字。",
+   "vaKey": "banner.chapter.art"
+  },
+  "ui_banner_math": {
+   "file": "assets_scene/ui_banner_math.webp",
+   "w": 680,
+   "h": 208,
+   "logicalW": 340,
+   "logicalH": 104,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 170,
+    "y": 52,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 10.8,
+   "usage": "章节开场横幅贴纸·数学本（纸带 + 左右主题徽章 + 缎带尾 + 顶部胶带，680×208 2x，逻辑 340×104）；中央 [x≈95..245, y≈30..76] 为文字安全区，由 Canvas 叠加「第X章 · 课程名」与「数学本」；不烘焙文字。",
+   "vaKey": "banner.chapter.math"
+  },
+  "ui_banner_nature": {
+   "file": "assets_scene/ui_banner_nature.webp",
+   "w": 680,
+   "h": 208,
+   "logicalW": 340,
+   "logicalH": 104,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 170,
+    "y": 52,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 10.0,
+   "usage": "章节开场横幅贴纸·自然本（纸带 + 左右主题徽章 + 缎带尾 + 顶部胶带，680×208 2x，逻辑 340×104）；中央 [x≈95..245, y≈30..76] 为文字安全区，由 Canvas 叠加「第X章 · 课程名」与「自然本」；不烘焙文字。",
+   "vaKey": "banner.chapter.nature"
+  },
+  "ui_btn_close": {
+   "file": "assets_scene/ui_btn_close.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 4.1,
+   "usage": "弹窗关闭按钮（珊瑚红圆钮 + 白 X + 立体高光；128×128 2x，逻辑 64×64，热区 ≥44 CSS px）",
+   "vaKey": "btn.close"
+  },
+  "ui_btn_close_press": {
+   "file": "assets_scene/ui_btn_close_press.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 3.6,
+   "usage": "关闭按钮按压态（下沉/高光减弱/描边加深）",
+   "vaKey": "btn.close.press"
+  },
+  "ui_btn_primary_disabled": {
+   "file": "assets_scene/ui_btn_primary_disabled.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 4.9,
+   "usage": "主按钮禁用/锁定态：去饱和纸灰 + 低对比 + 弱阴影；配合明确文案/锁图标，不只靠颜色；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.yellow.disabled"
+  },
+  "ui_btn_primary_normal": {
+   "file": "assets_scene/ui_btn_primary_normal.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 6.7,
+   "usage": "主按钮（暖阳黄）常态：立体厚底 + 左上高光 + 内金线 + 柔影；354×100 逻辑内绘制文字，推荐逻辑 320×100；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.yellow.normal"
+  },
+  "ui_btn_primary_press": {
+   "file": "assets_scene/ui_btn_primary_press.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 6.2,
+   "usage": "主按钮按压态：下沉 2px、厚度收窄、高光减弱、阴影收小；按下 80–120ms 切换，松开 100–140ms 回弹；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.yellow.press"
+  },
+  "ui_btn_secondary_disabled": {
+   "file": "assets_scene/ui_btn_secondary_disabled.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 5.2,
+   "usage": "次按钮禁用态：灰米纸 + 低对比；配合禁用文案；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.paper.disabled"
+  },
+  "ui_btn_secondary_normal": {
+   "file": "assets_scene/ui_btn_secondary_normal.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 5.9,
+   "usage": "次按钮（奶油纸）常态：纸面高光 + 木/金边 + 柔影；用于重玩/选关/返回/取消；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.paper.normal"
+  },
+  "ui_btn_secondary_press": {
+   "file": "assets_scene/ui_btn_secondary_press.webp",
+   "w": 640,
+   "h": 200,
+   "logicalW": 320,
+   "logicalH": 100,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 5.2,
+   "usage": "次按钮按压态：下沉 2px + 高光减弱 + 阴影收小；9-slice slice=[L108,T88,R108,B100] px（源图 640×200 2x）。",
+   "nineSlice": {
+    "ltrb_px": [
+     108,
+     88,
+     108,
+     100
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "btn.paper.press"
+  },
+  "ui_btn_start": {
+   "file": "assets_scene/ui_btn_start.webp",
+   "w": 680,
+   "h": 220,
+   "logicalW": 340,
+   "logicalH": 110,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 18.2,
+   "usage": "标题页主 CTA「开始游戏」大按钮（暖阳黄 + 左侧播放圆徽 + 高光气泡，680×220 2x；推荐显示 320×104 逻辑）；全页对比最高，按下可用 press 参数缩放 0.97",
+   "vaKey": "btn.start"
+  },
+  "ui_btn_text_disabled": {
+   "file": "assets_scene/ui_btn_text_disabled.webp",
+   "w": 240,
+   "h": 80,
+   "logicalW": 120,
+   "logicalH": 40,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 1.3,
+   "usage": "文字按钮禁用态（灰褐虚线 + 降透明度）",
+   "vaKey": "btn.text.disabled"
+  },
+  "ui_btn_text_normal": {
+   "file": "assets_scene/ui_btn_text_normal.webp",
+   "w": 240,
+   "h": 80,
+   "logicalW": 120,
+   "logicalH": 40,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 0.8,
+   "usage": "文字按钮常态（下划线手账笔触，珊瑚色，240×80 2x）：用于重置进度/辅助链接；热区须由代码扩到 ≥44 CSS px",
+   "vaKey": "btn.text.normal"
+  },
+  "ui_btn_text_press": {
+   "file": "assets_scene/ui_btn_text_press.webp",
+   "w": 240,
+   "h": 80,
+   "logicalW": 120,
+   "logicalH": 40,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸时圆角/高光/底部厚度不变形"
+   },
+   "priority": "P0",
+   "sizeKB": 1.0,
+   "usage": "文字按钮按压态（底色加深 + 下划线加粗）",
+   "vaKey": "btn.text.press"
+  },
+  "ui_bubble_guide": {
+   "file": "assets_scene/ui_bubble_guide.webp",
+   "w": 560,
+   "h": 420,
+   "logicalW": 280,
+   "logicalH": 210,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 140,
+    "y": 105,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P1",
+   "sizeKB": 8.2,
+   "usage": "新手引导气泡纸卡（560×420 2x，逻辑 280×210）：带胶带/纸纹/圆角；可作 1-1 引导说明气泡或提示卡备选，文字由 Canvas 叠加。",
+   "vaKey": "guide.bubble"
+  },
+  "ui_bubble_tail": {
+   "file": "assets_scene/ui_bubble_tail.webp",
+   "w": 104,
+   "h": 88,
+   "logicalW": 52,
+   "logicalH": 44,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 26,
+    "y": 22,
+    "space": "logical",
+    "desc": "中心；锚点接气泡底边"
+   },
+   "priority": "P1",
+   "sizeKB": 2.3,
+   "usage": "引导气泡小尾巴（104×88 2x，逻辑 52×44，透明底）：接在 ui_bubble_guide 底部指向目标。",
+   "vaKey": "guide.bubbleTail"
+  },
+  "ui_card_fullclear": {
+   "file": "assets_scene/ui_card_fullclear.webp",
+   "w": 720,
+   "h": 720,
+   "logicalW": 360,
+   "logicalH": 360,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 12.7,
+   "usage": "同 ui_panel_gold 的全通关面板别名文件（供 VA panel.fullclear 直接映射；与 ui_panel_gold 完全一致）（9-slice 源坐标 px，数组顺序 [L,T,R,B]）。",
+   "nineSlice": {
+    "ltrb_px": [
+     150,
+     150,
+     150,
+     175
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "panel.fullclear.alias"
+  },
+  "ui_formula_panel": {
+   "file": "assets_scene/ui_formula_panel.webp",
+   "w": 600,
+   "h": 284,
+   "logicalW": 300,
+   "logicalH": 142,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；公式卡固定左上（x 6–350, y 96–258 逻辑上限 332×144）"
+   },
+   "priority": "P0",
+   "sizeKB": 25.3,
+   "usage": "公式卡底板（600×284 2x，逻辑 300×142）：奶油卡片 + 木/金边 + 半透明压背景可读 + 左上胶带 + 公式纸纹；文字/公式/数值由 Canvas 矢量叠加（不烘焙）；卡内安全区 x 24–276 / y 24–118 逻辑。",
+   "vaKey": "hud.formulaPanel"
+  },
+  "ui_guide_hold": {
+   "file": "assets_scene/ui_guide_hold.webp",
+   "w": 160,
+   "h": 160,
+   "logicalW": 80,
+   "logicalH": 80,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40,
+    "y": 40,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.9,
+   "usage": "1-1 三步引导图标：按住空白处（手指 + 薄荷涟漪）；160×160（2x，逻辑 80×80）。",
+   "vaKey": "tutorial.hold"
+  },
+  "ui_guide_pull": {
+   "file": "assets_scene/ui_guide_pull.webp",
+   "w": 160,
+   "h": 160,
+   "logicalW": 80,
+   "logicalH": 80,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40,
+    "y": 40,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.2,
+   "usage": "1-1 三步引导图标：向后拖到 78%（珊瑚下拉箭头 + 力度条 + 甜点刻度）；160×160（2x，逻辑 80×80）。",
+   "vaKey": "tutorial.pull"
+  },
+  "ui_guide_shoot": {
+   "file": "assets_scene/ui_guide_shoot.webp",
+   "w": 160,
+   "h": 160,
+   "logicalW": 80,
+   "logicalH": 80,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40,
+    "y": 40,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.2,
+   "usage": "1-1 三步引导图标：松手投篮（星 + 蓝虚线抛物线 + 篮筐）；160×160（2x，逻辑 80×80）。",
+   "vaKey": "tutorial.shoot"
+  },
+  "ui_hand_pointer": {
+   "file": "assets_scene/ui_hand_pointer.webp",
+   "w": 176,
+   "h": 176,
+   "logicalW": 88,
+   "logicalH": 88,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 44,
+    "y": 44,
+    "space": "logical",
+    "desc": "中心；指尖锚点约 (44,30)"
+   },
+   "priority": "P1",
+   "sizeKB": 4.5,
+   "usage": "引导手势指针（176×176 2x，逻辑 88×88，透明底，奶油手指+珊瑚袖口+高光）：1-1 引导/提示卡演示按拖动作，周期 1.8s 轻微上移/点按；不拦截点击。",
+   "vaKey": "guide.pointer"
+  },
+  "ui_hud_btn_active": {
+   "file": "assets_scene/ui_hud_btn_active.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "圆心"
+   },
+   "priority": "P0",
+   "sizeKB": 6.7,
+   "usage": "HUD 圆形按钮底座·激活（暖金渐变 + 金色外发光 + 内环高光），用于公式卡开启/声音开启态；图标层另用 ui_icon_* 同心叠放（22/72 逻辑）。",
+   "vaKey": "hud.btn.active"
+  },
+  "ui_hud_btn_normal": {
+   "file": "assets_scene/ui_hud_btn_normal.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "圆心"
+   },
+   "priority": "P0",
+   "sizeKB": 3.9,
+   "usage": "HUD 圆形按钮底座·常态（奶油纸 + 金黄描边 + 立体厚度 + 左上高光/柔影；144×144 2x，逻辑 72×72，热区 ≥60 逻辑px）；图标层另用 ui_icon_* 同心叠放（22/72 逻辑）。",
+   "vaKey": "hud.btn.normal"
+  },
+  "ui_hud_btn_press": {
+   "file": "assets_scene/ui_hud_btn_press.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "圆心"
+   },
+   "priority": "P0",
+   "sizeKB": 3.6,
+   "usage": "HUD 圆形按钮底座·按下（下沉/厚度收小/高光减弱/阴影收敛，80–120ms 切换）；图标层另用 ui_icon_* 同心叠放（22/72 逻辑）。",
+   "vaKey": "hud.btn.press"
+  },
+  "ui_icon_formula_off": {
+   "file": "assets_scene/ui_icon_formula_off.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 1.8,
+   "usage": "HUD 图标：公式卡收起图标（灰纸卡 + 珊瑚斜杠）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.formula_off"
+  },
+  "ui_icon_formula_on": {
+   "file": "assets_scene/ui_icon_formula_on.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 1.6,
+   "usage": "HUD 图标：公式卡开启图标（奶油纸卡 + 金色星徽 + 公式线）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.formula_on"
+  },
+  "ui_icon_levels": {
+   "file": "assets_scene/ui_icon_levels.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 1.7,
+   "usage": "HUD 图标：选关图标（四宫格彩块笔记本，墨色粗描边 + 高光）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.levels"
+  },
+  "ui_icon_restart": {
+   "file": "assets_scene/ui_icon_restart.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 2.0,
+   "usage": "HUD 图标：重玩图标（墨色循环箭头 + 暖黄圆点）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.restart"
+  },
+  "ui_icon_sound_off": {
+   "file": "assets_scene/ui_icon_sound_off.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 1.1,
+   "usage": "HUD 图标：静音图标（灰喇叭 + 珊瑚斜杠）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.sound_off"
+  },
+  "ui_icon_sound_on": {
+   "file": "assets_scene/ui_icon_sound_on.webp",
+   "w": 112,
+   "h": 112,
+   "logicalW": 56,
+   "logicalH": 56,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 28,
+    "y": 28,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 1.3,
+   "usage": "HUD 图标：声音开启图标（墨色喇叭 + 两道声波 + 暖黄点）；112×112（2x，逻辑 56×56），叠在 ui_hud_btn_* 底座中心（实际显示 22–24 逻辑px）；不使用 emoji/裸字符。",
+   "vaKey": "hud.sound_on"
+  },
+  "ui_level_card_cleared": {
+   "file": "assets_scene/ui_level_card_cleared.webp",
+   "w": 268,
+   "h": 184,
+   "logicalW": 134,
+   "logicalH": 92,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 67,
+    "y": 46,
+    "space": "logical",
+    "desc": "中心；卡片内容由 Canvas 叠加（关卡号/星/路星/徽章）"
+   },
+   "priority": "P0",
+   "sizeKB": 3.7,
+   "usage": "关卡卡片·已通关：奶油纸卡 + 木/金边 + 顶部薄荷/金彩带 + 星槽；可叠完美/新纪录/已通关徽章；逻辑 134×92（268×184 2x），热区由外层扩到 ≥44 CSS px；9-slice slice=[L60,T40,R60,B40] px。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     40,
+     60,
+     40
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "levelcard.cleared"
+  },
+  "ui_level_card_current": {
+   "file": "assets_scene/ui_level_card_current.webp",
+   "w": 268,
+   "h": 184,
+   "logicalW": 134,
+   "logicalH": 92,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 67,
+    "y": 46,
+    "space": "logical",
+    "desc": "中心；卡片内容由 Canvas 叠加（关卡号/星/路星/徽章）"
+   },
+   "priority": "P0",
+   "sizeKB": 5.4,
+   "usage": "关卡卡片·当前关（继续）：暖金高亮边框 + 顶部「继续」珊瑚角标带 + 星槽；高亮同时靠角标文字与金边（不只颜色）；逻辑 134×92（268×184 2x），热区由外层扩到 ≥44 CSS px；9-slice slice=[L60,T40,R60,B40] px。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     40,
+     60,
+     40
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "levelcard.current"
+  },
+  "ui_level_card_locked": {
+   "file": "assets_scene/ui_level_card_locked.webp",
+   "w": 268,
+   "h": 184,
+   "logicalW": 134,
+   "logicalH": 92,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 67,
+    "y": 46,
+    "space": "logical",
+    "desc": "中心；卡片内容由 Canvas 叠加（关卡号/星/路星/徽章）"
+   },
+   "priority": "P0",
+   "sizeKB": 4.8,
+   "usage": "关卡卡片·未解锁：灰紫纸卡 + 斜纹 + 中央黄铜锁 + 底部「未解锁」文案位；低对比且形状/锁图标可辨；逻辑 134×92（268×184 2x），热区由外层扩到 ≥44 CSS px；9-slice slice=[L60,T40,R60,B40] px。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     40,
+     60,
+     40
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "levelcard.locked"
+  },
+  "ui_level_card_playable": {
+   "file": "assets_scene/ui_level_card_playable.webp",
+   "w": 268,
+   "h": 184,
+   "logicalW": 134,
+   "logicalH": 92,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 67,
+    "y": 46,
+    "space": "logical",
+    "desc": "中心；卡片内容由 Canvas 叠加（关卡号/星/路星/徽章）"
+   },
+   "priority": "P0",
+   "sizeKB": 2.9,
+   "usage": "关卡卡片·可玩（未通关）：奶油纸卡 + 顶部薄荷/蓝彩带 + 底部星星槽 + 轻微悬浮影；逻辑 134×92（268×184 2x），热区由外层扩到 ≥44 CSS px；9-slice slice=[L60,T40,R60,B40] px。",
+   "nineSlice": {
+    "ltrb_px": [
+     60,
+     40,
+     60,
+     40
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "levelcard.playable"
+  },
+  "ui_medal_graduation": {
+   "file": "assets_scene/ui_medal_graduation.webp",
+   "w": 160,
+   "h": 160,
+   "logicalW": 80,
+   "logicalH": 80,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 40.0,
+    "y": 40.0,
+    "space": "logical",
+    "desc": "中心；旋转 ±6–10° 盖章"
+   },
+   "priority": "P0",
+   "sizeKB": 6.6,
+   "usage": "全通关毕业章（金麦穗环 + 学士帽 + 三色章节点 + 珊瑚/金丝带；160×160 2x，逻辑 80×80）（逻辑 80×80）。",
+   "vaKey": "medal.graduation"
+  },
+  "ui_notebook_art": {
+   "file": "assets_scene/ui_notebook_art.webp",
+   "w": 224,
+   "h": 256,
+   "logicalW": 112,
+   "logicalH": 128,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 56,
+    "y": 64,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 8.8,
+   "usage": "美术本 3D 笔记图标（暖橙封面 + 美术标签 + 调色盘徽章 + 薄荷绑带，逻辑 112×128）。",
+   "vaKey": "ui.notebook.art"
+  },
+  "ui_notebook_math": {
+   "file": "assets_scene/ui_notebook_math.webp",
+   "w": 224,
+   "h": 256,
+   "logicalW": 112,
+   "logicalH": 128,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 56,
+    "y": 64,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 9.8,
+   "usage": "数学本 3D 笔记图标（蓝封面 + 数学标签 + π 徽章 + 松紧带/纸页厚度，224×256 2x，逻辑 112×128）：标题页/选关/章节横幅/证书装饰。",
+   "vaKey": "ui.notebook.math"
+  },
+  "ui_notebook_nature": {
+   "file": "assets_scene/ui_notebook_nature.webp",
+   "w": 224,
+   "h": 256,
+   "logicalW": 112,
+   "logicalH": 128,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 56,
+    "y": 64,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 8.4,
+   "usage": "自然本 3D 笔记图标（叶绿封面 + 自然标签 + 叶片徽章 + 珊瑚绑带，逻辑 112×128）。",
+   "vaKey": "ui.notebook.nature"
+  },
+  "ui_panel_acrylic": {
+   "file": "assets_scene/ui_panel_acrylic.webp",
+   "w": 720,
+   "h": 720,
+   "logicalW": 360,
+   "logicalH": 360,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 51.9,
+   "usage": "亚克力/玻璃磨砂面板（半透明冷白 + 斜向玻璃高光 + 边缘反光 + 纸纹）9-slice；用于机制说明卡/轻提示卡；slice=[140,140,140,140] px（720×720 2x）；内容文字由 Canvas 叠加保证对比（9-slice 源坐标 px，数组顺序 [L,T,R,B]）。",
+   "nineSlice": {
+    "ltrb_px": [
+     140,
+     140,
+     140,
+     140
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "panel.acrylic"
+  },
+  "ui_panel_gold": {
+   "file": "assets_scene/ui_panel_gold.webp",
+   "w": 720,
+   "h": 720,
+   "logicalW": 360,
+   "logicalH": 360,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 12.7,
+   "usage": "金边全通关奖状面板（暖金内框 + 双线白高光 + 顶部丝带角 + 纸纹）9-slice；slice=[150,150,150,175] px（720×720 2x）；用于 3-5 全通关/章节证书内页（9-slice 源坐标 px，数组顺序 [L,T,R,B]）。",
+   "nineSlice": {
+    "ltrb_px": [
+     150,
+     150,
+     150,
+     175
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "panel.fullclear"
+  },
+  "ui_panel_paper": {
+   "file": "assets_scene/ui_panel_paper.webp",
+   "w": 720,
+   "h": 720,
+   "logicalW": 360,
+   "logicalH": 360,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 14.6,
+   "usage": "奶油纸卡 9-slice 底板（纸纹/纤维/卷边/暖光/右下冷影/胶带位留白）；用于过关、选关、引导、说明卡、重置；slice=[L150,T150,R150,B175] px（720×720 2x）（9-slice 源坐标 px，数组顺序 [L,T,R,B]）。",
+   "nineSlice": {
+    "ltrb_px": [
+     150,
+     150,
+     150,
+     175
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "panel.paper"
+  },
+  "ui_panel_wood": {
+   "file": "assets_scene/ui_panel_wood.webp",
+   "w": 720,
+   "h": 720,
+   "logicalW": 360,
+   "logicalH": 360,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；9-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 12.8,
+   "usage": "木牌面板（暖木纹/榫边/黄铜钉/高光）9-slice；用于重置确认/设置/小结算；slice=[150,150,150,150] px（720×720 2x）（9-slice 源坐标 px，数组顺序 [L,T,R,B]）。",
+   "nineSlice": {
+    "ltrb_px": [
+     150,
+     150,
+     150,
+     150
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "panel.wood"
+  },
+  "ui_powerbar_fill": {
+   "file": "assets_scene/ui_powerbar_fill.webp",
+   "w": 256,
+   "h": 64,
+   "logicalW": 128,
+   "logicalH": 32,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；横向裁切/拉伸作为 0–100% 填充"
+   },
+   "priority": "P0",
+   "sizeKB": 1.8,
+   "usage": "力度条填充（256×64 2x，逻辑 128×32）：金→暖橙渐变 + 顶部高光 + 端头圆角；按力度 0–100% 横向裁切，用 globalCompositeOperation 或九宫中段拉伸，填充段按力度段变色。",
+   "vaKey": "hud.powerbar.fill"
+  },
+  "ui_powerbar_frame": {
+   "file": "assets_scene/ui_powerbar_frame.webp",
+   "w": 640,
+   "h": 96,
+   "logicalW": 320,
+   "logicalH": 48,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "space": "logical",
+    "desc": "左上角；力度条横置居中底部"
+   },
+   "priority": "P0",
+   "sizeKB": 4.7,
+   "usage": "力度条底框（640×96 2x，逻辑 320×48）：木/金边 + 内槽 + 纸纹；78% 甜点刻度与百分比文字由 Canvas 叠加；底板不透明度 ≥0.88。",
+   "vaKey": "hud.powerbar.frame"
+  },
+  "ui_ribbon_coral": {
+   "file": "assets_scene/ui_ribbon_coral.webp",
+   "w": 560,
+   "h": 150,
+   "logicalW": 280,
+   "logicalH": 75,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 140.0,
+    "y": 37.5,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.8,
+   "usage": "珊瑚红丝带标题横幅（720? 560×150 2x；透明底，带卷边/高光/暗部），用于过关弹窗「进啦!」标题底（逻辑 280×75，2x）。",
+   "vaKey": "decor.ribbon.coral"
+  },
+  "ui_ribbon_gold": {
+   "file": "assets_scene/ui_ribbon_gold.webp",
+   "w": 560,
+   "h": 150,
+   "logicalW": 280,
+   "logicalH": 75,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 140.0,
+    "y": 37.5,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.8,
+   "usage": "暖金丝带标题横幅（透明底），用于全通关奖状/章末结算标题底（逻辑 280×75，2x）。",
+   "vaKey": "decor.ribbon.gold"
+  },
+  "ui_seal_art": {
+   "file": "assets_scene/ui_seal_art.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心；旋转 ±6–10° 盖章"
+   },
+   "priority": "P0",
+   "sizeKB": 4.8,
+   "usage": "美术课通关印章（青绿圆角方章 + 双环 +「美」+ 印泥颗粒；2-5 Boss & 全通关，64×64 逻辑）（逻辑 64×64）。",
+   "vaKey": "seal.art"
+  },
+  "ui_seal_math": {
+   "file": "assets_scene/ui_seal_math.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心；旋转 ±6–10° 盖章"
+   },
+   "priority": "P0",
+   "sizeKB": 5.6,
+   "usage": "数学课通关印章（蓝圆章 + 双环 +「数」+ 印泥颗粒；1-5 Boss 盖章 & 全通关三章印章，64×64 逻辑）（逻辑 64×64）。",
+   "vaKey": "seal.math"
+  },
+  "ui_seal_nature": {
+   "file": "assets_scene/ui_seal_nature.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心；旋转 ±6–10° 盖章"
+   },
+   "priority": "P0",
+   "sizeKB": 4.3,
+   "usage": "自然课通关印章（朱红椭圆叶环 +「自」+ 印泥颗粒；3-5 全通关，64×64 逻辑）（逻辑 64×64）。",
+   "vaKey": "seal.nature"
+  },
+  "ui_stamp_cleared": {
+   "file": "assets_scene/ui_stamp_cleared.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.8,
+   "usage": "已通关印章（珊瑚圆章 + 白字「通关」+ 印泥颗粒，透明底 64×64 逻辑；卡片右上 23px 或结算盖章）（源图 2x，逻辑 64×64）。",
+   "vaKey": "stamp.cleared"
+  },
+  "ui_star_empty": {
+   "file": "assets_scene/ui_star_empty.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 2.3,
+   "usage": "未得星/空星（奶油纸芯 + 虚线轮廓 + 轻阴影，与金星灰度可区分；星心居中）（源图 2x，逻辑 64×64）。",
+   "vaKey": "star.empty"
+  },
+  "ui_star_gold": {
+   "file": "assets_scene/ui_star_gold.webp",
+   "w": 128,
+   "h": 128,
+   "logicalW": 64,
+   "logicalH": 64,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 32.0,
+    "y": 32.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 6.6,
+   "usage": "糖果金星（透明底，体积厚底+渐变+左上高光+软影；评星/路星/总评星通用，星心锚点居中）（源图 2x，逻辑 64×64）。",
+   "vaKey": "star.gold"
+  },
+  "ui_tab_active": {
+   "file": "assets_scene/ui_tab_active.webp",
+   "w": 460,
+   "h": 140,
+   "logicalW": 230,
+   "logicalH": 70,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 35,
+    "space": "logical",
+    "desc": "左上角；横向 3-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 3.9,
+   "usage": "选关章节标签（选中）：珊瑚橙渐变 + 金色描边 + 星星/高光 + 底部厚度；文字用奶油白 + 深珊瑚描影确保 ≥4.5:1。",
+   "nineSlice": {
+    "ltrb_px": [
+     100,
+     0,
+     100,
+     0
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "tab.active"
+  },
+  "ui_tab_locked": {
+   "file": "assets_scene/ui_tab_locked.webp",
+   "w": 460,
+   "h": 140,
+   "logicalW": 230,
+   "logicalH": 70,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 35,
+    "space": "logical",
+    "desc": "左上角；横向 3-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 2.8,
+   "usage": "选关章节标签（锁定）：灰紫纸 + 斜纹 + 左侧小锁图标位 + 低对比；另配文案「通关第X章解锁」，不只靠颜色。",
+   "nineSlice": {
+    "ltrb_px": [
+     100,
+     0,
+     100,
+     0
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "tab.locked"
+  },
+  "ui_tab_normal": {
+   "file": "assets_scene/ui_tab_normal.webp",
+   "w": 460,
+   "h": 140,
+   "logicalW": 230,
+   "logicalH": 70,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 0,
+    "y": 35,
+    "space": "logical",
+    "desc": "左上角；横向 3-slice 拉伸"
+   },
+   "priority": "P0",
+   "sizeKB": 3.2,
+   "usage": "选关章节标签（未选中）：奶油纸胶囊 + 低对比描边 + 顶部高光；横向拉伸保持两端圆头；slice=[L100,T0,R100,B0] px。",
+   "nineSlice": {
+    "ltrb_px": [
+     100,
+     0,
+     100,
+     0
+    ],
+    "note": "源图像素，顺序 [L,T,R,B]，对应 VA meta.slice"
+   },
+   "vaKey": "tab.normal"
+  },
+  "ui_tape_coral": {
+   "file": "assets_scene/ui_tape_coral.webp",
+   "w": 240,
+   "h": 76,
+   "logicalW": 120,
+   "logicalH": 38,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60.0,
+    "y": 19.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.8,
+   "usage": "珊瑚红纸胶带（棋盘纹+齿边）：过关弹窗标题/数学主题点缀（逻辑 120×38，2x）。",
+   "vaKey": "decor.tape.coral"
+  },
+  "ui_tape_mint": {
+   "file": "assets_scene/ui_tape_mint.webp",
+   "w": 240,
+   "h": 76,
+   "logicalW": 120,
+   "logicalH": 38,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60.0,
+    "y": 19.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.9,
+   "usage": "薄荷绿纸胶带（圆点+齿边）：美术本/画具/说明卡点缀（逻辑 120×38，2x）。",
+   "vaKey": "decor.tape.mint"
+  },
+  "ui_tape_navy": {
+   "file": "assets_scene/ui_tape_navy.webp",
+   "w": 240,
+   "h": 76,
+   "logicalW": 120,
+   "logicalH": 38,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60.0,
+    "y": 19.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 5.5,
+   "usage": "墨蓝纸胶带（星星纹+齿边）：数学本/公式卡点缀（逻辑 120×38，2x）。",
+   "vaKey": "decor.tape.navy"
+  },
+  "ui_tape_sun": {
+   "file": "assets_scene/ui_tape_sun.webp",
+   "w": 240,
+   "h": 76,
+   "logicalW": 120,
+   "logicalH": 38,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 60.0,
+    "y": 19.0,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 6.1,
+   "usage": "暖阳黄纸胶带（条纹+齿边+高光，透明底）：主视觉/面板标题固定装饰（逻辑 120×38，2x）。",
+   "vaKey": "decor.tape.sun"
+  },
+  "ui_tip_block": {
+   "file": "assets_scene/ui_tip_block.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.3,
+   "usage": "方块说明卡图标：吊挂木盒 + 珊瑚虚线弹道 + 向上箭头（提示「太高会撞」）；144×144（2x，逻辑 72×72，显示 60–80 逻辑px），置于说明卡左上/顶部。",
+   "vaKey": "tip.block"
+  },
+  "ui_tip_hoopMove": {
+   "file": "assets_scene/ui_tip_hoopMove.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 3.9,
+   "usage": "移动篮筐说明卡图标：珊瑚篮圈 + 白网 + 上下双向金箭头 + 蓝色呼吸弧；144×144（2x，逻辑 72×72，显示 60–80 逻辑px），置于说明卡左上/顶部。",
+   "vaKey": "tip.hoopMove"
+  },
+  "ui_tip_wallMove": {
+   "file": "assets_scene/ui_tip_wallMove.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.1,
+   "usage": "移动墙说明卡图标：薄荷栅格 + 左右虚影 + 左右珊瑚箭头 + 金色虚线轨道；144×144（2x，逻辑 72×72，显示 60–80 逻辑px），置于说明卡左上/顶部。",
+   "vaKey": "tip.wallMove"
+  },
+  "ui_tip_wind": {
+   "file": "assets_scene/ui_tip_wind.webp",
+   "w": 144,
+   "h": 144,
+   "logicalW": 72,
+   "logicalH": 72,
+   "dpr": 2.0,
+   "anchor": {
+    "x": 36,
+    "y": 36,
+    "space": "logical",
+    "desc": "中心"
+   },
+   "priority": "P0",
+   "sizeKB": 4.3,
+   "usage": "风带说明卡图标：薄荷四叶风扇 + 珊瑚三道右向流线 + 纸片；144×144（2x，逻辑 72×72，显示 60–80 逻辑px），置于说明卡左上/顶部。",
+   "vaKey": "tip.wind"
+  }
+ }
+}

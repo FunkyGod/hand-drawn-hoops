@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手绘投篮 · 角色/道具/特效/图标 美术预览</title>
+<style>
+  :root {
+    --ink: #2B2724;
+    --ink-soft: #6F6862;
+    --paper: #FDFAF1;
+    --paper-warm: #FFFDF6;
+    --desk: #E6DCC6;
+    --rule: rgba(150, 180, 215, .55);
+    --red: #E0532F;
+    --red-warm: #D94F30;
+    --gold: #F6C33C;
+    --gold-deep: #C9840F;
+    --blue: #4D8FC4;
+    --blue-line: #4A7FC0;
+    --green: #6AA85A;
+    --tape: #F0CF7C;
+    --font-hand: "Segoe Print", "Ink Free", "Comic Sans MS", "Bradley Hand", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", cursive;
+    --font-body: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background-color: var(--desk);
+    background-image: radial-gradient(rgba(120, 100, 70, .13) 1.1px, transparent 1.4px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 26px 14px 46px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---------- 笔记本纸 ---------- */
+  .sheet {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 34px 44px 44px 76px;
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--rule) 33px, var(--rule) 34.6px),
+      linear-gradient(to right, transparent 0, transparent 55px, rgba(224, 120, 120, .55) 55px, rgba(224, 120, 120, .55) 57px, transparent 57px);
+    background-position: 0 14px, 0 0;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 rgba(43, 39, 36, .25), 10px 14px 0 rgba(80, 60, 30, .14), 20px 26px 0 rgba(80, 60, 30, .08);
+  }
+  .punch {
+    position: absolute; left: 17px; width: 15px; height: 15px; border-radius: 50%;
+    background: #E9E1CF; border: 2px solid rgba(43, 39, 36, .22);
+  }
+  .punch.p1 { top: 90px; } .punch.p2 { top: 380px; } .punch.p3 { top: 670px; }
+  .punch.p4 { top: 960px; } .punch.p5 { top: 1250px; } .punch.p6 { top: 1540px; } .punch.p7 { top: 1830px; }
+
+  /* ---------- 页头 ---------- */
+  .hero { text-align: center; padding: 6px 0 10px; }
+  .hero .logo { width: min(400px, 92%); height: auto; display: block; margin: 0 auto; }
+  .hero .tagline {
+    font-family: var(--font-hand); font-size: 17px; font-weight: 700; color: var(--ink);
+    margin: 4px 0 10px;
+  }
+  .hero .tagline em { font-style: normal; color: var(--red-warm); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+  .chip {
+    font-family: var(--font-hand); font-size: 12.5px; font-weight: 700;
+    background: var(--paper-warm); border: 2px solid var(--ink); border-radius: 999px;
+    padding: 2px 12px; box-shadow: 1.5px 2px 0 rgba(43, 39, 36, .18);
+  }
+  .chip.gold { background: #FBE7A2; }
+  .chip.blue { background: #DCEBF8; }
+  .chip.red { background: #FBD9CC; }
+
+  /* ---------- 区块标题 ---------- */
+  section { margin-top: 30px; }
+  .sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .sec-no {
+    display: inline-block; font-family: var(--font-hand); font-weight: 700; font-size: 14px;
+    background: var(--ink); color: var(--paper); border-radius: 6px 9px 7px 10px;
+    padding: 1px 9px; transform: rotate(-2deg);
+  }
+  .sec-head h2 {
+    font-family: var(--font-hand); font-size: 23px; margin: 0; letter-spacing: .5px;
+  }
+  .sec-head .sub { color: var(--ink-soft); font-size: 12.5px; }
+  .note {
+    background: rgba(255, 253, 246, .86); border: 2px solid rgba(43, 39, 36, .78);
+    border-radius: 10px 12px 9px 13px; padding: 10px 14px; font-size: 13px; margin: 0 0 12px;
+    box-shadow: 2px 3px 0 rgba(60, 45, 20, .1);
+  }
+  .note b { font-family: var(--font-hand); }
+  .note code, .spec code {
+    font-family: Consolas, "Courier New", monospace; font-size: 12px;
+    background: rgba(150, 180, 215, .18); border-radius: 4px; padding: 0 4px;
+  }
+  .p0 { color: var(--red-warm); font-weight: 700; }
+  .p1 { color: var(--blue-line); font-weight: 700; }
+
+  /* ---------- 调色板 ---------- */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+  .sw {
+    background: var(--paper-warm); border: 2px solid rgba(43, 39, 36, .72); border-radius: 9px 11px 8px 12px;
+    padding: 6px; box-shadow: 2px 2.5px 0 rgba(60, 45, 20, .12);
+  }
+  .sw .chipc {
+    height: 34px; border-radius: 6px 8px 6px 8px; border: 2px solid rgba(43, 39, 36, .65);
+    margin-bottom: 5px; position: relative;
+  }
+  .sw .chipc.dark { border-color: rgba(255, 255, 255, .35); }
+  .sw .nm { font-family: var(--font-hand); font-weight: 700; font-size: 12.5px; line-height: 1.25; }
+  .sw .hx { font-family: Consolas, monospace; font-size: 11px; color: var(--ink-soft); }
+  .sw .us { font-size: 10.5px; color: var(--ink-soft); line-height: 1.35; margin-top: 1px; }
+
+  /* ---------- 线宽层级 ---------- */
+  .lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+  .line-card {
+    background: var(--paper-warm); border: 2px dashed rgba(43, 39, 36, .45); border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .line-card svg { display: block; width: 100%; height: 26px; }
+  .line-card .lt { font-family: var(--font-hand); font-weight: 700; font-size: 12.5px; }
+  .line-card .ld { font-size: 11px; color: var(--ink-soft); }
+
+  /* ---------- 小人四态 ---------- */
+  .chars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .char-card {
+    background: var(--paper-warm); border: 2.5px solid var(--ink); border-radius: 14px 16px 12px 17px;
+    box-shadow: 4px 5px 0 rgba(43, 39, 36, .14); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .char-card .stage {
+    height: 176px; display: flex; align-items: center; justify-content: center;
+    background-color: #F8F4E9;
+    background-image: radial-gradient(rgba(43, 39, 36, .11) 1px, transparent 1.3px);
+    background-size: 12px 12px;
+    border-bottom: 2px solid rgba(43, 39, 36, .75);
+    position: relative;
+  }
+  .char-card .stage img { height: 158px; width: auto; display: block; }
+  .char-card .stage .floor {
+    position: absolute; left: 18%; right: 18%; bottom: 12px; height: 7px; border-radius: 50%;
+    background: rgba(43, 39, 36, .13);
+  }
+  .char-card .body { padding: 8px 11px 10px; flex: 1; display: flex; flex-direction: column; }
+  .char-card .en {
+    font-family: var(--font-hand); font-weight: 700; font-size: 16px; margin-bottom: 2px;
+  }
+  .char-card .en .tag {
+    font-size: 11px; background: var(--gold); border: 1.5px solid var(--ink); border-radius: 999px;
+    padding: 0 7px; margin-left: 5px; vertical-align: 2px;
+  }
+  .char-card .trig { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 5px; }
+  .char-card .key { font-size: 11.5px; margin: 0; padding-left: 15px; }
+  .char-card .key li { margin-bottom: 2px; }
+  .char-card .key b { font-family: var(--font-hand); }
+
+  .demo {
+    margin-top: 14px; background: rgba(255, 253, 246, .82); border: 2px solid rgba(43, 39, 36, .7);
+    border-radius: 13px; padding: 10px 12px 12px;
+  }
+  .demo .demo-title { font-family: var(--font-hand); font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .demo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .demo-cell .pad { height: 118px; display: flex; align-items: flex-end; justify-content: center; }
+  .demo-cell img { height: 108px; width: auto; transform-origin: 50% 92%; display: block; }
+  .demo-cell .cap { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .demo-cell .cap b { display: block; color: var(--ink); font-family: var(--font-hand); font-size: 12.5px; }
+  .anim-idle { animation: demo-idle 2.6s ease-in-out infinite; }
+  .anim-draw { animation: demo-draw 2.6s ease-in-out infinite; }
+  .anim-celebrate { animation: demo-celebrate .76s ease-in-out infinite; }
+  .anim-sad { animation: demo-sad 1.8s ease-in-out infinite; }
+  @keyframes demo-idle {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(.985, 1.025); }
+  }
+  @keyframes demo-draw {
+    0%, 100% { transform: rotate(0deg) scale(1, 1); }
+    18%, 72% { transform: rotate(-13deg) scale(1.05, .95); }
+  }
+  @keyframes demo-celebrate {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    18% { transform: translateY(0) scale(1.05, .9); }
+    52% { transform: translateY(-16px) scale(.98, 1.04); }
+    78% { transform: translateY(0) scale(1.07, .9); }
+  }
+  @keyframes demo-sad {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    50% { transform: rotate(2.4deg) translateY(2px) scale(1.02, .97); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-idle, .anim-draw, .anim-celebrate, .anim-sad { animation: none; }
+  }
+
+  /* ---------- 道具 / 星星 ---------- */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card {
+    background: var(--paper-warm); border: 2.5px solid var(--ink); border-radius: 13px 15px 12px 16px;
+    box-shadow: 3.5px 4.5px 0 rgba(43, 39, 36, .13); padding: 10px 12px 11px;
+  }
+  .card .ct { font-family: var(--font-hand); font-weight: 700; font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .card .ct .mini-tag { font-family: var(--font-body); font-weight: 700; font-size: 10.5px; background: #FBE7A2; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 6px; }
+  .card .spec { font-size: 11.5px; color: var(--ink); margin: 0; padding-left: 15px; }
+  .card .spec li { margin-bottom: 2px; }
+  .card .spec b { font-family: var(--font-hand); }
+  .stage-light {
+    background-color: #F8F4E9;
+    background-image: radial-gradient(rgba(43, 39, 36, .11) 1px, transparent 1.3px);
+    background-size: 12px 12px;
+    border: 2px dashed rgba(43, 39, 36, .4); border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 10px; margin-bottom: 8px; min-height: 112px; position: relative; flex-wrap: wrap;
+  }
+  .ball-demo { position: relative; display: inline-block; }
+  .ball-demo img { display: block; position: relative; z-index: 1; }
+  .ball-demo .sh { position: absolute; left: 50%; bottom: -7px; width: 78%; height: 10px; transform: translateX(-50%); border-radius: 50%; background: rgba(43, 39, 36, .18); z-index: 0; }
+  .star-demo { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .star-demo img { width: 84px; height: 84px; display: block; }
+  .star-demo span { font-size: 11px; color: var(--ink-soft); }
+  .star-demo .sn { font-family: var(--font-hand); font-weight: 700; font-size: 12.5px; color: var(--ink); }
+
+  /* ---------- 彩带图集 ---------- */
+  .confetti-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .confetti-grid { display: grid; grid-template-columns: repeat(4, 64px); gap: 2px; padding: 8px; background: #F8F4E9; border: 2px dashed rgba(43, 39, 36, .4); border-radius: 10px; }
+  .cf { width: 64px; text-align: center; }
+  .cf .px {
+    width: 64px; height: 64px; background-image: url("assets/confetti_sheet.png");
+    background-size: 256px 128px; background-repeat: no-repeat;
+    border: 1px dashed rgba(43, 39, 36, .16); border-radius: 6px;
+  }
+  .cf span { display: block; font-size: 10px; color: var(--ink-soft); margin-top: 1px; }
+  .confetti-meta { font-size: 11.5px; color: var(--ink); max-width: 330px; }
+  .confetti-meta b { font-family: var(--font-hand); }
+  .confetti-meta code { font-family: Consolas, monospace; font-size: 11px; background: rgba(150, 180, 215, .18); border-radius: 4px; padding: 0 4px; }
+
+  /* ---------- HUD ---------- */
+  .hud-mock {
+    position: relative; border: 2.5px solid var(--ink); border-radius: 12px 14px 11px 15px;
+    background-color: #FBF8EF;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, rgba(150, 180, 215, .45) 33px, rgba(150, 180, 215, .45) 34.4px);
+    background-position: 0 8px;
+    box-shadow: 3.5px 4.5px 0 rgba(43, 39, 36, .12);
+    padding: 10px 12px 12px; margin-bottom: 12px; overflow: hidden;
+  }
+  .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hud-left { display: flex; align-items: center; gap: 3px; min-width: 92px; }
+  .hud-left img { width: 34px; height: 34px; }
+  .hud-left b { font-family: var(--font-hand); font-size: 20px; }
+  .hud-mid { text-align: center; flex: 1; }
+  .hud-mid .ttl { font-family: var(--font-hand); font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .hud-mid .uline { width: 132px; max-width: 70%; height: 4px; margin: 1px auto 5px; background: radial-gradient(circle at 2px 2px, rgba(43, 39, 36, .5) 2px, transparent 2.5px) 0 0 / 9px 4px repeat-x; }
+  .dots { display: flex; justify-content: center; gap: 8px; }
+  .dots i { display: block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+  .dots i.done { background: var(--blue-line); border-color: rgba(43, 39, 36, .65); }
+  .dots i.cur { background: var(--ink); }
+  .dots i.next { border-color: rgba(43, 39, 36, .45); }
+  .hud-right { display: flex; gap: 4px; min-width: 160px; justify-content: flex-end; }
+  .hud-right img { width: 38px; height: 38px; display: block; }
+  .hud-caption { font-size: 11px; color: var(--ink-soft); margin-top: 9px; text-align: center; }
+
+  .icon-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+  .icon-cell {
+    background: var(--paper-warm); border: 2px dashed rgba(43, 39, 36, .4); border-radius: 10px;
+    text-align: center; padding: 8px 4px 6px;
+  }
+  .icon-cell img { width: 58px; height: 58px; display: block; margin: 0 auto 3px; }
+  .icon-cell b { display: block; font-family: var(--font-hand); font-size: 12px; line-height: 1.25; }
+  .icon-cell span { display: block; font-size: 10px; color: var(--ink-soft); line-height: 1.3; }
+
+  .hud-lower { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 12px; }
+  .logo-usage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--paper-warm); border: 2px dashed rgba(43, 39, 36, .4); border-radius: 10px; padding: 8px; }
+  .logo-usage img.big { width: min(320px, 88%); height: auto; }
+  .logo-usage img.small { width: 150px; height: auto; opacity: .95; }
+  .logo-usage span { font-size: 10.5px; color: var(--ink-soft); }
+
+  .stars-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 12px 6px 8px; background: var(--paper-warm); border: 2px dashed rgba(43, 39, 36, .4); border-radius: 10px; flex-wrap: wrap; }
+  .stars-row .st { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .stars-row img { display: block; }
+  .stars-row .s1 img { width: 88px; height: 88px; transform: rotate(-5deg); }
+  .stars-row .s2 img { width: 104px; height: 104px; }
+  .stars-row .s3 img { width: 88px; height: 88px; transform: rotate(5deg); }
+  .stars-row span { font-size: 10.5px; color: var(--ink-soft); }
+  .stars-row .s2 span { font-family: var(--font-hand); font-weight: 700; color: var(--ink); font-size: 12px; }
+
+  /* ---------- 贴纸 ---------- */
+  .stickers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stk {
+    background: var(--paper-warm); border: 2px solid rgba(43, 39, 36, .75); border-radius: 11px 13px 10px 14px;
+    box-shadow: 2.5px 3px 0 rgba(43, 39, 36, .12); padding: 8px 8px 7px; text-align: center;
+  }
+  .stk .box {
+    height: 92px; display: flex; align-items: center; justify-content: center;
+    background-color: #F8F4E9; background-image: radial-gradient(rgba(43, 39, 36, .1) 1px, transparent 1.3px);
+    background-size: 11px 11px; border-radius: 7px; margin-bottom: 5px;
+  }
+  .stk img { max-height: 78px; max-width: 100%; width: auto; display: block; }
+  .stk b { display: block; font-family: var(--font-hand); font-size: 12.5px; }
+  .stk span { display: block; font-size: 10px; color: var(--ink-soft); line-height: 1.35; }
+
+  .footer {
+    margin-top: 26px; padding-top: 10px; border-top: 2px dashed rgba(43, 39, 36, .35);
+    font-size: 11.5px; color: var(--ink-soft); text-align: center;
+  }
+  .footer b { font-family: var(--font-hand); color: var(--ink); }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .chars { grid-template-columns: repeat(2, 1fr); }
+    .icon-row { grid-template-columns: repeat(3, 1fr); }
+    .hud-lower { grid-template-columns: 1fr; }
+    .stickers { grid-template-columns: repeat(3, 1fr); }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    body { padding: 12px 8px 30px; }
+    .sheet { padding: 22px 16px 30px 30px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--rule) 33px, var(--rule) 34.6px), linear-gradient(to right, transparent 0, transparent 14px, rgba(224, 120, 120, .5) 14px, rgba(224, 120, 120, .5) 16px, transparent 16px); }
+    .punch { display: none; }
+    .chars { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .char-card .stage { height: 132px; }
+    .char-card .stage img { height: 116px; }
+    .char-card .en { font-size: 14px; }
+    .char-card .key { font-size: 11px; }
+    .demo-row { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .stickers { grid-template-columns: 1fr 1fr; }
+    .icon-row { grid-template-columns: repeat(3, 1fr); }
+    .hud-mock { padding: 8px 7px 10px; }
+    .hud-right img { width: 28px; height: 28px; }
+    .hud-left img { width: 28px; height: 28px; }
+    .hud-left b { font-size: 15px; }
+    .hud-mid .ttl { font-size: 17px; }
+    .hud-top { gap: 2px; }
+    .hud-left { min-width: 0; }
+    .hud-right { min-width: 0; gap: 1px; }
+    .dots { gap: 5px; }
+    .dots i { width: 9px; height: 9px; }
+    .hud-mid .uline { margin-bottom: 3px; }
+    .sec-head h2 { font-size: 20px; }
+    .confetti-grid { grid-template-columns: repeat(4, 58px); }
+    .cf, .cf .px { width: 58px; }
+    .cf .px { height: 58px; background-size: 232px 116px; }
+    .stars-row { gap: 4px; padding: 10px 4px 6px; }
+    .stars-row .s1 img, .stars-row .s3 img { width: 68px; height: 68px; }
+    .stars-row .s2 img { width: 80px; height: 80px; }
+  }
+  @media (max-width: 400px) {
+    .chars { grid-template-columns: 1fr; }
+    .char-card .stage { height: 150px; }
+    .char-card .stage img { height: 134px; }
+    .icon-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <i class="punch p1"></i><i class="punch p2"></i><i class="punch p3"></i><i class="punch p4"></i>
+  <i class="punch p5"></i><i class="punch p6"></i><i class="punch p7"></i>
+
+  <!-- ================= 页头 ================= -->
+  <header class="hero">
+    <img class="logo" src="assets/logo_title.png" alt="手绘投篮 · 笔记本大作战 Logo">
+    <div class="tagline">美术升级包 · <em>角色 / 道具 / 特效 / 图标</em> 预览</div>
+    <div class="chips">
+      <span class="chip">手绘涂鸦</span>
+      <span class="chip gold">笔记本纸</span>
+      <span class="chip red">橙子小人</span>
+      <span class="chip blue">触屏优先 600 逻辑宽</span>
+      <span class="chip">素材 2x 透明底 PNG</span>
+    </div>
+  </header>
+
+  <!-- ================= 01 调色板 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>调色板</h2>
+      <span class="sub">墨 + 纸 + 橙 / 金 / 红 / 绿 / 蓝；括号内为使用位置</span>
+    </div>
+    <div class="palette">
+      <div class="sw"><div class="chipc dark" style="background:#2B2724"></div><div class="nm">墨 INK</div><div class="hx">#2B2724</div><div class="us">主描边 / 五官 / 文字</div></div>
+      <div class="sw"><div class="chipc" style="background:#6F6862"></div><div class="nm">软墨 INK_SOFT</div><div class="hx">#6F6862</div><div class="us">次级线 / 未激活图标</div></div>
+      <div class="sw"><div class="chipc" style="background:#FDFAF1"></div><div class="nm">纸 PAPER</div><div class="hx">#FDFAF1</div><div class="us">页面底 / 按钮纸底</div></div>
+      <div class="sw"><div class="chipc" style="background:#FFFDF6"></div><div class="nm">亮纸 PAPER_WARM</div><div class="hx">#FFFDF6</div><div class="us">弹窗纸卡 / 亮面</div></div>
+      <div class="sw"><div class="chipc" style="background:#F1EADB"></div><div class="nm">暗纸 PAPER_SHADE</div><div class="hx">#F1EADB</div><div class="us">未解锁卡片 / 纸边</div></div>
+      <div class="sw"><div class="chipc" style="background:#E6DCC6"></div><div class="nm">书桌 DESK</div><div class="hx">#E6DCC6</div><div class="us">电脑端桌面背景</div></div>
+      <div class="sw"><div class="chipc" style="background:#FFD08A"></div><div class="nm">橙高光 ORANGE_HI</div><div class="hx">#FFD08A</div><div class="us">果身 / 手 高光起点</div></div>
+      <div class="sw"><div class="chipc" style="background:#F8B25C"></div><div class="nm">橙亮 ORANGE_LIGHT</div><div class="hx">#F8B25C</div><div class="us">果身亮部 / 手</div></div>
+      <div class="sw"><div class="chipc" style="background:#EE993F"></div><div class="nm">橙主 ORANGE</div><div class="hx">#EE993F</div><div class="us">果身主色</div></div>
+      <div class="sw"><div class="chipc" style="background:#CC7222"></div><div class="nm">橙暗 ORANGE_DEEP</div><div class="hx">#CC7222</div><div class="us">果身 / 球 暗部</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#7C3B12"></div><div class="nm">缝线 ORANGE_LINE</div><div class="hx">#7C3B12</div><div class="us">球缝 / 橙色排线</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#E0532F"></div><div class="nm">红 RED</div><div class="hx">#E0532F</div><div class="us">篮圈 / 彩带 / 关闭斜杠</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#C2452A"></div><div class="nm">深红 RED_DEEP</div><div class="hx">#C2452A</div><div class="us">空心球文字 / 公式强调</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#D94F30"></div><div class="nm">暖红 RED_WARM</div><div class="hx">#D94F30</div><div class="us">速度线 / 拖尾 / 副标题</div></div>
+      <div class="sw"><div class="chipc" style="background:#FFF0A6"></div><div class="nm">金高光 GOLD_HI</div><div class="hx">#FFF0A6</div><div class="us">星星渐变左上</div></div>
+      <div class="sw"><div class="chipc" style="background:#FFE27A"></div><div class="nm">金亮 GOLD_LIGHT</div><div class="hx">#FFE27A</div><div class="us">星芒 / 彩带高光</div></div>
+      <div class="sw"><div class="chipc" style="background:#F6C33C"></div><div class="nm">金 GOLD</div><div class="hx">#F6C33C</div><div class="us">星星主色 / 下一关按钮</div></div>
+      <div class="sw"><div class="chipc" style="background:#D99A1F"></div><div class="nm">金暗 GOLD_SHADOW</div><div class="hx">#D99A1F</div><div class="us">星星排线 / 碎屑</div></div>
+      <div class="sw"><div class="chipc" style="background:#F7FAFD"></div><div class="nm">银亮 SILVER</div><div class="hx">#E6ECF3</div><div class="us">银星主色（P1）</div></div>
+      <div class="sw"><div class="chipc" style="background:#AAB4C2"></div><div class="nm">银暗 SILVER_SHADE</div><div class="hx">#AAB4C2</div><div class="us">银星暗部 / 描边 #6F7B8C</div></div>
+      <div class="sw"><div class="chipc" style="background:#6AA85A"></div><div class="nm">绿 GREEN</div><div class="hx">#6AA85A</div><div class="us">篱笆墙 / 方块斜线</div></div>
+      <div class="sw"><div class="chipc" style="background:#8CC47A"></div><div class="nm">叶绿 LEAF</div><div class="hx">#8CC47A</div><div class="us">头顶叶子主色</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#3F7A46"></div><div class="nm">深绿 GREEN_DEEP</div><div class="hx">#3F7A46</div><div class="us">叶子暗部 / 进啦文字</div></div>
+      <div class="sw"><div class="chipc" style="background:#4D8FC4"></div><div class="nm">蓝 BLUE</div><div class="hx">#4D8FC4</div><div class="us">篮架斜线 / 彩带</div></div>
+      <div class="sw"><div class="chipc dark" style="background:#4A7FC0"></div><div class="nm">进度蓝 BLUE_LINE</div><div class="hx">#4A7FC0</div><div class="us">已通关进度点 / fx 下划线</div></div>
+      <div class="sw"><div class="chipc" style="background:#9CC4E6"></div><div class="nm">浅蓝 BLUE_LIGHT</div><div class="hx">#9CC4E6</div><div class="us">纸飞机侧翼 / 水花</div></div>
+      <div class="sw"><div class="chipc" style="background:#8FC7E8"></div><div class="nm">汗蓝 SWEAT</div><div class="hx">#8FC7E8</div><div class="us">汗滴（亮 #D9F0FA / 暗 #63A9D4）</div></div>
+      <div class="sw"><div class="chipc" style="background:#F0CF7C"></div><div class="nm">胶带 TAPE</div><div class="hx">#F0CF7C·86%</div><div class="us">纸胶带 / 荧光笔</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 02 线条规范 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>线宽层级 · boil 节拍</h2>
+      <span class="sub">全部圆头圆角；轮廓两遍描边，第二遍错位 ±1.1px</span>
+    </div>
+    <div class="lines">
+      <div class="line-card">
+        <svg viewBox="0 0 200 26" aria-hidden="true"><path d="M8 15 Q 30 10 52 14 T 96 13 T 140 14 T 190 12" fill="none" stroke="#2B2724" stroke-width="3.2" stroke-linecap="round"/><path d="M10 16.4 Q 34 12 58 15.4 T 102 14.6 T 146 15.2 T 188 13.6" fill="none" stroke="#2B2724" stroke-width="1.2" stroke-linecap="round" opacity=".35"/></svg>
+        <div class="lt">L0 主轮廓 · 3.2px</div>
+        <div class="ld">小人身体 / 篮球 / HUD 圆环 / 纸卡外框 · 2 遍 · amp 0.9</div>
+      </div>
+      <div class="line-card">
+        <svg viewBox="0 0 200 26" aria-hidden="true"><path d="M8 15 Q 34 11 60 14 T 110 13 T 190 13" fill="none" stroke="#2B2724" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <div class="lt">L1 结构 · 2.8–3.0px</div>
+        <div class="ld">四肢 / 星形外框 / 篮圈外沿 / HUD 图标主笔画 · 2 遍 · amp 0.7</div>
+      </div>
+      <div class="line-card">
+        <svg viewBox="0 0 200 26" aria-hidden="true"><path d="M8 15 Q 34 11 60 14.5 T 110 13.5 T 190 13" fill="none" stroke="#2B2724" stroke-width="2.3" stroke-linecap="round" opacity=".88"/></svg>
+        <div class="lt">L2 细节 · 2.2–2.6px</div>
+        <div class="ld">五官 / 篮网 / 球缝 / 胶带边 / 公式卡外框 · 1–2 遍 · amp 0.5</div>
+      </div>
+      <div class="line-card">
+        <svg viewBox="0 0 200 26" aria-hidden="true"><path d="M8 15 Q 34 11 60 14.5 T 110 13.5 T 190 13" fill="none" stroke="#7C3B12" stroke-width="2.0" stroke-linecap="round" opacity=".55"/><path d="M20 10 Q 50 8 86 10" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg>
+        <div class="lt">L3 排线 / 高光 · 1.6–2.2px</div>
+        <div class="ld">暗部排线 / 左上高光弧 · 1 遍 · 不抖</div>
+      </div>
+      <div class="line-card">
+        <svg viewBox="0 0 200 26" aria-hidden="true"><path d="M8 15 Q 34 11 60 14.5 T 110 13.5 T 190 13" fill="none" stroke="#2B2724" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><path d="M8 18 Q 34 15 60 17 T 110 16.5 T 190 16" fill="none" stroke="#E07878" stroke-width="1.4" stroke-linecap="round" opacity=".65"/></svg>
+        <div class="lt">L4 细线 · 1.0–1.4px</div>
+        <div class="ld">星内淡线 / 木纹 / 装订线 / 航线 · 1 遍</div>
+      </div>
+      <div class="line-card" style="border-style:solid; background:#FBF6E4;">
+        <div class="lt" style="margin-bottom:3px;">boil 沸腾节拍</div>
+        <div class="ld"><b style="font-family:var(--font-hand);">6 fps</b> 切换 4 帧种子 <code style="font-family:Consolas,monospace;font-size:11px;">floor(t*6)%4 * 3</code>；只抖轮廓与纸卡外框，<b>五官 / 文字 / 星内高光不抖</b>；振幅 ≤1.3px。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 橙子小人 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>橙子小人 · 四态</h2>
+      <span class="sub">果身 48×55（rx24 × ry27.5），头顶两片叶子 · 原点 = 脚底中心</span>
+    </div>
+    <div class="chars">
+      <div class="char-card">
+        <div class="stage"><span class="floor"></span><img src="assets/char_idle.png" alt="橙子小人 待机"></div>
+        <div class="body">
+          <div class="en">idle 待机<span class="tag">P0</span></div>
+          <div class="trig">瞄准待机 / 飞行 180ms 后</div>
+          <ul class="key">
+            <li><b>呼吸 2600ms</b>：scaleY 1↔1.022，scaleX 反向</li>
+            <li><b>眨眼 3400ms</b>：闭眼 130ms</li>
+            <li>右手举起招手 ±3°，叶子摆 ±5°</li>
+            <li>飞行时瞳孔跟随篮球 ±2px</li>
+          </ul>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="stage"><span class="floor"></span><img src="assets/char_draw.png" alt="橙子小人 拉弓蓄力"></div>
+        <div class="body">
+          <div class="en">draw 拉弓蓄力<span class="tag">P0</span></div>
+          <div class="trig">按住拖动，p = 拉距 / MAX_PULL</div>
+          <ul class="key">
+            <li><b>后仰</b>：-0.10 → -0.24 rad（p=1 为 -13.8°）</li>
+            <li><b>下压</b>：scale 1.05 / 0.95，屈膝</li>
+            <li>p≥0.35 咬牙；p≥0.55 冒汗</li>
+            <li>p≥0.3 身后红线；p&gt;0.92 9Hz 颤抖</li>
+            <li>跟手平滑 <b>dt×18</b>（约 60ms）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="stage"><span class="floor"></span><img src="assets/char_celebrate.png" alt="橙子小人 庆祝"></div>
+        <div class="body">
+          <div class="en">celebrate 庆祝<span class="tag">P0</span></div>
+          <div class="trig">S.mode === 'won'</div>
+          <ul class="key">
+            <li>循环 <b>760ms</b>：下蹲 140 → 滞空 280 → 落地 140 → 回弹 200</li>
+            <li>跳高 <b>26px</b>，双臂 V 字，弯眼大笑</li>
+            <li>落地 scale 1.08 / 0.86 + 起尘 3 粒</li>
+            <li>每 280ms 头侧冒星芒</li>
+          </ul>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="stage"><span class="floor"></span><img src="assets/char_sad.png" alt="橙子小人 失落"></div>
+        <div class="body">
+          <div class="en">sad 失落<span class="tag">P0</span></div>
+          <div class="trig">shot.missShown 后 0.5–0.7s</div>
+          <ul class="key">
+            <li>scale <b>1.04 / 0.94</b>，倾斜 +0.05 rad</li>
+            <li>八字眉 + 瘪嘴 + 垂肩</li>
+            <li>叶子耷拉 +0.72 rad</li>
+            <li>汗滴 700ms 下滑 <b>10px</b> 淡出</li>
+            <li>浅呼吸 1400ms；nextShot 200ms 回正</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-title">动态节拍示意（CSS 近似，仅用于评审感受节奏；实际以 Canvas 参数为准）</div>
+      <div class="demo-row">
+        <div class="demo-cell">
+          <div class="pad"><img class="anim-idle" src="assets/char_idle.png" alt="待机呼吸示意"></div>
+          <div class="cap"><b>idle · 2.6s 呼吸</b>脚底固定，只做轻微挤压</div>
+        </div>
+        <div class="demo-cell">
+          <div class="pad"><img class="anim-draw" src="assets/char_draw.png" alt="拉弓后仰示意"></div>
+          <div class="cap"><b>draw · 跟手后仰</b>p=1 时 -13.8°，咬牙冒汗</div>
+        </div>
+        <div class="demo-cell">
+          <div class="pad"><img class="anim-celebrate" src="assets/char_celebrate.png" alt="庆祝弹跳示意"></div>
+          <div class="cap"><b>celebrate · 0.76s 弹跳</b>跳高 26px，落地压扁</div>
+        </div>
+        <div class="demo-cell">
+          <div class="pad"><img class="anim-sad" src="assets/char_sad.png" alt="失落垂头示意"></div>
+          <div class="cap"><b>sad · 垂头丧气</b>压扁 + 汗滴下滑</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 篮球 & 星星 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>篮球 · 路上的星星</h2>
+      <span class="sub">R=24 与 R=19.5；金 = 已获得 / 可收集，银 = P1 次星，空心 = 未获得</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ct">篮球 ball <span class="mini-tag">R = 24 · 72×72</span></div>
+        <div class="stage-light">
+          <div class="ball-demo"><span class="sh"></span><img src="assets/ball.png" width="108" height="108" alt="篮球 2x"></div>
+          <div class="ball-demo"><span class="sh" style="width:60%;height:6px;bottom:-4px;"></span><img src="assets/ball.png" width="54" height="54" alt="篮球 1x"></div>
+        </div>
+        <ul class="spec">
+          <li><b>渐变</b>：<code>#FFC680→#F7AA54→#E98F38→#C96B1F</code></li>
+          <li><b>球缝</b> <code>#7C3B12</code> 2.5px：十字 + 两条侧弧 + 交点墨点</li>
+          <li><b>高光</b>：r=0.61R 圆弧 3.4px <code>#FFF0D2·90%</code></li>
+          <li><b>形变</b>：待机呼吸 ±2.2%；出手沿速度拉长 1.20/0.84（90ms）；撞击压扁 0.80 → 回弹 1.05（160ms）</li>
+          <li><b>拖尾</b>：22ms 采样 ×14，半径 2+4a，<code>#D94F30·24%a</code></li>
+          <li><b>阴影</b>：rx 28→17、α 0.20→0.05 随高度衰减</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ct">星星三态 <span class="mini-tag">64×64 · R 19.5 / r 8.4</span></div>
+        <div class="stage-light" style="gap:2px;">
+          <div class="star-demo"><img src="assets/star_gold.png" alt="金星"><span class="sn">金 gold</span><span>已获得 / 可收集</span></div>
+          <div class="star-demo"><img src="assets/star_silver.png" alt="银星"><span class="sn">银 silver · P1</span><span>次星 / 历史最佳</span></div>
+          <div class="star-demo"><img src="assets/star_hollow.png" alt="空心星"><span class="sn">空心 hollow</span><span>未获得</span></div>
+        </div>
+        <ul class="spec">
+          <li><b>待机</b>：浮动 ±3px（3 rad/s）+ 摇摆 ±0.08 rad + 呼吸缩放 ±3.5%</li>
+          <li><b>光晕</b>：径向 <code>rgba(255,216,74,.36→.15→0)</code> 到 1.68R，5 rad/s 脉动</li>
+          <li><b>星芒</b>：右上 (+24,-18)，4 角星 R 4.8+1.6g</li>
+          <li><b>吃到</b>：光环 r18→46（240ms）+ 6 星芒 + 4 圆点 + 2 短划</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ct">彩带粒子图集 <span class="mini-tag">224×112 · 4×2 格</span></div>
+        <div class="confetti-wrap">
+          <div class="confetti-grid">
+            <div class="cf"><div class="px" style="background-position:0 0"></div><span>红波浪带</span></div>
+            <div class="cf"><div class="px" style="background-position:-64px 0"></div><span>金纸屑</span></div>
+            <div class="cf"><div class="px" style="background-position:-128px 0"></div><span>绿短划</span></div>
+            <div class="cf"><div class="px" style="background-position:-192px 0"></div><span>蓝卷纸</span></div>
+            <div class="cf"><div class="px" style="background-position:0 -64px"></div><span>橙圆点</span></div>
+            <div class="cf"><div class="px" style="background-position:-64px -64px"></div><span>红星</span></div>
+            <div class="cf"><div class="px" style="background-position:-128px -64px"></div><span>横线纸片</span></div>
+            <div class="cf"><div class="px" style="background-position:-192px -64px"></div><span>金四角芒</span></div>
+          </div>
+          <div class="confetti-meta">
+            <b>程序化 kind：</b><code>spark / star / dash / dot / ribbon / paper</code><br>
+            重力 520 px/s²、阻力 0.8/s、转速 ±10 rad/s；<br>
+            <b>入筐水花</b>：空心 20 粒（白 40% 金 25% 红 15% 蓝 15% 墨 5%），打板 12 粒；<br>
+            <b>过关</b>：篮筐 22 粒 + 页面中心 16 粒；<br>
+            图像仅作静帧参考，运行期建议直接用 Canvas 画（更轻、可 boil）。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 HUD / 图标 / 标题 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>HUD · 图标 · 标题 Logo</h2>
+      <span class="sub">四个圆按钮 r=20（触控热区 r=33）· 一屏实景组合模拟如下</span>
+    </div>
+
+    <div class="hud-mock" aria-label="HUD 顶部栏组合示意">
+      <div class="hud-top">
+        <div class="hud-left">
+          <img src="assets/star_progress.png" alt="星星进度"><b>2/3</b>
+        </div>
+        <div class="hud-mid">
+          <div class="ttl">笔记本 3</div>
+          <div class="uline"></div>
+          <div class="dots" aria-hidden="true">
+            <i class="done"></i><i class="done"></i><i class="cur"></i><i class="next"></i><i class="next"></i><i class="next"></i><i class="next"></i><i class="next"></i>
+          </div>
+        </div>
+        <div class="hud-right">
+          <img src="assets/hud_restart.png" alt="重来">
+          <img src="assets/hud_sound.png" alt="声音开">
+          <img src="assets/hud_formula_on.png" alt="公式开">
+          <img src="assets/hud_levels.png" alt="选关">
+        </div>
+      </div>
+      <div class="hud-caption">左：星星进度（金星 + got/tot）· 中：标题「笔记本 N」+ 8 个进度点（蓝=已通关 / 墨=当前 / 空心=未到）· 右：重来 / 声音 / 公式 fx / 选关（顺序从右到左）</div>
+    </div>
+
+    <div class="icon-row">
+      <div class="icon-cell"><img src="assets/hud_restart.png" alt="重来图标"><b>重来 restart</b><span>圆弧 r8.8 · 箭头 8.2</span></div>
+      <div class="icon-cell"><img src="assets/hud_sound.png" alt="声音开图标"><b>声音 开 sound</b><span>喇叭 + 两圈声波</span></div>
+      <div class="icon-cell"><img src="assets/hud_sound_off.png" alt="声音关图标"><b>声音 关 sound_off</b><span>灰喇叭 + 红斜杠</span></div>
+      <div class="icon-cell"><img src="assets/hud_formula.png" alt="公式关图标"><b>公式 关 formula</b><span>灰 fx · #7A7168</span></div>
+      <div class="icon-cell"><img src="assets/hud_formula_on.png" alt="公式开图标"><b>公式 开 formula_on</b><span>墨 fx + 蓝下划线</span></div>
+      <div class="icon-cell"><img src="assets/hud_levels.png" alt="选关图标"><b>选关 levels</b><span>2×2 方框 · 右上金</span></div>
+    </div>
+
+    <div class="hud-lower">
+      <div class="logo-usage">
+        <img class="big" src="assets/logo_title.png" alt="标题 Logo 大尺寸">
+        <img class="small" src="assets/logo_title.png" alt="标题 Logo 小尺寸">
+        <span>logo_title.png · 760×340（逻辑 380×170）· 74KB · 用于启动页 / 分享封面 / 选关弹窗「全部通关」标题 · 小尺寸 150px 仍清晰</span>
+      </div>
+      <div>
+        <div class="stars-row">
+          <div class="st s1"><img src="assets/star_gold.png" alt="获得金星"><span>已获得 gold</span></div>
+          <div class="st s2"><img src="assets/star_gold.png" alt="获得金星"><span>逐颗弹出 140ms 间隔</span></div>
+          <div class="st s3"><img src="assets/star_hollow.png" alt="未获得空心星"><span>未获得 hollow</span></div>
+        </div>
+        <div class="hud-caption">过关弹窗三星：R 28 / r 12，间距 70，easeOutBack 0.35→1（200ms）；弹窗 / 选关卡片的星统一用同一套星样式</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 贴纸 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>贴纸 / 涂鸦（P1）</h2>
+      <span class="sub">不挡 HUD、公式卡文字、触控热区与弹道；透明度 0.7–0.9，每屏 2–3 个</span>
+    </div>
+    <div class="stickers">
+      <div class="stk">
+        <div class="box"><img src="assets/sticker_paperplane.png" alt="纸飞机贴纸"></div>
+        <b>纸飞机 72×72</b>
+        <span>右上 (W-74,128) · -0.15rad · α.8；P1 可慢飞</span>
+      </div>
+      <div class="stk">
+        <div class="box"><img src="assets/sticker_sweatdrop.png" alt="汗滴贴纸"></div>
+        <b>汗滴 48×48</b>
+        <span>拉弓 / 失落状态；p&gt;0.9 可甩 2 颗</span>
+      </div>
+      <div class="stk">
+        <div class="box"><img src="assets/sticker_pencilshavings.png" alt="铅笔屑贴纸"></div>
+        <b>铅笔屑 80×60</b>
+        <span>地面 (bx+36, floorY-4) · -0.2rad · 画在背景层</span>
+      </div>
+      <div class="stk">
+        <div class="box"><img src="assets/sticker_tape.png" alt="纸胶带贴纸"></div>
+        <b>纸胶带 100×34</b>
+        <span>公式卡左上 / 过关纸卡顶部中央 96×22</span>
+      </div>
+      <div class="stk">
+        <div class="box"><img src="assets/sticker_sparkle.png" alt="星芒贴纸"></div>
+        <b>星芒 56×56</b>
+        <span>庆祝 / 弹窗标题两侧（R=7，α.9）</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px; margin-bottom:0;">
+      <b>落位提醒：</b>公式卡占 <code>x 14..300, y 96..224</code>，四个按钮热区是以圆心 r=33 的圆；贴纸请避开这些区域以及甜点弹道（星星连线）附近，避免让人误以为是可收集物。
+    </p>
+  </section>
+
+  <footer class="footer">
+    <b>文件：</b>art/ART_GUIDE_CHAR.md（量化规范）· art/assets/INDEX.md（素材清单）· art/_src/（生成源码，可重新渲染）<br>
+    所有素材均为 2x 透明底 PNG，单张 ≤100KB，逻辑坐标基于 600 宽竖版页面；预览页无 JS、无外部依赖，可直接用浏览器打开。
+  </footer>
+</div>
+</body>
+</html>

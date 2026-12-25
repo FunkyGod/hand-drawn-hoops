@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "title": "Hand-Drawn Hoops: Notebook Battle",
+    "desc": "Pull back and shoot: 3 notebooks, 15 levels, a 78% sweet-spot power bar, and real projectile physics driving every shot.",
+    "howto": [
+      "Press and drag back to draw the bow, then release to shoot; mouse works on desktop",
+      "Pull to around the 78% sweet spot for a clean swish",
+      "Collect stars along the arc across 3 chapters and 15 levels",
+      "Use arcs to clear fences, floating blocks, moving hoops, and wind fans"
+    ],
+    "hint": "Drag back and release; sweet spot at 78%",
+    "tags": ["Casual", "Basketball", "Physics"]
+  },
+  "ui": {
+    "retryLevel": "Retry",
+    "nextLevel": "Next",
+    "levelProgress": "Level {level}",
+    "statusProgress": "Level {level}",
+    "demoMissed": "Missed"
+  }
+}

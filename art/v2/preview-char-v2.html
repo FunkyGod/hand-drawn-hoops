@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小橘 v2 · 390×844 合成预览（待机 / 拉弓 / 进球 / 过关）</title>
+<style>
+  :root {
+    --sun: #FFC83D; --sunLight: #FFE38A; --sunHi: #FFF3B0; --sunDeep: #F29A2E;
+    --coral: #FF6B4A; --coralDeep: #E04A35; --coralLight: #FF9A7A; --coralHi: #FFC2AC;
+    --cream: #F7EFDD; --creamLight: #FFF8E7; --creamShade: #E9DCC3;
+    --ink: #2A2F45; --outline: #3E3451; --plum: #4A3B63; --plumDeep: #33284A;
+    --sky: #6FA8E8; --skyLight: #A8D0F5; --skyDeep: #3F7FCC;
+    --leaf: #6DBE6A; --leafDeep: #3E8F5A;
+    --gold: #FFD257; --goldHi: #FFF6C8; --goldDeep: #E58A20;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; padding: 0; background: #EADCC4; color: var(--ink);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  body {
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(255,248,220,.95), transparent 42%),
+      radial-gradient(ellipse at 92% 12%, rgba(255,214,160,.4), transparent 46%),
+      repeating-linear-gradient(94deg, rgba(150,104,66,.07) 0 3px, transparent 3px 26px),
+      linear-gradient(160deg, #F0E1C8 0%, #E5D2B4 55%, #D8C2A0 100%);
+    min-height: 100vh;
+  }
+  /* ------ gallery chrome (hidden in ?scene= mode) ------ */
+  .sheet-head { padding: 22px 30px 6px; }
+  .sheet-head h1 { margin: 0 0 4px; font-size: 25px; font-weight: 900; letter-spacing: .5px; color: #3A3054; }
+  .sheet-head p { margin: 0; font-size: 13px; color: #6B5C82; font-weight: 600; }
+  .gallery { display: flex; gap: 24px; padding: 16px 28px 30px; align-items: flex-start; flex-wrap: wrap; }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .phone-cap { font-size: 13px; font-weight: 800; color: #4D4068; letter-spacing: .4px; }
+  .phone-cap b { color: #C2452A; }
+  .phone {
+    width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 34px;
+    box-shadow: 0 18px 38px rgba(58,42,80,.28), 0 3px 0 rgba(255,255,255,.5) inset, 0 0 0 7px #2E2540, 0 0 0 9px #47395F;
+    background: #FBF3E1; flex: none;
+  }
+  body.single { background: #FBF3E1; }
+  body.single .sheet-head, body.single .phone-cap { display: none; }
+  body.single .phone { border-radius: 0; box-shadow: none; }
+  body.single .gallery { display: block; padding: 0; }
+  body.single .phone-wrap { display: block; }
+  body.single .phone-wrap:not(.active-scene) { display: none; }
+
+  /* ------ scene background ------ */
+  .screen { position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 10% 6%, rgba(255,247,205,.98), rgba(255,247,205,0) 42%),
+      radial-gradient(ellipse at 84% 16%, rgba(255,224,160,.42), rgba(255,224,160,0) 46%),
+      repeating-linear-gradient(0deg, rgba(111,168,232,.15) 0 1.4px, transparent 1.4px 30px),
+      linear-gradient(162deg, #FDF7EB 0%, #F8EEDB 52%, #EFDFC6 100%);
+  }
+  .screen.scene-draw {
+    background:
+      radial-gradient(ellipse at 10% 8%, rgba(255,238,180,.95), rgba(255,238,180,0) 44%),
+      radial-gradient(ellipse at 80% 12%, rgba(255,200,130,.38), rgba(255,200,130,0) 46%),
+      repeating-linear-gradient(0deg, rgba(111,168,232,.13) 0 1.4px, transparent 1.4px 30px),
+      linear-gradient(160deg, #FBF2E0 0%, #F3E4CC 55%, #E6D0B2 100%);
+  }
+  .screen.scene-score {
+    background:
+      radial-gradient(ellipse at 76% 28%, rgba(255,238,170,.95), rgba(255,238,170,0) 45%),
+      radial-gradient(ellipse at 10% 8%, rgba(255,246,200,.85), rgba(255,246,200,0) 42%),
+      repeating-linear-gradient(0deg, rgba(111,168,232,.13) 0 1.4px, transparent 1.4px 30px),
+      linear-gradient(160deg, #FCF5E6 0%, #F7E8CF 55%, #EBD6B7 100%);
+  }
+  .screen.scene-clear {
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255,240,180,.85), rgba(255,240,180,0) 55%),
+      radial-gradient(ellipse at 12% 6%, rgba(255,230,170,.7), rgba(255,230,170,0) 42%),
+      linear-gradient(165deg, #F3E6CC 0%, #E6D2AF 60%, #D8BE96 100%);
+  }
+  .bg-margin { position: absolute; left: 36px; top: 0; width: 2px; height: 100%; background: rgba(255,107,74,.22); }
+  .bg-margin2 { position: absolute; left: 44px; top: 0; width: 1px; height: 100%; background: rgba(111,168,232,.18); }
+  .bg-holes { position: absolute; left: 9px; top: 0; width: 18px; height: 100%;
+    background: radial-gradient(circle at 9px 34px, rgba(255,255,255,.9) 0 0, rgba(255,255,255,.9) 0), none; }
+  .bg-light { position: absolute; left: -120px; top: -150px; width: 360px; height: 660px;
+    background: linear-gradient(118deg, rgba(255,248,210,.8), rgba(255,248,210,0) 62%);
+    transform: rotate(-16deg); pointer-events: none; }
+  .bg-light2 { position: absolute; left: 40px; top: -180px; width: 150px; height: 720px;
+    background: linear-gradient(100deg, rgba(255,246,200,.45), rgba(255,246,200,0) 70%);
+    transform: rotate(-18deg); pointer-events: none; }
+  .bg-desk-edge { position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background: linear-gradient(#D9C29E, #C8AC82); box-shadow: 0 2px 6px rgba(74,59,99,.18); opacity: .65; }
+  .tape { position: absolute; padding: 6px 18px; border-radius: 2px; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    color: rgba(86,58,24,.72); box-shadow: 0 1px 2px rgba(74,59,99,.16); opacity: .92; }
+  .tape::before { content:''; position:absolute; inset:0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 3px, transparent 3px 7px); }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 138px;
+    background:
+      repeating-linear-gradient(90deg, rgba(112,68,38,.16) 0 2px, transparent 2px 58px),
+      linear-gradient(180deg, #E2B27D 0%, #D29A67 46%, #BE8555 100%);
+    box-shadow: 0 -3px 0 rgba(255,236,205,.55), 0 -10px 18px rgba(74,59,99,.12);
+  }
+  .floor::before { content:''; position:absolute; left:0; right:0; top:0; height: 7px;
+    background: linear-gradient(180deg, rgba(255,248,224,.9), rgba(236,204,160,.4)); }
+  .floor::after { content:''; position:absolute; left:0; right:0; top: 66px; height: 2px; background: rgba(112,68,38,.18); }
+  .floor-glow { position: absolute; left: -30px; top: 620px; width: 280px; height: 220px;
+    background: radial-gradient(ellipse at 40% 40%, rgba(255,248,214,.55), rgba(255,248,214,0) 65%); }
+
+  /* ------ HUD ------ */
+  .hud { position: absolute; left: 12px; right: 12px; top: 14px; height: 54px; display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+  .badge-wrap { position: relative; width: 134px; height: 60px; flex: none; }
+  .badge-wrap img { position: absolute; left: 0; top: 0; width: 134px; height: 60px; }
+  .badge-wrap .cnt { position: absolute; left: 60px; right: 8px; top: 0; height: 60px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: #5A3524; letter-spacing: .5px; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+  .badge-wrap .cnt small { font-size: 11px; color: #8A6040; font-weight: 800; margin-left: 1px; }
+  .badge-wrap.pulse { animation: none; transform: scale(1.04); transform-origin: 22% 50%; }
+  .hud-btns { display: flex; gap: 5px; align-items: center; }
+  .hud-btn { width: 37px; height: 37px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 34% 26%, #FFFDF4 0%, #F5E7CF 56%, #DCC5A0 100%);
+    box-shadow: 0 3px 0 rgba(74,59,99,.24), 0 5px 8px rgba(74,59,99,.14), inset 0 0 0 2px rgba(255,255,255,.85); }
+  .hud-btn img { width: 31px; height: 31px; display: block; }
+  .hud-btn.pressed { transform: scale(.94); box-shadow: 0 1px 0 rgba(74,59,99,.24), inset 0 0 0 2px rgba(255,255,255,.7); }
+  .title-chip { position: absolute; left: 14px; top: 76px; padding: 5px 12px 5px 10px; border-radius: 12px; z-index: 19;
+    background: linear-gradient(180deg, rgba(255,254,248,.96), rgba(250,240,222,.94));
+    box-shadow: 0 2px 0 rgba(74,59,99,.12), inset 0 0 0 1.5px rgba(255,200,61,.72);
+    font-size: 12px; font-weight: 800; color: #4D4068; display: flex; align-items: center; gap: 6px; }
+  .title-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 2px rgba(255,200,61,.28); display: inline-block; }
+
+  /* ------ formula card ------ */
+  .formula { position: absolute; left: 13px; top: 112px; width: 190px; padding: 9px 11px 8px; border-radius: 13px; z-index: 18;
+    background: linear-gradient(160deg, rgba(255,254,248,.97), rgba(249,239,220,.96));
+    box-shadow: 0 4px 0 rgba(74,59,99,.12), 0 8px 14px rgba(74,59,99,.12), inset 0 0 0 1.5px rgba(111,168,232,.42);
+    border: 1.5px solid rgba(255,255,255,.7); }
+  .formula .ftape { position: absolute; left: 68px; top: -8px; width: 48px; height: 15px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,227,138,.9), rgba(255,200,61,.82)); opacity: .92;
+    box-shadow: 0 1px 2px rgba(74,59,99,.16); transform: rotate(-2deg); }
+  .formula .fh { font-size: 10px; font-weight: 900; color: #4D6FA8; letter-spacing: .8px; margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .formula .fh b { color: #C2452A; }
+  .formula .frow { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; color: #3A3054; margin-top: 2px; }
+  .formula .frow span { font-size: 10.5px; color: #7B6B92; font-weight: 700; }
+  .formula .frow em { font-style: normal; color: #C2452A; font-weight: 900; }
+  .formula .fbar { margin-top: 5px; height: 4px; border-radius: 2px; background: rgba(74,59,99,.14); overflow: hidden; }
+  .formula .fbar i { display: block; height: 100%; width: 78%; border-radius: 2px; background: linear-gradient(90deg, #6DBE6A, #FFC83D 55%, #FF6B4A); }
+
+  /* ------ hoop / ball / char ------ */
+  .hoop { position: absolute; width: 143px; height: 143px; z-index: 8; }
+  .hoop img { position: absolute; left: 0; top: 0; width: 143px; height: 143px; display: block; }
+  .hoop-glow { position: absolute; width: 190px; height: 130px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,236,160,.55), rgba(255,236,160,0) 68%); pointer-events: none; }
+  .char { position: absolute; width: 150px; height: 157px; z-index: 14; }
+  .char img { width: 150px; height: 157px; display: block; }
+  .ball { position: absolute; z-index: 16; }
+  .ball img { width: 100%; height: 100%; display: block; }
+  .route-star { position: absolute; z-index: 12; }
+  .route-star img { width: 100%; height: 100%; display: block; }
+  .float-star { position: absolute; z-index: 17; }
+  .float-star img { width: 100%; height: 100%; display: block; }
+  .fx { position: absolute; z-index: 19; pointer-events: none; }
+  .fx img { width: 100%; height: 100%; display: block; }
+  .band { position: absolute; height: 12px; z-index: 15; transform-origin: 50% 50%; pointer-events: none; }
+  .band img { width: 100%; height: 100%; display: block; }
+  .dot { position: absolute; width: 14px; height: 14px; z-index: 15; }
+  .dot img { width: 100%; height: 100%; display: block; }
+  .hit-x { position: absolute; width: 46px; height: 46px; z-index: 16; }
+  .hit-x img { width: 100%; height: 100%; display: block; }
+  .ring { position: absolute; z-index: 15; border-radius: 50%; border: 2px solid rgba(255,253,246,.95); box-shadow: 0 0 10px rgba(255,236,160,.8); }
+
+  /* ------ bottom hint / power bar ------ */
+  .hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; z-index: 18;
+    padding: 8px 15px; border-radius: 18px; background: rgba(255,253,246,.94);
+    box-shadow: 0 3px 0 rgba(74,59,99,.14), inset 0 0 0 1.5px rgba(255,200,61,.65);
+    font-size: 11.5px; font-weight: 800; color: #5B4B78; white-space: nowrap; }
+  .hint b { color: #C2452A; }
+  .powerbar { position: absolute; left: 50px; top: 738px; width: 290px; height: 62px; z-index: 22; }
+  .powerbar .pb-frame { position: absolute; left: 0; top: 0; width: 290px; height: 58px; }
+  .powerbar .pb-fill { position: absolute; left: 14.5px; top: 14.5px; height: 29px; border-radius: 14.5px; overflow: hidden; }
+  .powerbar .pb-fill img { height: 100%; width: auto; display: block; }
+  .powerbar .pb-marker { position: absolute; width: 40px; height: 65px; top: -16px; }
+  .powerbar .pb-marker img { width: 100%; height: 100%; display: block; }
+  .powerbar .pb-label { position: absolute; font-size: 11px; font-weight: 900; color: #B26A14; text-shadow: 0 1px 0 rgba(255,255,255,.85); }
+  .powerbar .pb-val { position: absolute; right: 2px; top: -1px; font-size: 13px; font-weight: 900; color: #3A3054; text-shadow: 0 1px 0 rgba(255,255,255,.9); }
+  .powerbar .pb-val em { font-style: normal; color: #C2452A; }
+
+  /* ------ score scene ------ */
+  .bigword { position: absolute; z-index: 24; text-align: center; font-weight: 900; letter-spacing: 1px;
+    font-size: 38px; color: #C2452A; -webkit-text-stroke: 6px #FFF8E7; paint-order: stroke fill;
+    text-shadow: 0 4px 0 rgba(126,42,44,.28), 0 8px 16px rgba(126,42,44,.22); }
+  .subword { position: absolute; z-index: 24; font-size: 13px; font-weight: 900; color: #5A3524;
+    padding: 5px 13px; border-radius: 12px; background: linear-gradient(180deg, #FFF6C8, #FFD257);
+    box-shadow: 0 2px 0 rgba(140,74,28,.35), inset 0 0 0 1.5px rgba(255,255,255,.65); }
+  .confetti, .spark { position: absolute; z-index: 23; background-repeat: no-repeat; pointer-events: none; }
+  .flash { position: absolute; inset: 0; z-index: 22; pointer-events: none;
+    background: radial-gradient(circle at 78% 28%, rgba(255,250,214,.7), rgba(255,240,170,0) 46%); }
+  .flying-star { position: absolute; z-index: 24; }
+  .flying-star img { width: 100%; height: 100%; display: block; }
+
+  /* ------ clear scene (win card) ------ */
+  .dim { position: absolute; inset: 0; background: rgba(62,52,81,.34); z-index: 25; }
+  .wincard { position: absolute; left: 35px; top: 128px; width: 320px; height: 414px; border-radius: 24px; z-index: 27;
+    background:
+      radial-gradient(ellipse at 20% 8%, rgba(255,255,255,.9), rgba(255,255,255,0) 46%),
+      repeating-linear-gradient(0deg, rgba(111,168,232,.07) 0 1.2px, transparent 1.2px 22px),
+      linear-gradient(160deg, #FFFEF8 0%, #FBF2E0 46%, #EEDBBB 100%);
+    box-shadow: 0 10px 0 rgba(62,52,81,.25), 0 24px 38px rgba(42,30,64,.36), inset 0 0 0 2px rgba(255,255,255,.85), inset 0 0 0 5px rgba(255,200,61,.4);
+  }
+  .wincard::before { content:''; position:absolute; inset: 9px; border-radius: 17px; border: 1.6px dashed rgba(255,200,61,.65); pointer-events:none; }
+  .wincard .wtape { position: absolute; width: 76px; height: 22px; border-radius: 3px; opacity: .95;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px), linear-gradient(90deg, #FF9A7A, #FF6B4A);
+    box-shadow: 0 2px 3px rgba(74,59,99,.2); }
+  .wincard .wt1 { left: -22px; top: 18px; transform: rotate(-38deg); }
+  .wincard .wt2 { right: -22px; top: 18px; transform: rotate(38deg); background: linear-gradient(90deg, #FFE58C, #FFC83D); }
+  .wincard .wtitle { position: absolute; left: 30px; top: 22px; font-size: 40px; font-weight: 900; letter-spacing: 1px;
+    color: #FF6B4A; -webkit-text-stroke: 5px #FFF8E7; paint-order: stroke fill;
+    text-shadow: 0 4px 0 rgba(194,69,42,.25); }
+  .wincard .wsub { position: absolute; left: 32px; top: 76px; font-size: 12.5px; font-weight: 800; color: #6B5C82; }
+  .wincard .wsub b { color: #3F7FCC; }
+  .wincard .seal { position: absolute; right: 16px; top: 14px; width: 76px; height: 76px; transform: rotate(9deg); }
+  .wincard .seal img { width: 100%; height: 100%; display: block; }
+  .wincard .stars { position: absolute; left: 0; right: 0; top: 104px; display: flex; justify-content: center; gap: 4px; align-items: center; }
+  .wincard .stars img { width: 82px; height: 82px; display: block; filter: drop-shadow(0 4px 5px rgba(74,59,99,.18)); }
+  .wincard .stars img:nth-child(2) { transform: rotate(-6deg) translateY(-5px); }
+  .wincard .routeline { position: absolute; left: 50%; transform: translateX(-50%); top: 196px;
+    display: flex; align-items: center; gap: 6px; padding: 4px 13px 4px 8px; border-radius: 14px;
+    background: rgba(255,253,246,.9); box-shadow: inset 0 0 0 1.5px rgba(255,200,61,.7), 0 2px 0 rgba(74,59,99,.1);
+    font-size: 12px; font-weight: 900; color: #6B4220; }
+  .wincard .routeline img { width: 26px; height: 26px; display: block; }
+  .wincard .newrec { position: absolute; left: 50%; transform: translateX(-50%) rotate(-2.5deg); top: 232px; width: 156px; height: 59px; }
+  .wincard .newrec img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 3px rgba(74,59,99,.18)); }
+  .wincard .wbtnrow { position: absolute; left: 22px; right: 22px; top: 320px; display: flex; gap: 9px; }
+  .wincard .wbtn { flex: 1; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: #5A4A78; background: linear-gradient(180deg, #FFFDF4, #F1E1C8);
+    box-shadow: 0 4px 0 rgba(140,110,80,.35), inset 0 0 0 1.5px rgba(255,255,255,.85); letter-spacing: .5px; }
+  .wincard .wbtn.primary { color: #FFFDF4; background: linear-gradient(180deg, #FFA07C, #FF6B4A 55%, #E04A35);
+    box-shadow: 0 4px 0 #B3352B, 0 7px 12px rgba(224,74,53,.35), inset 0 0 0 1.5px rgba(255,220,200,.65); }
+  .wincard .wfoot { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 11px; font-weight: 800; color: #8B7A9C; }
+  .wincard .wfoot b { color: #C2452A; }
+  .clear-char { position: absolute; z-index: 28; }
+  .clear-char img { display: block; width: 100%; height: 100%; }
+  .clear-hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 28;
+    padding: 7px 16px; border-radius: 16px; background: rgba(255,253,246,.94); box-shadow: 0 3px 0 rgba(74,59,99,.16), inset 0 0 0 1.5px rgba(255,200,61,.65);
+    font-size: 11.5px; font-weight: 800; color: #5B4B78; white-space: nowrap; }
+  .clear-hint b { color: #C2452A; }
+  .tag-note { position: absolute; left: 16px; bottom: 18px; z-index: 28; font-size: 10px; font-weight: 800; color: rgba(90,74,120,.7); letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<header class="sheet-head">
+  <h1>小橘 v2 · 精致治愈系校园插画 · 390×844 合成预览</h1>
+  <p>主角重设计 12 帧 + 篮球 + 篮筐分层 + 星星 + HUD 图标 + 特效 + 力度条 / 预测线 —— 暖色纸底手机比例合成（待机 / 拉弓 / 进球 / 过关）</p>
+</header>
+<main class="gallery" id="gallery"></main>
+
+<script>
+(function () {
+  var SCENES = [
+    { id: 'idle', cap: '① 待机 <b>IDLE</b> · 1-1 直线入筐' },
+    { id: 'draw', cap: '② 拉弓 <b>DRAW 78%</b> · 甜点刻度 + 预测线' },
+    { id: 'score', cap: '③ 进球 <b>SCORE</b> · 空心球 + 水花 + 得分星' },
+    { id: 'clear', cap: '④ 过关 <b>CLEAR</b> · 评星 + 新纪录 + 完美章' }
+  ];
+
+  function q(sel) { return document.querySelector(sel); }
+  function el(tag, cls, style, html) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (style) d.style.cssText = style;
+    if (html !== undefined) d.innerHTML = html;
+    return d;
+  }
+  function img(src, cls, style, alt) {
+    var d = el('img', cls, style);
+    d.src = 'assets_char/' + src + '.webp';
+    d.alt = alt || src;
+    return d;
+  }
+  function addBox(parent, cls, style, imgName) {
+    var b = el('div', cls, style);
+    if (imgName) b.appendChild(img(imgName, '', 'width:100%;height:100%;display:block;'));
+    parent.appendChild(b);
+    return b;
+  }
+
+  // 确定性随机（避免每次截图位置漂移）
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+
+  function addConfetti(root, n, seed, area) {
+    var rnd = rng(seed);
+    var cols = 4;
+    for (var i = 0; i < n; i++) {
+      var cell = Math.floor(rnd() * 16);
+      var c = cell % cols, r = Math.floor(cell / cols);
+      var sz = 22 + Math.floor(rnd() * 16);
+      var left = area.x + rnd() * area.w;
+      var top = area.y + rnd() * area.h;
+      var rot = Math.floor(rnd() * 360 - 180);
+      var div = el('div', 'confetti', 'left:' + left.toFixed(1) + 'px;top:' + top.toFixed(1) + 'px;width:' + sz + 'px;height:' + sz + 'px;transform:rotate(' + rot + 'deg);background-image:url(assets_char/sheet_confetti.webp);background-size:' + (sz * 4) + 'px ' + (sz * 4) + 'px;background-position:-' + (c * sz) + 'px -' + (r * sz) + 'px;' + (i > n * 0.55 ? 'opacity:.82;' : ''));
+      root.appendChild(div);
+    }
+  }
+  function addSparkles(root, n, seed, area, size) {
+    var rnd = rng(seed);
+    for (var i = 0; i < n; i++) {
+      var cell = Math.floor(rnd() * 16);
+      var c = cell % 4, r = Math.floor(cell / 4);
+      var sz = (size || 26) + Math.floor(rnd() * 14);
+      var left = area.x + rnd() * area.w, top = area.y + rnd() * area.h;
+      var div = el('div', 'spark', 'left:' + left.toFixed(1) + 'px;top:' + top.toFixed(1) + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (0.75 + rnd() * 0.25).toFixed(2) + ';background-image:url(assets_char/sheet_sparkle.webp);background-size:' + (sz * 4) + 'px ' + (sz * 4) + 'px;background-position:-' + (c * sz) + 'px -' + (r * sz) + 'px;');
+      root.appendChild(div);
+    }
+  }
+  function addBokeh(root, pts) {
+    pts.forEach(function (p) {
+      var cell = p[2] % 8, c = cell % 4, r = Math.floor(cell / 4), sz = p[3];
+      root.appendChild(el('div', 'spark', 'left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (p[4] || .7) + ';background-image:url(assets_char/sheet_bokeh.webp);background-size:' + (sz * 4) + 'px ' + (sz * 2) + 'px;background-position:-' + (c * sz) + 'px -' + (r * sz) + 'px;'));
+    });
+  }
+
+  function addHud(root, opts) {
+    var hud = el('div', 'hud');
+    var bw = el('div', 'badge-wrap' + (opts.pulse ? ' pulse' : ''));
+    bw.appendChild(img('badge_star_progress', '', ''));
+    var cnt = el('div', 'cnt', '', opts.stars + '<small>/' + opts.total + '</small>');
+    bw.appendChild(cnt);
+    hud.appendChild(bw);
+    var btns = el('div', 'hud-btns');
+    var defs = [
+      ['icon_levels_normal', '选关'],
+      ['icon_fx_' + (opts.fx ? 'active' : 'normal'), '公式卡'],
+      ['icon_sound_on_' + (opts.soundActive ? 'active' : 'normal'), '声音'],
+      ['icon_restart_normal', '重来']
+    ];
+    defs.forEach(function (d) {
+      var b = el('div', 'hud-btn');
+      var im = img(d[0], '', '');
+      im.title = d[1];
+      b.appendChild(im);
+      btns.appendChild(b);
+    });
+    hud.appendChild(btns);
+    root.appendChild(hud);
+    // title chip
+    root.appendChild(el('div', 'title-chip', '', '<i></i> 1-1 直线入筐 <span style="opacity:.55">·</span> 数学本'));
+  }
+
+  function addFormula(root, mode) {
+    var f = el('div', 'formula');
+    f.appendChild(el('div', 'ftape'));
+    if (mode === 'draw') {
+      f.innerHTML += '<div class="fh"><span>抛物线 · 实时预测</span><b>甜点 ✓</b></div>' +
+        '<div class="frow"><span>角度 θ</span><em>48°</em></div>' +
+        '<div class="frow"><span>初速 v₀</span><em>14.8 m/s</em></div>' +
+        '<div class="frow"><span>力度</span><em>78%</em></div>' +
+        '<div class="fbar"><i></i></div>';
+    } else {
+      f.innerHTML += '<div class="fh"><span>抛物线 · 实时预测</span><b>v₂</b></div>' +
+        '<div class="frow"><span>角度 θ</span><em>52°</em></div>' +
+        '<div class="frow"><span>初速 v₀</span><em>14.2 m/s</em></div>' +
+        '<div class="frow"><span>重力 g</span><em>9.8 m/s²</em></div>' +
+        '<div class="frow"><span>½gt²</span><span style="color:#7B6B92">≈ 2.4 m</span></div>';
+    }
+    root.appendChild(f);
+  }
+
+  function addHoop(root, netFrame, scene) {
+    // 光晕底
+    root.appendChild(el('div', 'hoop-glow', 'left:214px;top:150px;width:220px;height:180px;'));
+    var hop = el('div', 'hoop', 'left:244px;top:166px;');
+    hop.appendChild(img('hoop_backboard', '', ''));
+    hop.appendChild(img(netFrame || 'hoop_net_a', '', ''));
+    hop.appendChild(img('hoop_rim', '', ''));
+    root.appendChild(hop);
+  }
+
+  function baseScene(root, id) {
+    var screen = el('div', 'screen scene-' + id);
+    screen.appendChild(el('div', 'bg-margin'));
+    screen.appendChild(el('div', 'bg-margin2'));
+    screen.appendChild(el('div', 'bg-light'));
+    screen.appendChild(el('div', 'bg-light2'));
+    screen.appendChild(el('div', 'floor-glow'));
+    screen.appendChild(el('div', 'floor'));
+    root.appendChild(screen);
+    return screen;
+  }
+
+  function buildIdle(root) {
+    baseScene(root, 'idle');
+    addHud(root, { stars: 2, total: 3, fx: false, soundActive: false });
+    addFormula(root, 'idle');
+    addHoop(root, 'hoop_net_a');
+    // 路星（沿弹道弧）
+    addBox(root, 'route-star', 'left:212px;top:356px;width:40px;height:40px;', 'star_route');
+    addBox(root, 'route-star', 'left:262px;top:306px;width:34px;height:34px;opacity:.92;', 'star_route');
+    addBox(root, 'route-star', 'left:164px;top:456px;width:30px;height:30px;opacity:.9;', 'star_route');
+    // 角色
+    var ch = el('div', 'char', 'left:19px;top:543px;');
+    ch.appendChild(img('char_idle_a'));
+    root.appendChild(ch);
+    // 球
+    var ball = el('div', 'ball', 'left:139px;top:575px;width:58px;height:58px;');
+    ball.appendChild(img('ball'));
+    root.appendChild(ball);
+    // 装饰：bokeh / sparkles
+    addBokeh(root, [[54, 248, 2, 46, .55], [96, 160, 0, 34, .45], [330, 430, 4, 42, .45], [176, 522, 1, 28, .5]]);
+    addSparkles(root, 4, 11, { x: 120, y: 200, w: 200, h: 300 }, 22);
+    // hint
+    root.appendChild(el('div', 'hint', '', '按住向后拖到 <b>78%</b> 甜点刻度附近，朝篮筐方向松手'));
+    // tape decoration on paper
+    root.appendChild(el('div', 'tape', 'right:18px;top:104px;transform:rotate(4deg);background:linear-gradient(90deg,#FFE58C,#FFC83D);', 'MATH · 01'));
+  }
+
+  function addPredict(root, p0, p1, p2, count) {
+    function pt(t) {
+      var u = 1 - t;
+      return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
+    }
+    function tan(t) {
+      var dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+      var dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+      return Math.atan2(dy, dx);
+    }
+    for (var i = 0; i < count; i++) {
+      var t0 = 0.06 + (0.84 * i) / count, t1 = 0.06 + (0.84 * (i + 0.94)) / count;
+      var a = pt(t0), b = pt(t1);
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      var len = Math.hypot(b.x - a.x, b.y - a.y) + 8;
+      var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      var h = Math.max(10, len * 0.24);
+      var band = el('div', 'band', 'left:' + (mx - len / 2).toFixed(1) + 'px;top:' + (my - h / 2).toFixed(1) + 'px;width:' + len.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;transform:rotate(' + ang.toFixed(1) + 'deg);');
+      band.appendChild(img('predict_line_band'));
+      root.appendChild(band);
+    }
+    // 点列点缀
+    for (var k = 1; k <= 3; k++) {
+      var p = pt(0.18 + k * 0.22);
+      var sz = 13 - k * 1.2;
+      addBox(root, 'dot', 'left:' + (p.x - sz / 2).toFixed(1) + 'px;top:' + (p.y - sz / 2).toFixed(1) + 'px;width:' + sz + 'px;height:' + sz + 'px;', 'predict_dot');
+    }
+    // 末端碰撞 X
+    addBox(root, 'hit-x', 'left:' + (p2.x - 22) + 'px;top:' + (p2.y - 22) + 'px;', 'predict_hit_x');
+  }
+
+  function buildDraw(root) {
+    baseScene(root, 'draw');
+    addHud(root, { stars: 2, total: 3, fx: true, soundActive: true });
+    addFormula(root, 'draw');
+    addHoop(root, 'hoop_net_a');
+    // 路星变淡
+    addBox(root, 'route-star', 'left:212px;top:356px;width:36px;height:36px;opacity:.55;', 'star_route');
+    addBox(root, 'route-star', 'left:262px;top:306px;width:30px;height:30px;opacity:.5;', 'star_route');
+    // 角色拉弓 3/3
+    var ch = el('div', 'char', 'left:21px;top:548px;');
+    ch.appendChild(img('char_draw_3'));
+    root.appendChild(ch);
+    // 出手段落锚点 + 球回拉
+    var anchor = { x: 164, y: 606 };
+    var ballX = 134, ballY = 660;
+    // 弹性橡皮筋 SVG
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '390'); svg.setAttribute('height', '844');
+    svg.setAttribute('viewBox', '0 0 390 844');
+    svg.style.cssText = 'position:absolute;left:0;top:0;z-index:15;pointer-events:none;';
+    svg.innerHTML = '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FA8E8"/><stop offset=".55" stop-color="#4A7FC0"/><stop offset=".8" stop-color="#FF8A68"/><stop offset="1" stop-color="#E0532F"/></linearGradient></defs>' +
+      '<line x1="164" y1="606" x2="134" y2="660" stroke="rgba(255,246,214,.7)" stroke-width="10" stroke-linecap="round"/>' +
+      '<line x1="164" y1="606" x2="134" y2="660" stroke="url(#rg)" stroke-width="4.6" stroke-linecap="round"/>' +
+      '<line x1="163" y1="604" x2="136" y2="656" stroke="rgba(255,255,255,.85)" stroke-width="1.5" stroke-linecap="round"/>';
+    root.appendChild(svg);
+    // 锚点虚影环
+    root.appendChild(el('div', 'ring', 'left:' + (anchor.x - 19) + 'px;top:' + (anchor.y - 19) + 'px;width:38px;height:38px;border:2px dashed rgba(111,168,232,.8);box-shadow:none;background:rgba(255,253,246,.14);'));
+    // 球（回拉 + 轻微挤压）
+    var ball = el('div', 'ball', 'left:' + (ballX - 29) + 'px;top:' + (ballY - 29) + 'px;width:58px;height:58px;transform:rotate(-11deg) scale(1.05,.94);');
+    ball.appendChild(img('ball'));
+    root.appendChild(ball);
+    // 预测线弧（从出手段到篮筐/背板）
+    addPredict(root, { x: 164, y: 606 }, { x: 268, y: 282 }, { x: 330, y: 232 }, 6);
+    // 拖触发光 + 手指
+    addBox(root, 'fx', 'left:72px;top:642px;width:94px;height:94px;z-index:20;', 'fx_touch_glow');
+    // 力度条
+    var pb = el('div', 'powerbar');
+    pb.appendChild(img('power_bar_frame', 'pb-frame', ''));
+    var fillW = 257.4 * 0.78;
+    var fill = el('div', 'pb-fill', 'width:' + fillW.toFixed(1) + 'px;');
+    fill.appendChild(img('power_bar_fill_mid', '', ''));
+    pb.appendChild(fill);
+    var markerX = 14.5 + fillW;
+    var mk = el('div', 'pb-marker', 'left:' + (markerX - 20).toFixed(1) + 'px;');
+    mk.appendChild(img('power_bar_sweet_marker'));
+    pb.appendChild(mk);
+    pb.appendChild(el('div', 'pb-label', 'left:' + (markerX - 26).toFixed(1) + 'px;top:-23px;', '甜点 78%'));
+    pb.appendChild(el('div', 'pb-val', 'top:58px;', '力度 <em>78%</em>'));
+    root.appendChild(pb);
+    // 装饰
+    addBokeh(root, [[72, 250, 3, 40, .5], [318, 430, 6, 44, .45]]);
+    addSparkles(root, 3, 7, { x: 100, y: 190, w: 170, h: 240 }, 20);
+  }
+
+  function buildScore(root) {
+    baseScene(root, 'score');
+    root.appendChild(el('div', 'flash'));
+    addHud(root, { stars: 3, total: 3, fx: true, soundActive: true, pulse: true });
+    var f = el('div', 'formula');
+    f.appendChild(el('div', 'ftape'));
+    f.innerHTML += '<div class="fh"><span>空心球 · SWISH!</span><b>+1 ★</b></div>' +
+      '<div class="frow"><span>角度 θ</span><em>52°</em></div>' +
+      '<div class="frow"><span>初速 v₀</span><em>14.2 m/s</em></div>' +
+      '<div class="frow"><span>空心判定</span><em>未碰筐/板 ✓</em></div>';
+    root.appendChild(f);
+    // 篮筐 + 入网摆动帧 + 水花
+    addHoop(root, 'hoop_net_b');
+    var splash = addBox(root, 'fx', 'left:229px;top:174px;width:150px;height:150px;z-index:20;', 'fx_hoop_splash');
+    // 球穿网下落
+    var ball = el('div', 'ball', 'left:281px;top:296px;width:44px;height:44px;transform:rotate(38deg);z-index:19;');
+    ball.appendChild(img('ball'));
+    root.appendChild(ball);
+    // 收集爆点 / 得分星飞 HUD
+    addBox(root, 'fx', 'left:198px;top:318px;width:104px;height:104px;z-index:21;', 'fx_star_collect');
+    var fs = el('div', 'flying-star', 'left:186px;top:158px;width:38px;height:38px;transform:rotate(-14deg);');
+    fs.appendChild(img('star_gold'));
+    root.appendChild(fs);
+    root.appendChild(el('div', 'ring', 'left:160px;top:150px;width:44px;height:44px;background:radial-gradient(circle,rgba(255,246,200,.8),rgba(255,238,140,0) 70%);border-color:rgba(255,220,130,.9);'));
+    // 角色庆祝 B（滞空举星）
+    var ch = el('div', 'char', 'left:34px;top:558px;z-index:16;');
+    ch.appendChild(img('char_celebrate_b'));
+    root.appendChild(ch);
+    // 得分大字 + 副标
+    root.appendChild(el('div', 'bigword', 'left:166px;top:342px;width:200px;', '空心球!'));
+    root.appendChild(el('div', 'subword', 'left:206px;top:402px;', '得分 +1 ★  ·  完美出手'));
+    // 彩带 + 星芒
+    addConfetti(root, 16, 31, { x: 40, y: 108, w: 310, h: 330 });
+    addSparkles(root, 7, 23, { x: 150, y: 150, w: 210, h: 270 }, 26);
+    addBokeh(root, [[70, 210, 0, 42, .55], [330, 470, 2, 46, .5], [120, 480, 4, 36, .45]]);
+  }
+
+  function buildClear(root) {
+    baseScene(root, 'clear');
+    // 背景仍保留一点场景层次（篮筐+纸页）
+    addHoop(root, 'hoop_net_a');
+    root.appendChild(el('div', 'dim'));
+    // 彩带
+    addConfetti(root, 22, 57, { x: 16, y: 14, w: 358, h: 360 });
+    addSparkles(root, 7, 63, { x: 20, y: 40, w: 350, h: 330 }, 26);
+    // 结算卡
+    var card = el('div', 'wincard');
+    card.appendChild(el('div', 'wtape wt1'));
+    card.appendChild(el('div', 'wtape wt2'));
+    card.appendChild(el('div', 'wtitle', '', '进啦!'));
+    card.appendChild(el('div', 'wsub', '', '1-1 直线入筐 <span style="opacity:.5">·</span> <b>数学本</b>'));
+    var seal = el('div', 'seal'); seal.appendChild(img('seal_perfect')); card.appendChild(seal);
+    var stars = el('div', 'stars');
+    stars.appendChild(img('star_gold'));
+    stars.appendChild(img('star_gold'));
+    stars.appendChild(img('star_gold'));
+    card.appendChild(stars);
+    var route = el('div', 'routeline');
+    route.appendChild(img('star_route'));
+    route.innerHTML += '路星 3/3';
+    card.appendChild(route);
+    var nr = el('div', 'newrec'); nr.appendChild(img('badge_new_record')); card.appendChild(nr);
+    var btns = el('div', 'wbtnrow');
+    btns.appendChild(el('div', 'wbtn', '', '重玩'));
+    btns.appendChild(el('div', 'wbtn', '', '选关'));
+    btns.appendChild(el('div', 'wbtn primary', '', '下一关'));
+    card.appendChild(btns);
+    card.appendChild(el('div', 'wfoot', '', '首次命中 ★★★ · 下一关 <b>1-2 第一道篱笆</b>'));
+    root.appendChild(card);
+    // HUD (在遮罩上方只留顶部？为契合过关弹窗模态，这里不放 HUD，改为轻量星牌)
+    var bw = el('div', 'badge-wrap', 'position:absolute;left:16px;top:16px;z-index:29;width:126px;height:56px;');
+    var im = img('badge_star_progress'); im.style.width = '126px'; im.style.height = '56px'; bw.appendChild(im);
+    bw.appendChild(el('div', 'cnt', 'height:56px;left:57px;font-size:17px;', '3<small>/3</small>'));
+    root.appendChild(bw);
+    // 角色庆祝 C（在卡片外下方欢呼）
+    var ch = el('div', 'clear-char', 'left:16px;top:636px;width:144px;height:151px;z-index:28;');
+    ch.appendChild(img('char_celebrate_c'));
+    root.appendChild(ch);
+    // 右上彩带小星
+    addBox(root, 'float-star', 'left:294px;top:566px;width:44px;height:44px;z-index:29;transform:rotate(12deg);', 'star_gold');
+    root.appendChild(el('div', 'clear-hint', '', '<b>全部收齐！</b> 数学本 1-1 完美通关'));
+    addBokeh(root, [[36, 560, 0, 40, .5], [350, 510, 2, 42, .45]]);
+  }
+
+  function buildAll() {
+    var gallery = document.getElementById('gallery');
+    var params = new URLSearchParams(location.search);
+    var only = params.get('scene');
+    if (only) document.body.classList.add('single');
+    SCENES.forEach(function (s) {
+      var wrap = el('div', 'phone-wrap' + (only === s.id ? ' active-scene' : ''));
+      var cap = el('div', 'phone-cap', '', s.cap);
+      var phone = el('div', 'phone scene-' + s.id + (only === s.id ? ' active-scene' : ''));
+      if (s.id === 'idle') buildIdle(phone);
+      else if (s.id === 'draw') buildDraw(phone);
+      else if (s.id === 'score') buildScore(phone);
+      else buildClear(phone);
+      wrap.appendChild(phone);
+      wrap.appendChild(cap);
+      gallery.appendChild(wrap);
+    });
+  }
+  buildAll();
+})();
+</script>
+</body>
+</html>

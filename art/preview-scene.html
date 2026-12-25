@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场景美术升级包 · 静态评审预览 | 手绘投篮 · 笔记本大作战</title>
+<style>
+  :root {
+    --ink: #2b2724;
+    --paper: #fffdf6;
+    --paper2: #f6efe0;
+    --desk: #e6dcc6;
+    --muted: rgba(43, 39, 36, .62);
+    --faint: rgba(43, 39, 36, .14);
+    --font: "Segoe Print", "Ink Free", "Comic Sans MS", "Bradley Hand", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font);
+    background-color: var(--desk);
+    background-image: radial-gradient(rgba(120, 100, 70, .14) 1.1px, transparent 1.2px), linear-gradient(180deg, #ece3cf, #e2d7bf);
+    background-size: 32px 32px, 100% 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 72px; }
+
+  /* ---------- 顶部标题 ---------- */
+  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+  .brand h1 {
+    margin: 0; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.2; letter-spacing: .5px;
+    background: linear-gradient(transparent 58%, #f7d45c 58%, #f7d45c 92%, transparent 92%);
+    display: inline; padding: 0 4px;
+  }
+  .brand p { margin: 10px 0 0; font-size: 14px; color: var(--muted); max-width: 680px; line-height: 1.7; }
+  .top-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .badge { border: 2px solid var(--ink); background: var(--paper); padding: 4px 10px; border-radius: 3px; box-shadow: 2px 3px 0 rgba(60, 45, 20, .16); font-weight: 700; white-space: nowrap; }
+  .badge.y { background: #f7d45c; }
+
+  /* ---------- 章节标签 ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; position: sticky; top: 8px; z-index: 30; padding: 8px 0; }
+  .tab {
+    font-family: var(--font); font-weight: 700; font-size: 16px; cursor: pointer;
+    border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink);
+    padding: 9px 16px 8px; border-radius: 4px; box-shadow: 3px 4px 0 rgba(60, 45, 20, .16);
+    display: inline-flex; align-items: center; gap: 8px; transition: transform .12s ease, background .15s ease;
+  }
+  .tab small { font-size: 11px; font-weight: 700; opacity: .65; }
+  .tab:hover { transform: translateY(-1px); }
+  .tab .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.8px solid var(--ink); background: var(--c, #fff); }
+  .tab.active { background: var(--c-soft, #f7d45c); transform: translate(-1px, -2px); box-shadow: 4px 6px 0 rgba(60, 45, 20, .2); }
+  .tab.active::after { content: "● 当前预览"; font-size: 10px; padding: 1px 5px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; margin-left: 2px; }
+
+  /* ---------- 布局 ---------- */
+  .grid { display: grid; grid-template-columns: minmax(290px, 356px) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 920px) { .grid { grid-template-columns: minmax(0, 1fr); } .col-left { position: static !important; } }
+  .col-left { position: sticky; top: 68px; }
+  .col-right { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+  .panel {
+    background: var(--paper); border: 2.5px solid var(--ink); border-radius: 4px;
+    box-shadow: 5px 6px 0 rgba(60, 45, 20, .15);
+    padding: 16px 16px 18px; position: relative;
+  }
+  .panel::before {
+    content: ""; position: absolute; left: 50%; top: -9px; width: 74px; height: 17px; transform: translateX(-50%) rotate(-2deg);
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .38) 0 4px, transparent 4px 9px), #f0cf7c;
+    border-left: 4px dotted rgba(190, 150, 60, .7); border-right: 4px dotted rgba(190, 150, 60, .7);
+    opacity: .92; pointer-events: none;
+  }
+  .panel h2 { margin: 6px 0 2px; font-size: 19px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .panel h2 .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); background: var(--c-soft, #f7d45c); font-size: 13px; flex: none; }
+  .panel h2 .tag { font-size: 11px; font-weight: 700; border: 1.8px solid var(--ink); background: #fff; padding: 2px 7px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+  .panel h2 .tag.p0 { background: #f7d45c; }
+  .panel h2 .tag.p1 { background: #dff0e6; }
+  .panel .sub { margin: 6px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .fn { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12px; background: #f1ead9; border: 1px solid rgba(43, 39, 36, .22); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+
+  /* ---------- 手机样张 ---------- */
+  .phone-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 0 10px; }
+  .phone-cap b { font-size: 16px; }
+  .phone-cap span { font-size: 12px; color: var(--muted); }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone {
+    position: relative; width: min(100%, 322px); aspect-ratio: 600 / 1000; border-radius: 26px;
+    border: 3px solid var(--ink); background: var(--paper); overflow: hidden;
+    box-shadow: 8px 10px 0 rgba(60, 45, 20, .16), inset 0 0 0 3px rgba(255, 255, 255, .35);
+  }
+  .phone img.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone .turn-old { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; opacity: 0; }
+  .phone .turn-old img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone .turn-fold { position: absolute; top: 0; bottom: 0; width: 26px; z-index: 6; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, rgba(60, 45, 20, .32), rgba(255, 255, 255, .78) 44%, #fffdf6 56%, rgba(60, 45, 20, .2)); }
+  .phone .turn-banner { position: absolute; left: 50%; top: 43%; width: 66%; z-index: 8; transform: translate(-50%, -50%) scale(.4); opacity: 0; pointer-events: none; }
+  .phone .turn-banner img { width: 100%; display: block; }
+  .phone .turn-confetti { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+  .phone .turn-confetti i { position: absolute; left: 50%; top: 43%; width: 8px; height: 6px; opacity: 0; }
+  .phone .turn-hint { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); z-index: 9; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; white-space: nowrap; }
+  .phone.playing .turn-old { opacity: 1; animation: pageTurn .28s cubic-bezier(.45, .05, .55, .95) forwards; }
+  .phone.playing .turn-fold { opacity: 1; animation: foldMove .28s cubic-bezier(.45, .05, .55, .95) forwards; }
+  .phone.playing .turn-banner { animation: bannerPop 1.04s cubic-bezier(.3, .7, .3, 1) forwards; }
+  .phone.playing .turn-hint { animation: hintIn 1.04s ease forwards; }
+  .phone.playing .turn-confetti i { animation: confetti 1.04s ease-out forwards; }
+  @keyframes pageTurn {
+    0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    100% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  }
+  @keyframes foldMove {
+    0% { left: calc(100% - 14px); }
+    100% { left: -12px; }
+  }
+  @keyframes bannerPop {
+    0% { transform: translate(-50%, -46%) scale(.38) rotate(-5deg); opacity: 0; }
+    16% { opacity: 0; }
+    32% { transform: translate(-50%, -50%) scale(1.07) rotate(1deg); opacity: 1; }
+    44% { transform: translate(-50%, -50%) scale(.98) rotate(-.5deg); opacity: 1; }
+    58% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    86% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -62%) scale(.93); opacity: 0; }
+  }
+  @keyframes hintIn {
+    0%, 80% { opacity: 0; transform: translateX(-50%) translateY(6px); }
+    90%, 100% { opacity: .95; transform: translateX(-50%) translateY(0); }
+  }
+  @keyframes confetti {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    26% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+  }
+  .phone-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  button.btn {
+    font-family: var(--font); font-weight: 700; font-size: 14px; cursor: pointer; color: var(--ink);
+    background: var(--paper); border: 2.5px solid var(--ink); border-radius: 4px; padding: 7px 14px;
+    box-shadow: 3px 4px 0 rgba(60, 45, 20, .18); transition: transform .1s ease;
+  }
+  button.btn:hover { transform: translate(-1px, -1px); }
+  button.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(60, 45, 20, .18); }
+  button.btn.cta { background: #f7d45c; box-shadow: 3px 4px 0 #d9a92f, 3px 4px 0 2px rgba(43, 39, 36, .0); }
+  button.btn:disabled { opacity: .45; cursor: default; }
+  .phone-note { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.65; margin: 0; }
+  .phone-note b { color: var(--ink); }
+
+  /* ---------- 调色板 ---------- */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-top: 4px; }
+  .sw { display: flex; align-items: center; gap: 8px; border: 1.8px solid rgba(43, 39, 36, .55); border-radius: 4px; padding: 5px 7px; background: #fff; }
+  .sw i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); flex: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+  .sw b { display: block; font-size: 12px; line-height: 1.25; }
+  .sw code { font-family: Consolas, Menlo, monospace; font-size: 11px; color: var(--muted); }
+  .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; line-height: 1.55; }
+  .spec-table th, .spec-table td { border-top: 1.6px dashed rgba(43, 39, 36, .24); padding: 7px 6px; text-align: left; vertical-align: top; }
+  .spec-table th { width: 84px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .spec-table td { color: rgba(43, 39, 36, .84); }
+  .spec-table tr:first-child th, .spec-table tr:first-child td { border-top: none; }
+
+  /* ---------- 卡片预览 ---------- */
+  .card-stage { border-radius: 4px; padding: 16px 12px; display: flex; justify-content: center;
+    background: repeating-linear-gradient(45deg, rgba(43, 39, 36, .035) 0 2px, transparent 2px 9px), #cfc4ab; border: 2px solid rgba(43, 39, 36, .35); }
+  .card-stage img { width: 100%; height: auto; display: block; max-width: 430px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .06)); }
+  .card-stage.wide img { max-width: 496px; }
+  .card-stage.pop img { animation: cardPop .42s cubic-bezier(.2, 1.5, .4, 1) both; }
+  @keyframes cardPop {
+    0% { transform: scale(.8) rotate(-1.5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .mini { border: 1.8px dashed rgba(43, 39, 36, .35); border-radius: 4px; padding: 10px; background: #fffef9; }
+  .mini h3 { margin: 0 0 6px; font-size: 13px; }
+  .mini img { width: 100%; height: auto; display: block; }
+  .mini p { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .cells-img { margin-top: 12px; background: #fffef9; border: 1.8px dashed rgba(43, 39, 36, .35); border-radius: 4px; padding: 8px 6px 2px; }
+  .cells-img img { width: 100%; height: auto; display: block; }
+  .cells-img p { margin: 0 0 6px; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ---------- 转场时间轴 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .step { border: 2px solid var(--ink); border-radius: 4px; background: #fffef9; padding: 10px; box-shadow: 2px 3px 0 rgba(60, 45, 20, .12); }
+  .step b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .step span.time { display: inline-block; font-size: 11px; font-family: Consolas, Menlo, monospace; background: #f7d45c; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 7px; margin-bottom: 6px; }
+  .step p { margin: 0; font-size: 12px; line-height: 1.65; color: rgba(43, 39, 36, .82); }
+  .storyboard { margin-top: 12px; background: #fffef9; border: 1.8px dashed rgba(43, 39, 36, .35); border-radius: 4px; padding: 8px; }
+  .storyboard img { width: 100%; height: auto; display: block; }
+
+  /* ---------- 资产清单 ---------- */
+  .asset-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; margin-top: 8px; font-size: 12px; }
+  .asset-list div { border-top: 1.5px dashed rgba(43, 39, 36, .2); padding: 5px 0; display: flex; justify-content: space-between; gap: 8px; }
+  .asset-list code { font-family: Consolas, Menlo, monospace; font-size: 11.5px; }
+  .asset-list span { color: var(--muted); white-space: nowrap; }
+  footer.foot { margin-top: 26px; font-size: 12px; color: var(--muted); line-height: 1.8; text-align: center; }
+  footer.foot code { font-family: Consolas, Menlo, monospace; background: rgba(255, 253, 246, .7); padding: 1px 5px; border: 1px solid rgba(43, 39, 36, .18); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <h1>场景美术升级包 · 静态评审预览</h1>
+      <p>手绘投篮 · 笔记本大作战 —— 三章笔记本皮肤、过关 / 选关纸卡、页眉 HUD、章节贴纸与翻页转场。全部为程序化手绘风 SVG / 2x PNG，零外部依赖，可直接对照 <b>ART_GUIDE_SCENE.md</b> 落到单文件 Canvas 2D 实现。</p>
+    </div>
+    <div class="top-meta">
+      <span class="badge y">21 个 SVG</span>
+      <span class="badge">21 张 2x PNG</span>
+      <span class="badge">3 章皮肤</span>
+      <span class="badge">8 关 · 3+3+2</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="章节皮肤切换"></nav>
+
+  <div class="grid">
+    <!-- 左：整屏手机样张 -->
+    <aside class="col-left">
+      <section class="panel">
+        <div class="phone-cap"><b>整屏场景样张</b><span>600 × 1000 逻辑页 · 2x PNG</span></div>
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <img class="scene" id="sceneImg" src="assets/scenes/scene-ch1-math.svg" alt="数学本场景样张">
+            <div class="turn-old" id="turnOld"><img id="turnOldImg" src="assets/scenes/scene-ch1-math.svg" alt=""></div>
+            <div class="turn-fold" id="turnFold"></div>
+            <div class="turn-confetti" id="turnConfetti"></div>
+            <div class="turn-banner" id="turnBanner"><img id="turnBannerImg" src="assets/scenes/banner-ch2.svg" alt=""></div>
+            <div class="turn-hint">松手即可继续拉弓</div>
+          </div>
+          <div class="phone-actions">
+            <button class="btn cta" id="playTurnBtn" type="button">▶ 播放翻页转场（→ 下一章）</button>
+            <button class="btn" id="openPngBtn" type="button">打开 2x PNG</button>
+          </div>
+          <p class="phone-note">手机竖屏铺满；逻辑宽度固定 600，高度随屏幕拉长。<br>样张中的橙子小人与篮球为<b>现有造型占位</b>，由角色美术阶段替换。</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右：详细卡片 -->
+    <main class="col-right">
+
+      <!-- 1 主题与调色板 -->
+      <section class="panel" id="sec-theme">
+        <h2><span class="num">1</span><span id="themeTitle">数学本 · 调色板与绘制参数</span><span class="tag p0">P0 必做</span></h2>
+        <p class="sub" id="themeSub"></p>
+        <div class="palette" id="palette"></div>
+        <table class="spec-table" id="specTable"></table>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">paperBg → renderBackground</span>、<span class="fn">hatchRect / hatchColumn → 障碍与篮架</span>、<span class="fn">decorSky → renderBackground 内预渲染</span>。所有坐标以 600 逻辑宽、地板高 78 为基准，H 为实际逻辑高度。</p>
+      </section>
+
+      <!-- 2 过关弹窗 -->
+      <section class="panel" id="sec-win">
+        <h2><span class="num">2</span>过关弹窗「进啦!」纸卡升级<span class="tag p0">P0 必做</span></h2>
+        <p class="sub">纸胶带（章节皮肤）+ 顶部折角 / 狗耳 + 纸纤维 + 内细线 + 标题马克笔描边与射线 + 主星放大 10% + 金色渐变 & 高光 + 按钮 3px 厚度条。三章仅换纸面版式线、胶带与标题红。</p>
+        <div class="card-stage pop" id="winStage">
+          <img id="winCardImg" src="assets/scenes/card-win-ch1.svg" alt="过关弹窗纸卡">
+        </div>
+        <div class="two-col">
+          <div class="mini"><h3>纸张与固定（P0）</h3><p>三层投影 10/6/3px；纸底 <code>#FFFDF6</code>；外框 3.6px 两遍抖动；内细线 1.1px @16%；右下狗耳 20px；顶部锯齿胶带 104×24 旋转 -2°（章节色）。</p></div>
+          <div class="mini"><h3>标题与星星（P0 + P1）</h3><p>标题 54px @ <code>#E0342B</code>，-2.6° 倾斜，叠 2.2px 描边光晕 + 双波浪下划线（P0）；中心星 R31 / 两侧 R28·0.9 倍，金色竖向渐变 <code>#FBE07A→#E9A922</code>，逐颗 easeOutBack 弹出，解锁星加十字星芒（P1）。</p></div>
+          <div class="mini"><h3>按钮（P0 + P1）</h3><p>高 52px；纸面 <code>#FFFEF8</code> / 底厚 <code>#E3D8C0</code>，主按钮 <code>#F7D45C</code> / 底厚 <code>#D9A92F</code>；顶部 2px 白高光；按下 scale .96 + 下移 2px；主按钮 1±0.02 呼吸与右上 2 道闪光（P1）。</p></div>
+        </div>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">drawPaperCard</span>、<span class="fn">drawWinCard</span>、<span class="fn">drawSketchButton</span>、<span class="fn">drawModal</span>、<span class="fn">winModalLayout</span>。</p>
+      </section>
+
+      <!-- 3 选关弹窗 -->
+      <section class="panel" id="sec-levels">
+        <h2><span class="num">3</span>选关弹窗「选择笔记本」升级<span class="tag p0">P0 必做</span></h2>
+        <p class="sub">3×3 网格按行分组三章（3+3+2），第 9 格改为「待续 · 新本子」虚线贴纸占位；关卡格 134×92、行距 24px，行标题用章色高亮条；当前关改用<b>章色内框 + 右上「继续」黄旗</b>；已通关 3 星加「优」印章；顶部图钉 + 总星数纸签收进卡内。</p>
+        <div class="card-stage wide pop" id="lvStage">
+          <img src="assets/scenes/card-levels.svg" alt="选关弹窗纸卡">
+        </div>
+        <div class="cells-img">
+          <img src="assets/scenes/level-cells.svg" alt="关卡格四态">
+          <p>关卡格四态对照：已通关 ★★★（+「优」章） / 已通关 ★★ / 当前关（章色内框 + 继续旗） / 未解锁（灰纸斜纹 + 锁）</p>
+        </div>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">levelsModalLayout</span>、<span class="fn">drawLevelsCard</span>（布局改动：<code>ch=92, gapy=24, gy=Y+108</code>，<code>cells</code> 增加 <code>ghost</code> 第 9 格；点击逻辑不变）。</p>
+      </section>
+
+      <!-- 4 页眉 HUD -->
+      <section class="panel" id="sec-hud">
+        <h2><span class="num">4</span>页眉 HUD / 进度点 / 公式卡<span class="tag p0">P0 必做</span></h2>
+        <p class="sub">标题改为「章名 · 关号」+ 章节高亮笔 + 手绘波浪下划线；8 个进度点按 3+3+2 分组（组内 16px、组间 24px），已通关点填所属章色并加白色小勾，当前关为墨线圈 + 章色圆心；右上四圆按钮加 2px 底部纸厚投影，<code>fx</code> 开启时垫高亮黄圆。</p>
+        <div class="cells-img" style="padding:8px 6px 4px">
+          <img src="assets/scenes/hud-header.svg" alt="三章 HUD 页眉对照">
+          <p>上：数学本 · 2　中：方格本 · 4　下：作文本 · 7（公式卡关闭态）</p>
+        </div>
+        <div class="two-col">
+          <div class="mini"><h3>章节页眉贴纸（预渲染进 bgCanvas）</h3><img id="stickersImg" src="assets/scenes/stickers-ch1.svg" alt="章节贴纸合辑"><p id="stickersNote"></p></div>
+          <div class="mini"><h3>公式草稿卡升级</h3><img src="assets/scenes/formula-card.svg" alt="公式草稿卡"><p>286×128 卡片维持原位置（14, 96），仅换章节胶带、标题高亮笔，并在空行补一行 <code>g = 1700 px/s² · 重力恒定</code>（P1，不新增布局）。<br>对应 <span class="fn">drawFormula</span>。</p></div>
+        </div>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">drawHudIcon</span>、<span class="fn">drawHUD</span>、<span class="fn">drawFormula</span>、<span class="fn">computeLayout</span>（按钮位置不变）。</p>
+      </section>
+
+      <!-- 5 标题与贴纸 -->
+      <section class="panel" id="sec-logo">
+        <h2><span class="num">5</span>标题 Logo 与三章装饰贴纸<span class="tag p1">P1 可选</span></h2>
+        <p class="sub">游戏内没有独立标题页：Logo 用于分享封面 / 加载页 / README 头图（可内联 SVG）。三章贴纸按安全区坐标预渲染进背景：页眉右侧天空区（x 368–590，y 96–300）与地板角落（x 512–590），绝不进入公式卡、角色、篮架与提示文字区域。</p>
+        <div class="card-stage" style="background:#f6efe0;border-style:dashed">
+          <img src="assets/scenes/title-logo.svg" alt="标题 Logo" style="max-width:560px">
+        </div>
+        <div class="two-col">
+          <div class="mini"><h3 id="bannerMiniTitle">新章节横幅贴纸</h3><img id="bannerImg" src="assets/scenes/banner-ch1.svg" alt="章节横幅"><p id="bannerNote"></p></div>
+          <div class="mini"><h3>安全区与遮挡约束</h3><p>公式卡占用 <code>x 8–308, y 90–230</code>；角色 / 球在 <code>x 40–170, y floorY-140–floorY+10</code>；篮架走廊 <code>x 430–600, y rimY-150–floorY</code>；底部提示 <code>x 170–430, floorY-40–floorY</code>。装饰只允许出现在右侧天空区与地板两角，且一律预渲染，不逐帧绘制。</p></div>
+        </div>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">renderBackground</span>（decor 预渲染）、<span class="fn">drawHUD</span>（不参与装饰坐标）。</p>
+      </section>
+
+      <!-- 6 章节切换 -->
+      <section class="panel" id="sec-turn">
+        <h2><span class="num">6</span>章节切换：翻页 + 贴纸弹出<span class="tag p0">P0 必做</span></h2>
+        <p class="sub">跨章时（第 3→4 关、第 6→7 关，以及选关跨章跳转）触发 <code>S.chapterTurn</code>：保留旧背景快照，新页面在底层，旧页从右向左卷起 0.26s；0.18s 起章节横幅在屏幕 43% 高度弹出（easeOutBack，1.0→1.07→1.0）并撒章节色彩纸；0.50–0.82s 上移淡出；仅前 0.30s 屏蔽输入，不打断手感。</p>
+        <div class="storyboard"><img src="assets/scenes/chapter-transition.svg" alt="章节切换分镜"></div>
+        <div class="steps">
+          <div class="step"><span class="time">0 – 0.26s</span><b>① 旧页卷起</b><p>保留 <code>prevBg</code> 离屏画布；按 <code>p = easeInOutCubic(t/0.26)</code> 用斜切 clip 逐列擦除旧页，折缝处叠 12px 阴影带 + 6px 高光带；背景已在 <span class="fn">renderBackground</span> 换新章。</p></div>
+          <div class="step"><span class="time">0.18 – 0.50s</span><b>② 贴纸弹出 + 彩纸</b><p>横幅逻辑尺寸 340×104（页宽 57%），居中 y = H×0.43；scale 0.38→1.07→1 + 微旋 [-5°, +1°]；同帧 <span class="fn">spawnBurst</span> 用章节色打 14 枚纸屑。</p></div>
+          <div class="step"><span class="time">0.50 – 0.82s</span><b>③ 收起 · 恢复操作</b><p>上移 12% 并缩到 0.93、alpha→0；HUD 标题与进度点自 loadLevel 起已是新章；<code>S.chapterTurn</code> 结束后清空，<code>onDown</code> 解除屏蔽。</p></div>
+        </div>
+        <p class="sub" style="margin-bottom:0">对应函数：<span class="fn">loadLevel</span>（检测章节变化）、<span class="fn">renderBackground</span>（prevBg 快照）、<span class="fn">updateVisual</span>（推进计时）、新增 <span class="fn">drawChapterTurn(c)</span>（render 中 drawHUD 之后、drawModal 之前调用）、<span class="fn">onDown</span>（0.30s 输入屏蔽）、<span class="fn">CHAPTERS</span> 数据表。</p>
+      </section>
+
+      <!-- 7 资产索引 -->
+      <section class="panel" id="sec-assets">
+        <h2><span class="num">7</span>随包资产清单<span class="tag">art/assets/scenes/</span></h2>
+        <p class="sub">每个条目均有 <code>.svg</code>（矢量源）与 <code>.png</code>（2x；透明底 RGBA，整页背景为不透明）。完整用途与内联建议见 <code>art/assets/scenes/INDEX.md</code>。生成脚本：<span class="fn">art/tools/gen-scenes.mjs</span> → <span class="fn">scenes/*.svg</span>；<span class="fn">art/tools/rasterize.mjs</span> → 2x PNG。</p>
+        <div class="asset-list" id="assetList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    规范文档：<code>art/ART_GUIDE_SCENE.md</code>　·　资产索引：<code>art/assets/scenes/INDEX.md</code>　·　预览页：<code>art/preview-scene.html</code><br>
+    本页所有图像均来自同目录相对路径的 SVG 文件，直接用浏览器打开即可离线评审；单文件游戏本体 <code>index.html</code> 未被修改。
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CH = [
+    {
+      key: 'math', idx: 1, name: '数学本', roman: '第一章', sub: '横线本 · 第一册', levels: '第 1 – 3 关',
+      accent: '#4A7FC0', accentSoft: '#D9E6F5', highlighter: '#F7D45C',
+      scene: 'assets/scenes/scene-ch1-math.svg', scenePng: 'assets/scenes/scene-ch1-math.png',
+      win: 'assets/scenes/card-win-ch1.svg', banner: 'assets/scenes/banner-ch1.svg',
+      stickers: 'assets/scenes/stickers-ch1.svg',
+      desc: '经典横线本：奶油纸底 + 蓝色横线（34px）+ 红色装订线 + 左侧圆打孔；蓝色斜线地板、嫩绿斜线篱笆墙；页眉天空区是纸飞机、云与算术涂鸦（1+1=2、π≈3.14、x²、√2）。',
+      palette: [
+        ['纸底', '#FDFAF1'], ['横线', '#96B4D7'], ['装订线', '#E07878'], ['打孔', '#E9E1CF'],
+        ['地板斜线', '#6084B6'], ['障碍斜线', '#6CA05A'], ['篮架斜线', '#6084B6'], ['强调 / 当前关', '#4A7FC0'],
+        ['高亮笔', '#F7D45C'], ['纸胶带', '#F0CF7C'], ['标题红', '#E0342B'], ['卡片底', '#FFFDF6']
+      ],
+      specs: [
+        ['版式线', '横线：y = 30 起每 34px，线宽 2px，<code>#96B4D7</code> @62%，抖动 ±0.8px（每 100px 取点）'],
+        ['装订', '红线 x = 44，宽 2.2px @60%，双遍抖动 ±1.6px；打孔 r = 7、x = 12、每 66px，填 <code>#E9E1CF</code> + 1.6px 描边 @25%'],
+        ['地板', '高 78px；底 <code>#FDFCF7</code>；斜线 13px 间距、宽 2.6px、<code>#6084B6</code> @72%、-45°；上沿墨线 3.2px + 第二线 1.8px @55%'],
+        ['障碍', '底 <code>#FFFDF6</code> @94%；斜线间距 11、宽 2.4、<code>#6CA05A</code> @85%；外框 2.8px 两遍；P1：方块右上角粉色橡皮擦角标'],
+        ['篮架', '立柱宽 18 / 背板高 132；斜线间距 10、宽 2.2、<code>#6084B6</code> @82%；篮圈 <code>#E0532F</code>（墨线 10 + 色线 6 + 高光 1.8）'],
+        ['页眉贴纸', '纸飞机 (503,146) 旋转 -10° + 虚线轨迹；云 (430,118)；算式涂鸦 (384,236) / (472,268) / (548,222) / (544,292) 墨色 @30–34%；标题两侧小金星 (210,22)/(390,21)；地板右角白色粉笔 x²']
+      ],
+      cards: '纸面 32px 横线 @42% + 红色装订线 @36%；胶带淡黄斜纹 <code>#F0CF7C</code> @85%；标题红 <code>#E0342B</code>；按钮黄 <code>#F7D45C</code>。',
+      stickersNote: '数学本贴纸合辑：纸飞机、云、星星贴纸、算式涂鸦、双色纸胶带、折角。游戏内按 §2.6 坐标预渲染，不逐帧绘制。',
+      bannerNote: '第一章横幅：淡黄高亮胶带 + 纸签「第一章 · 新章节 / 数学本 · 横线本」，纸签两侧胶带端各压一颗白星。'
+    },
+    {
+      key: 'grid', idx: 2, name: '方格本', roman: '第二章', sub: '几何花园 · 第二册', levels: '第 4 – 6 关',
+      accent: '#2F8F86', accentSoft: '#D6EFE3', highlighter: '#F7D45C',
+      scene: 'assets/scenes/scene-ch2-grid.svg', scenePng: 'assets/scenes/scene-ch2-grid.png',
+      win: 'assets/scenes/card-win-ch2.svg', banner: 'assets/scenes/banner-ch2.svg',
+      stickers: 'assets/scenes/stickers-ch2.svg',
+      desc: '薄荷绿方格本：26px 小方格 + 每 4 格一条主线，青色装订线，左侧双线圈装订；深青斜线地板 + 黄色高亮虚线，障碍改为「铅笔黄」斜线，保持与绿格纸的高对比；页眉是直尺、三角尺、便利贴 πr² 与迷你折线图。',
+      palette: [
+        ['纸底', '#F5FAF2'], ['小方格', '#A8D3BB'], ['主格线', '#8FC4A8'], ['装订线', '#3F9188'],
+        ['地板 / 篮架', '#3F8A8A'], ['障碍斜线', '#D99A2E'], ['强调 / 当前关', '#2F8F86'], ['高亮笔', '#F7D45C'],
+        ['纸胶带', '#9FD3B5'], ['橡皮章 / 橡皮粉', '#E77E7E'], ['标题红', '#E0342B'], ['卡片底', '#FFFDF6']
+      ],
+      specs: [
+        ['版式线', '小方格 26px（起点 13,27），宽 1.6px <code>#A8D3BB</code> @78%；每 4 格主线 104px，宽 2.2px <code>#8FC4A8</code> @55%，抖动 ±0.5px'],
+        ['装订', '青色装订线 x = 44，2.2px @62%；左侧双线圈：每 66px 一组（上下两环 rx 15 × ry 5.6，<code>#8A9994</code> 2.6px + 1.2px 高光），孔 r = 4.4 在 (24, y)，填充纸边色'],
+        ['地板', '底 <code>#FBFDF9</code>；斜线 <code>#3F8A8A</code> @72%；上沿墨线 + 青色二线 1.8px @50% + 间隔 96px 的 44px 长黄色高亮虚线（3.2px @60%）'],
+        ['障碍', '底 <code>#FFFDF6</code> @94%；斜线间距 11、宽 2.4、<code>#D99A2E</code> @88%；外框 2.8px；P1：方块上沿刻度线 + 底部橡皮粉箍带 12px'],
+        ['篮架', '斜线 <code>#3F8A8A</code> @82%，间距 10；篮圈保持 <code>#E0532F</code>；背板瞄准框不变'],
+        ['页眉贴纸', '云 (408,114)；三角尺 (396,160) -8°；直尺 (524,150) -20°（刻度 8px）；便利贴 πr² (482,236) 4° 60×60 <code>#FFF3A8</code>；折线图 (538–592, 236–292)；标题左侧方格图标 (204,16)；地板右角黄色 × 号']
+      ],
+      cards: '纸面为 26px 淡青方格 @28% + 青色装订线 @36%；胶带薄荷绿斜纹 <code>#9FD3B5</code> @85%；标题红 <code>#E0342B</code>；尚未过关的格子用灰绿 <code>#E7EFE4</code>。',
+      stickersNote: '方格本贴纸合辑：直尺、三角尺、云、便利贴 πr²、折线图、薄荷纸胶带、小芽。',
+      bannerNote: '第二章横幅：淡黄胶带 + 纸签「第二章 · 新章节 / 方格本 · 几何花园」。'
+    },
+    {
+      key: 'essay', idx: 3, name: '作文本', roman: '第三章', sub: '田字格 · 第三册', levels: '第 7 – 8 关',
+      accent: '#C9573F', accentSoft: '#F6DDD2', highlighter: '#F7D45C',
+      scene: 'assets/scenes/scene-ch3-essay.svg', scenePng: 'assets/scenes/scene-ch3-essay.png',
+      win: 'assets/scenes/card-win-ch3.svg', banner: 'assets/scenes/banner-ch3.svg',
+      stickers: 'assets/scenes/stickers-ch3.svg',
+      desc: '暖米色作文本：52px 田字格（外框实线 + 内部虚线十字）+ 双红线 44/50 + 左侧线装针脚与两枚装订孔；靛蓝斜线地板 + 红色虚线第二道；障碍是墨绿斜线；页眉是红印章「优」、纸鹤、竖排「今日宜投篮」、墨点与叶枝。',
+      palette: [
+        ['纸底', '#FDF6E9'], ['田字格', '#E39A8C'], ['装订线', '#D96A5A'], ['线装针脚', '#B9826B'],
+        ['地板斜线', '#5A6FA8'], ['障碍斜线', '#5F8A4C'], ['篮架斜线', '#5A6FA8'], ['强调 / 当前关', '#C9573F'],
+        ['高亮笔', '#F7D45C'], ['纸胶带', '#E8907E'], ['印章红', '#D9482F'], ['卡片底', '#FFFDF6']
+      ],
+      specs: [
+        ['版式线', '田字格 52px，起点 (44,30)，延伸至地板；外框 1.8px <code>#E39A8C</code> @62%；内部十字 1.2px 虚线 [5,5] @36%；抖动 ±0.5px'],
+        ['装订', '双红线 x = 44（2.2px @65%）与 x = 50（1.4px @50%）；线装针脚每 26px 一道（x 4–24，2px <code>#B9826B</code> @62%）；孔 r = 8 位于 (14, 0.16H) 与 (14, 0.84H)'],
+        ['地板', '底 <code>#FEFBF4</code>；斜线 <code>#5A6FA8</code> @72%；上沿墨线 + 红色二线 1.8px @60% + 间隔 74px 的 34px 红虚线（2.4px @62%）'],
+        ['障碍', '底 <code>#FFFDF6</code> @94%；斜线间距 11、宽 2.4、<code>#5F8A4C</code> @88%；外框 2.8px；P1：方块左下角小叶片涂鸦'],
+        ['篮架', '斜线 <code>#5A6FA8</code> @82%，间距 10；篮圈改用 <code>#D9482F</code>（略深一档）'],
+        ['页眉贴纸', '红印章「优」(536,136) r24 双环旋转 -12° @78%；纸鹤 (432,144)；竖排「今日宜投篮」(574, 190起每 23px) @32%；墨点 (470,226)/(484,242)/(390,230)；叶枝 (510,272)；标题左侧田字格「文」(203,22) 与右上小「优」章 (392,21)；地板右角红点 + 白虚线']
+      ],
+      cards: '纸面为 52px 淡田字格 @30% + 内十字虚线 @26% + 双红线 @45%/32%；胶带珊瑚红斜纹 <code>#E8907E</code> @85%；标题红 <code>#D9482F</code>；未解锁格暖灰 <code>#EDE4D3</code>。',
+      stickersNote: '作文本贴纸合辑：红印章「优」、纸鹤、竖排字、墨点、叶枝、红色格纹胶带、田字格「文」贴纸。',
+      bannerNote: '第三章横幅：淡黄胶带 + 纸签「第三章 · 新章节 / 作文本 · 田字格」。'
+    }
+  ];
+
+  var assets = [
+    ['bg-ch1-math / bg-ch2-grid / bg-ch3-essay', '1200×2000'],
+    ['scene-ch1-math / scene-ch2-grid / scene-ch3-essay', '1200×2000'],
+    ['card-win-ch1 / ch2 / ch3', '888×816'],
+    ['card-levels', '1040×1096'],
+    ['level-cells', '1212×300'],
+    ['banner-ch1 / ch2 / ch3', '760×240'],
+    ['title-logo', '1280×560'],
+    ['stickers-ch1 / ch2 / ch3', '1040×640'],
+    ['hud-header', '1200×600'],
+    ['formula-card', '1040×360'],
+    ['chapter-transition', '1680×940']
+  ];
+
+  var cur = 0;
+  var tabsEl = document.getElementById('tabs');
+  var sceneImg = document.getElementById('sceneImg');
+  var winImg = document.getElementById('winCardImg');
+  var stickersImg = document.getElementById('stickersImg');
+  var bannerImg = document.getElementById('bannerImg');
+  var phone = document.getElementById('phone');
+  var playing = false;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function buildTabs() {
+    CH.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (i === cur ? ' active' : '');
+      b.style.setProperty('--c', c.accent);
+      b.style.setProperty('--c-soft', c.accentSoft);
+      b.innerHTML = '<span class="dot"></span>' + c.name + ' <small>' + c.roman + ' · ' + c.levels + '</small>';
+      b.addEventListener('click', function () { if (!playing) setChapter(i, true); });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function replayPop(el) {
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+
+  function setChapter(i, animate) {
+    cur = (i + CH.length) % CH.length;
+    var c = CH[cur];
+    // tabs
+    Array.prototype.forEach.call(tabsEl.children, function (b, k) { b.classList.toggle('active', k === cur); });
+    // hero
+    sceneImg.src = c.scene;
+    sceneImg.alt = c.name + '场景样张';
+    if (!playing) document.getElementById('turnOldImg').src = c.scene;
+    // win card
+    winImg.src = c.win;
+    winImg.alt = c.name + '过关弹窗纸卡';
+    if (animate) replayPop(document.getElementById('winStage'));
+    // theme text
+    document.getElementById('themeTitle').textContent = c.roman + '「' + c.name + '」· ' + c.sub + '（' + c.levels + '）';
+    document.getElementById('themeSub').innerHTML = c.desc + '<br>' + c.cards;
+    var pal = document.getElementById('palette');
+    pal.innerHTML = c.palette.map(function (p) {
+      return '<div class="sw"><i style="background:' + p[1] + '"></i><div><b>' + esc(p[0]) + '</b><code>' + p[1] + '</code></div></div>';
+    }).join('');
+    var tb = document.getElementById('specTable');
+    tb.innerHTML = c.specs.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>'; }).join('');
+    // stickers / banner
+    stickersImg.src = c.stickers;
+    document.getElementById('stickersNote').textContent = c.stickersNote;
+    bannerImg.src = c.banner;
+    document.getElementById('bannerNote').textContent = c.bannerNote;
+    // phone accent
+    phone.style.setProperty('--c', c.accent);
+  }
+
+  // ---------- 翻页转场演示 ----------
+  var turnOld = document.getElementById('turnOld');
+  var turnOldImg = document.getElementById('turnOldImg');
+  var turnBannerImg = document.getElementById('turnBannerImg');
+  var turnConfetti = document.getElementById('turnConfetti');
+  var playBtn = document.getElementById('playTurnBtn');
+
+  function playTurn() {
+    if (playing) return;
+    playing = true;
+    playBtn.disabled = true;
+    var from = CH[cur];
+    var toIdx = (cur + 1) % CH.length;
+    var to = CH[toIdx];
+    // 底层先换成新章
+    sceneImg.src = to.scene;
+    turnOldImg.src = from.scene;
+    turnBannerImg.src = to.banner;
+    // 彩纸
+    turnConfetti.innerHTML = '';
+    var colors = [to.accent, to.highlighter, '#E0532F', '#2F8F86', '#F7C53D', '#9FD3B5', '#FFFDF6'];
+    for (var k = 0; k < 16; k++) {
+      var s = document.createElement('i');
+      var a = (k / 16) * Math.PI * 2 + 0.3;
+      var dist = 46 + (k % 4) * 14;
+      s.style.background = colors[k % colors.length];
+      s.style.border = '1.5px solid #2b2724';
+      s.style.setProperty('--dx', (Math.cos(a) * dist) + 'px');
+      s.style.setProperty('--dy', (Math.sin(a) * dist * 1.15) + 'px');
+      s.style.setProperty('--rot', ((k % 2 ? 1 : -1) * (120 + k * 17)) + 'deg');
+      s.style.animationDelay = (0.22 + (k % 5) * 0.015) + 's';
+      s.style.width = (6 + (k % 3) * 2) + 'px';
+      s.style.height = (5 + (k % 2) * 2) + 'px';
+      turnConfetti.appendChild(s);
+    }
+    // 重置动画
+    phone.classList.remove('playing');
+    void phone.offsetWidth;
+    phone.classList.add('playing');
+    // 320ms 后更新右侧面板（不移动底层画面，避免闪烁）
+    window.setTimeout(function () { setChapter(toIdx, false); }, 300);
+    window.setTimeout(function () {
+      phone.classList.remove('playing');
+      playing = false;
+      playBtn.disabled = false;
+    }, 1120);
+  }
+
+  playBtn.addEventListener('click', playTurn);
+
+  document.getElementById('openPngBtn').addEventListener('click', function () {
+    window.open(CH[cur].scenePng, '_blank');
+  });
+
+  document.getElementById('assetList').innerHTML = assets.map(function (a) {
+    return '<div><code>' + a[0] + '</code><span>' + a[1] + '</span></div>';
+  }).join('');
+
+  buildTabs();
+  setChapter(0, false);
+})();
+</script>
+</body>
+</html>

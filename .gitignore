@@ -1,0 +1,16 @@
+# 测试工作产物与过程截图（仓库只保留 docs/screenshots/ 精选图）
+docs/work/
+art/v2/_src/
+art/v2/_review/
+art/v2/_review_scene/
+
+# 依赖与构建产物
+node_modules/
+dist/
+*.log
+*.tmp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+nul

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>asset-gen</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script src="artlib.js"></script>
+<script src="assets-defs.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id');
+  var a = ASSETS[id];
+  var cv = document.getElementById('cv');
+  if (!a) { document.title = 'unknown:' + id; return; }
+  var K = 2; // 2x 导出
+  cv.width = a.w * K;
+  cv.height = a.h * K;
+  cv.style.width = a.w + 'px';
+  cv.style.height = a.h + 'px';
+  var c = cv.getContext('2d');
+  c.scale(K, K);
+  a.draw(c);
+  document.title = 'ok:' + id;
+})();
+</script>
+</body>
+</html>

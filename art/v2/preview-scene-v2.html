@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>手绘投篮 v2 · 场景/UI 合成样张 390×844</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1258px; padding: 22px 24px 30px;
+    background: radial-gradient(rgba(120,90,60,.10) 1.2px, transparent 1.4px) 0 0 / 26px 26px, linear-gradient(160deg,#F3E3CC 0%,#E8D2B4 55%,#DFC5A2 100%);
+    font-family: 'Noto Sans SC','MiSans','Microsoft YaHei',sans-serif; color: #2A2F45;
+  }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 2px 16px; }
+  .sheet-head h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: 1px; }
+  .sheet-head h1 em { font-style: normal; color: #FF6B4A; }
+  .sheet-head span { font-size: 12px; font-weight: 700; color: #7A5C4C; }
+  .grid { display: grid; grid-template-columns: repeat(3, 390px); column-gap: 22px; row-gap: 24px; }
+  .sheet + .sheet { margin-top: 34px; }
+  .cell .cap { display: flex; align-items: center; gap: 8px; height: 24px; margin-bottom: 8px; font-size: 12.5px; font-weight: 900; color: #5C3E2C; letter-spacing: .4px; white-space: nowrap; overflow: hidden; }
+  .cell .cap b { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: #FF6B4A; color: #FFF8E7; font-size: 11.5px; flex: none; }
+  .cell .cap small { font-weight: 600; color: #8A6A52; font-size: 10px; margin-left: auto; }
+  .screen { width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 28px; background: #2A2F45; box-shadow: 0 14px 30px rgba(46,28,54,.32), 0 2px 0 rgba(255,255,255,.4) inset; }
+  .fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+  .abs { position: absolute; display: block; pointer-events: none; }
+  .t { position: absolute; white-space: nowrap; }
+  .dim { position: absolute; inset: 0; background: rgba(36,26,62,.56); }
+  .vign { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 42%, rgba(0,0,0,0) 55%, rgba(46,30,70,.18) 100%); pointer-events: none; }
+
+  /* 九宫格面板 */
+  .p9 { border-style: solid; border-color: transparent; background: transparent; position: absolute; }
+  .p9-paper { border-image-source: url('assets_scene/ui_panel_paper.webp'); border-image-slice: 150 150 175 150 fill; border-image-width: 58px 58px 68px 58px; border-image-repeat: stretch; }
+  .p9-gold { border-image-source: url('assets_scene/ui_card_fullclear.webp'); border-image-slice: 150 150 175 150 fill; border-image-width: 58px 58px 68px 58px; border-image-repeat: stretch; }
+  .p9-wood { border-image-source: url('assets_scene/ui_panel_wood.webp'); border-image-slice: 150 fill; border-image-width: 54px; border-image-repeat: stretch; }
+  .p9-acrylic { border-image-source: url('assets_scene/ui_panel_acrylic.webp'); border-image-slice: 140 fill; border-image-width: 44px; border-image-repeat: stretch; }
+  .b9 { border-style: solid; border-color: transparent; background: transparent; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .b9-y { border-image-source: url('assets_scene/ui_btn_primary_normal.webp'); border-image-slice: 88 108 100 108 fill; border-image-width: 42px 54px 48px 54px; border-image-repeat: stretch; }
+  .b9-c { border-image-source: url('assets_scene/ui_btn_secondary_normal.webp'); border-image-slice: 88 108 100 108 fill; border-image-width: 42px 54px 48px 54px; border-image-repeat: stretch; }
+  .b9-y-press { border-image-source: url('assets_scene/ui_btn_primary_press.webp'); border-image-slice: 88 108 100 108 fill; border-image-width: 42px 54px 48px 54px; border-image-repeat: stretch; }
+  .b9-c-press { border-image-source: url('assets_scene/ui_btn_secondary_press.webp'); border-image-slice: 88 108 100 108 fill; border-image-width: 42px 54px 48px 54px; border-image-repeat: stretch; }
+  .b9-tab-n { border-image-source: url('assets_scene/ui_tab_normal.webp'); border-image-slice: 0 100 0 100 fill; border-image-width: 0 30px 0 30px; border-image-repeat: stretch; }
+  .b9-tab-a { border-image-source: url('assets_scene/ui_tab_active.webp'); border-image-slice: 0 100 0 100 fill; border-image-width: 0 30px 0 30px; border-image-repeat: stretch; }
+  .b9-tab-l { border-image-source: url('assets_scene/ui_tab_locked.webp'); border-image-slice: 0 100 0 100 fill; border-image-width: 0 30px 0 30px; border-image-repeat: stretch; }
+
+  /* 标题页 */
+  .logo-img { left: 14px; top: 52px; width: 362px; }
+  .mascot-img { left: 62px; top: 442px; width: 266px; height: 266px; }
+  .start-img { left: 52px; top: 722px; width: 286px; }
+  .title-badge { position: absolute; left: 50%; top: 258px; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255,248,231,.86); border: 2px solid rgba(42,47,69,.14); font-size: 10.5px; font-weight: 800; color: #5C3E2C; letter-spacing: .6px; box-shadow: 0 3px 8px rgba(46,28,54,.14); }
+  .title-badge i { width: 7px; height: 7px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 0 2px rgba(255,200,61,.35); }
+  .title-foot { left: 0; right: 0; bottom: 8px; text-align: center; font-size: 9.5px; font-weight: 700; color: #FFF3D6; text-shadow: 0 1px 2px rgba(60,30,20,.55); opacity: .92; letter-spacing: 1px; }
+
+  /* 游玩 HUD */
+  .hud-title { left: 146px; top: 9px; transform: translateX(-50%); font-size: 16.5px; font-weight: 900; color: #FFF6E2; letter-spacing: .8px; text-shadow: 0 2px 0 #7A3A12, 0 4px 8px rgba(50,24,10,.35); }
+  .hud-title small { font-size: 10px; opacity: .82; font-weight: 800; margin-left: 2px; }
+  .dots { left: 50%; top: 36px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; height: 8px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,246,226,.28); box-shadow: inset 0 1px 1px rgba(60,30,10,.35); }
+  .dots i.on { background: #FFE08A; box-shadow: 0 0 0 1.5px rgba(90,50,20,.55), 0 0 5px rgba(255,210,90,.8); }
+  .dots i.now { width: 8px; height: 8px; background: #FFF6E2; box-shadow: 0 0 0 2.5px #FF6B4A, 0 0 7px rgba(255,107,74,.8); }
+  .dots b { width: 8px; }
+  .star-pill { left: 9px; top: 10px; display: flex; align-items: center; gap: 4px; height: 31px; padding: 0 10px 0 5px; border-radius: 16px; background: rgba(255,252,240,.94); border: 2px solid rgba(190,150,100,.55); box-shadow: 0 3px 0 rgba(120,70,30,.35), 0 5px 10px rgba(46,28,54,.2); font-size: 14px; font-weight: 900; color: #2A2F45; }
+  .star-pill img { width: 24px; height: 24px; }
+  .hudb { top: 9px; width: 37px; height: 37px; }
+  .hudb .base { width: 100%; height: 100%; display: block; }
+  .hudb .ico { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -54%); }
+  .fcard { left: 4px; top: 55px; width: 196px; }
+  .fcard .in { position: absolute; left: 16px; top: 25px; width: 164px; }
+  .fcard h4 { margin: 0 0 3px; font-size: 8.6px; font-weight: 900; color: #2A2F45; letter-spacing: .2px; }
+  .fcard p { margin: 0; font-size: 7.8px; font-weight: 700; color: #3D4566; line-height: 1.52; white-space: nowrap; }
+  .fcard p.g { font-weight: 600; color: #6B5A88; font-size: 7.2px; margin-top: 2px; }
+  .hint { left: 50%; bottom: 58px; transform: translateX(-50%); padding: 5px 13px; border-radius: 999px; background: rgba(255,250,238,.94); border: 2px solid rgba(190,150,100,.5); font-size: 10.5px; font-weight: 800; color: #4A3555; box-shadow: 0 3px 0 rgba(120,70,30,.24), 0 5px 10px rgba(46,28,54,.18); letter-spacing: .3px; }
+  .sweet { left: 50%; bottom: 86px; transform: translateX(-50%); font-size: 9px; font-weight: 800; color: #FFF3C2; text-shadow: 0 1px 3px rgba(50,24,10,.6); letter-spacing: .4px; }
+
+  /* 过关弹窗 */
+  .win-panel { left: 34px; top: 214px; width: 322px; height: 372px; }
+  .win-tape { left: 138px; top: 201px; width: 118px; transform: rotate(-4deg); z-index: 3; }
+  .win-ribbon { left: 82px; top: 236px; width: 226px; z-index: 2; }
+  .win-title { left: 0; right: 0; top: 266px; text-align: center; font-size: 34px; font-weight: 900; color: #FFF8E7; letter-spacing: 4px; text-shadow: 0 3px 0 #8E2411, 0 6px 10px rgba(60,20,10,.35); z-index: 3; transform: rotate(-1.5deg); }
+  .win-sub { left: 0; right: 0; top: 322px; text-align: center; font-size: 9.5px; font-weight: 800; color: #A06A3E; letter-spacing: 2px; z-index: 2; }
+  .win-stars { left: 0; right: 0; top: 342px; height: 72px; z-index: 3; }
+  .win-stars img { position: absolute; top: 6px; width: 56px; height: 56px; }
+  .win-stars img.mid { width: 66px; height: 66px; top: 0; }
+  .win-rule { left: 0; right: 0; top: 418px; text-align: center; font-size: 9px; font-weight: 700; color: rgba(61,69,102,.78); letter-spacing: .4px; z-index: 3; }
+  .win-road { left: 0; right: 0; top: 438px; display: flex; align-items: center; justify-content: center; gap: 5px; z-index: 3; font-size: 15px; font-weight: 900; color: #2A2F45; }
+  .win-road img { width: 22px; height: 22px; }
+  .win-stamp { left: 282px; top: 246px; width: 62px; transform: rotate(12deg); z-index: 4; opacity: .95; }
+  .win-btns { left: 48px; top: 496px; width: 294px; display: flex; gap: 8px; z-index: 4; }
+  .win-btns .b9 { height: 45px; font-size: 15px; font-weight: 900; color: #2A2F45; padding-bottom: 4px; }
+  .win-btns .b9.p { color: #4A2A10; }
+  .win-note { left: 0; right: 0; top: 560px; text-align: center; font-size: 9px; font-weight: 700; color: rgba(255,244,220,.8); letter-spacing: .6px; z-index: 2; }
+  .seal-inwin { left: 276px; top: 252px; width: 68px; height: 68px; transform: rotate(9deg); z-index: 4; }
+
+  /* 选关弹窗 */
+  .lv-panel { left: 22px; top: 118px; width: 346px; height: 460px; }
+  .lv-title { left: 0; right: 0; top: 142px; text-align: center; font-size: 21px; font-weight: 900; color: #2A2F45; letter-spacing: 2px; z-index: 3; }
+  .lv-title::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 96px; height: 7px; transform: translateX(-50%); border-radius: 4px; background: linear-gradient(90deg, rgba(255,200,61,0), #FFC83D 20%, #FFC83D 80%, rgba(255,200,61,0)); opacity: .85; }
+  .lv-total { left: 262px; top: 140px; display: flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 12px; background: #FFF3C4; border: 2px solid rgba(198,154,102,.65); font-size: 11px; font-weight: 900; color: #6B4A22; z-index: 4; transform: rotate(2deg); box-shadow: 0 2px 0 rgba(160,110,60,.3); }
+  .lv-tabs { left: 36px; top: 178px; width: 318px; display: flex; gap: 6px; z-index: 3; }
+  .lv-tabs .b9 { height: 27px; padding: 0 12px 0 22px; font-size: 10.5px; font-weight: 900; color: #2A2F45; flex: 1; }
+  .lv-tabs .b9.a { color: #FFF8E7; text-shadow: 0 1px 0 rgba(120,40,20,.5); }
+  .lv-tabs .b9.l { color: #6F6685; }
+  .lv-grid { left: 30px; top: 218px; width: 330px; display: grid; grid-template-columns: repeat(3, 98px); column-gap: 12px; row-gap: 10px; z-index: 3; }
+  .lcard { position: relative; width: 98px; height: 67px; }
+  .lcard > img.bg { width: 98px; height: 67px; display: block; position: absolute; left: 0; top: 0; }
+  .lcard .num { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 20px; font-weight: 900; color: #2A2F45; line-height: 1; }
+  .lcard.cur .num { top: 25px; }
+  .lcard .sts { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: -2px; height: 15px; }
+  .lcard .sts img { width: 15px; height: 15px; margin: 0 -2px; }
+  .lcard .badge { position: absolute; right: -4px; top: -8px; width: 30px; height: 33px; transform: rotate(8deg); filter: drop-shadow(0 2px 2px rgba(60,30,20,.28)); }
+  .lcard .stamp { position: absolute; right: 2px; top: 2px; width: 23px; height: 23px; transform: rotate(10deg); opacity: .92; }
+  .lcard .new { position: absolute; left: -6px; top: -8px; width: 38px; transform: rotate(-8deg); filter: drop-shadow(0 2px 2px rgba(60,30,20,.25)); }
+  .lcard .lock-b { position: absolute; left: 50%; top: 44%; width: 24px; height: 24px; transform: translate(-50%,-50%); }
+  .lv-close { left: 149px; top: 508px; width: 130px; height: 41px; font-size: 14px; font-weight: 900; color: #2A2F45; z-index: 4; padding-bottom: 4px; }
+  .lv-x { left: 322px; top: 104px; width: 40px; height: 40px; z-index: 5; }
+  .lv-tip { left: 0; right: 0; top: 594px; text-align: center; font-size: 9px; font-weight: 700; color: rgba(255,244,220,.78); letter-spacing: .5px; z-index: 2; }
+
+  /* 全通关 */
+  .fc-panel { left: 28px; top: 186px; width: 334px; height: 448px; }
+  .fc-ribbon { left: 78px; top: 168px; width: 234px; z-index: 2; }
+  .fc-title { left: 0; right: 0; top: 220px; text-align: center; font-size: 31px; font-weight: 900; color: #2A2F45; letter-spacing: 2px; z-index: 3; }
+  .fc-title i { display: block; margin: 5px auto 0; width: 150px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, rgba(255,200,61,0), #FFC83D 20%, #FFC83D 80%, rgba(255,200,61,0)); }
+  .fc-sub { left: 0; right: 0; top: 280px; text-align: center; font-size: 12px; font-weight: 800; color: rgba(42,47,69,.72); letter-spacing: 1.6px; z-index: 3; }
+  .fc-medal { left: 158px; top: 300px; width: 74px; height: 74px; z-index: 4; }
+  .fc-seals { left: 72px; top: 386px; width: 246px; display: flex; justify-content: space-between; z-index: 4; }
+  .fc-seals .s { width: 62px; text-align: center; }
+  .fc-seals img { width: 56px; height: 56px; }
+  .fc-seals span { display: block; font-size: 9px; font-weight: 800; color: rgba(42,47,69,.7); margin-top: 2px; }
+  .fc-stats { left: 0; right: 0; top: 466px; text-align: center; z-index: 3; }
+  .fc-stats .big { font-size: 20px; font-weight: 900; color: #2A2F45; }
+  .fc-stats .big b { color: #E0502F; }
+  .fc-stats .row { margin-top: 4px; font-size: 11px; font-weight: 800; color: #6B4A22; display: flex; justify-content: center; align-items: center; gap: 5px; }
+  .fc-stats .row img { width: 17px; height: 17px; }
+  .fc-btns { left: 58px; top: 532px; width: 274px; display: flex; gap: 9px; z-index: 4; }
+  .fc-btns .b9 { height: 45px; flex: 1; font-size: 15px; font-weight: 900; color: #2A2F45; padding-bottom: 4px; }
+  .fc-btns .b9.p { color: #4A2A10; }
+  .fc-note { left: 0; right: 0; top: 600px; text-align: center; font-size: 9px; font-weight: 700; color: rgba(255,244,220,.8); letter-spacing: .6px; z-index: 2; }
+
+  /* 说明卡 / 引导 / 重置 */
+  .modal-title { left: 0; right: 0; text-align: center; font-size: 21px; font-weight: 900; color: #2A2F45; letter-spacing: 1.5px; z-index: 3; }
+  .modal-sub { left: 0; right: 0; text-align: center; font-size: 12.5px; font-weight: 700; color: #4A4560; z-index: 3; line-height: 1.6; }
+  .tip-panel { left: 40px; top: 238px; width: 310px; height: 344px; }
+  .tip-icon { left: 155px; top: 268px; width: 80px; height: 80px; z-index: 4; }
+  .tip-title { top: 360px; }
+  .tip-body { top: 398px; }
+  .tip-formula { left: 72px; top: 448px; width: 246px; height: 44px; border-radius: 12px; background: rgba(255,250,238,.82); border: 2px solid rgba(198,154,102,.5); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #2F5A80; z-index: 3; letter-spacing: .5px; }
+  .tip-btn { left: 132px; top: 510px; width: 126px; height: 44px; font-size: 14px; font-weight: 900; color: #4A2A10; z-index: 4; padding-bottom: 4px; }
+
+  .guide-panel { left: 40px; top: 176px; width: 310px; height: 468px; }
+  .guide-title { top: 200px; }
+  .guide-sub { top: 236px; font-size: 11px; color: #8A6A52; }
+  .guide-row { position: absolute; left: 62px; width: 266px; height: 88px; display: flex; align-items: center; gap: 12px; z-index: 3; }
+  .guide-row img { width: 68px; height: 68px; flex: none; }
+  .guide-row .tx b { display: block; font-size: 15px; font-weight: 900; color: #2A2F45; margin-bottom: 3px; }
+  .guide-row .tx span { display: block; font-size: 10.5px; font-weight: 700; color: #6B5A88; line-height: 1.45; white-space: normal; }
+  .guide-row .no { position: absolute; left: -26px; width: 22px; height: 22px; border-radius: 50%; background: #FF6B4A; color: #FFF8E7; font-size: 12px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 2px 0 rgba(140,50,20,.4); }
+  .guide-btn { left: 122px; top: 578px; width: 146px; height: 46px; font-size: 15px; font-weight: 900; color: #4A2A10; z-index: 4; padding-bottom: 4px; }
+
+  .reset-panel { left: 38px; top: 286px; width: 314px; height: 264px; }
+  .reset-title { top: 328px; }
+  .reset-body { top: 378px; font-size: 12px; }
+  .reset-warn { left: 0; right: 0; top: 412px; text-align: center; font-size: 10.5px; font-weight: 800; color: #C9431F; letter-spacing: .6px; z-index: 3; }
+  .reset-btns { left: 66px; top: 458px; width: 258px; display: flex; gap: 9px; z-index: 4; }
+  .reset-btns .b9 { height: 46px; flex: 1; font-size: 14.5px; font-weight: 900; color: #2A2F45; padding-bottom: 4px; }
+  .reset-btns .b9.p { color: #4A2A10; }
+</style>
+</head>
+<body>
+
+<div class="sheet" id="sheet1">
+  <div class="sheet-head">
+    <h1>手绘投篮 <em>·</em> v2 场景/UI 合成样张 <em>·</em> 页 1/2 · 标题与三章游玩</h1>
+    <span>390×844 · 2x 输出 · 逻辑宽 600 · 精致治愈系校园插画</span>
+  </div>
+  <div class="grid">
+
+    <!-- 1 标题 -->
+    <div class="cell">
+      <div class="cap"><b>1</b> 标题页 <small>title_bg + title_fg + title_logo + title_mascot + btn_start</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_title_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_title_fg_tall.png">
+        <div class="vign"></div>
+        <img class="abs logo-img" src="assets_scene/title_logo.webp">
+        <div class="title-badge"><i></i> 3 章 · 15 关 · 物理真的算给你看</div>
+        <img class="abs mascot-img" src="assets_scene/title_mascot.webp">
+        <img class="abs start-img" src="assets_scene/ui_btn_start.webp">
+        <div class="t title-foot">— 点击开始，开启今天的课间投篮 —</div>
+      </div>
+    </div>
+
+    <!-- 2 第1章 1-2 -->
+    <div class="cell">
+      <div class="cap"><b>2</b> 第1章 · 数学本 1-2 <small>bg_ch1 + fg + 书本墙 + 篮架 + 公式卡</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_fg_tall.png">
+        <img class="abs" src="assets_scene/el_hoop_pole.webp" style="left:366px;top:526px;width:27px;height:268px;">
+        <img class="abs" src="assets_scene/el_hoop_top.webp" style="left:273px;top:429px;width:143px;">
+        <img class="abs" src="assets_scene/el_wall_static_1.webp" style="left:164px;bottom:48px;width:40px;height:80px;">
+        <img class="abs" src="assets_scene/el_block_1.webp" style="left:223px;top:358px;width:68px;height:57px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:132px;top:404px;width:36px;height:36px;">
+        <img class="abs" src="assets_char/char_idle_a.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <img class="abs" src="assets_char/ball.webp" style="left:126px;top:660px;width:40px;height:40px;">
+        <img class="abs" src="assets_scene/el_floor_1.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="abs" style="left:0;bottom:49px;width:390px;height:14px;background:linear-gradient(180deg, rgba(42,21,53,0), rgba(42,21,53,.25));"></div>
+        <div class="vign"></div>
+        <!-- HUD -->
+        <div class="star-pill"><img src="assets_scene/ui_star_gold.webp">1/2</div>
+        <div class="t hud-title">数学本 <small>· 第 2 关</small></div>
+        <div class="dots"><i class="on"></i><i class="now"></i><i></i><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>
+        <div class="abs hudb" style="right:139px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_restart.webp"></div>
+        <div class="abs hudb" style="right:95px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_sound_on.webp"></div>
+        <div class="abs hudb" style="right:51px"><img class="base" src="assets_scene/ui_hud_btn_active.webp"><img class="ico" src="assets_scene/ui_icon_formula_on.webp"></div>
+        <div class="abs hudb" style="right:7px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_levels.webp"></div>
+        <!-- 公式卡 -->
+        <img class="abs fcard" src="assets_scene/ui_formula_panel.webp">
+        <div class="fcard"><div class="in">
+          <h4>抛体运动 · 实时弹道</h4>
+          <p>x = x0 + v0·cosθ·t</p>
+          <p>y = y0 + v0·sinθ·t − ½gt²</p>
+          <p>撞墙弹回：v_x' = −e·v_x</p>
+          <p class="g">g = 1700 px/s² · 重力恒定</p>
+        </div></div>
+        <div class="t hint">按住并向后拖动 · 松手投篮</div>
+      </div>
+    </div>
+
+    <!-- 3 第2章 2-1 移动墙 -->
+    <div class="cell">
+      <div class="cap"><b>3</b> 第2章 · 美术本 2-1 <small>方格画纸 + 画具 + 移动画屏/轨道</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_fg_tall.png">
+        <!-- 滑轨 + 移动画屏（虚影 + 本体） -->
+        <img class="abs" src="assets_scene/el_rail_2.webp" style="left:194px;bottom:122px;width:160px;height:18px;opacity:.95;">
+        <img class="abs" src="assets_scene/el_wall_move_2.webp" style="left:224px;bottom:48px;width:40px;height:80px;opacity:.26;">
+        <img class="abs" src="assets_scene/el_wall_move_2.webp" style="left:256px;bottom:48px;width:40px;height:80px;">
+        <!-- 篮架 -->
+        <img class="abs" src="assets_scene/el_hoop_pole_2.webp" style="left:366px;top:526px;width:27px;height:268px;">
+        <img class="abs" src="assets_scene/el_hoop_top_2.webp" style="left:273px;top:429px;width:143px;">
+        <!-- 悬空颜料盒 -->
+        <img class="abs" src="assets_scene/el_block_2.webp" style="left:224px;top:352px;width:68px;height:57px;">
+        <!-- 风扇 + 风带 -->
+        <img class="abs" src="assets_scene/el_wind_ribbon_right.webp" style="left:310px;top:600px;width:150px;height:44px;opacity:.78;">
+        <img class="abs" src="assets_scene/el_fan_2_right.webp" style="left:300px;top:678px;width:64px;height:64px;">
+        <!-- 星星 -->
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:132px;top:398px;width:36px;height:36px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:262px;top:332px;width:32px;height:32px;">
+        <!-- 角色 + 球 -->
+        <img class="abs" src="assets_char/char_draw_2.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <img class="abs" src="assets_char/ball.webp" style="left:118px;top:662px;width:40px;height:40px;">
+        <img class="abs" src="assets_scene/el_floor_2.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="abs" style="left:0;bottom:49px;width:390px;height:14px;background:linear-gradient(180deg, rgba(42,21,53,0), rgba(42,21,53,.25));"></div>
+        <div class="vign"></div>
+        <div class="star-pill"><img src="assets_scene/ui_star_gold.webp">0/3</div>
+        <div class="t hud-title">美术本 <small>· 第 1 关</small></div>
+        <div class="dots"><i class="now"></i><i></i><i></i><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>
+        <div class="abs hudb" style="right:139px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_restart.webp"></div>
+        <div class="abs hudb" style="right:95px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_sound_on.webp"></div>
+        <div class="abs hudb" style="right:51px"><img class="base" src="assets_scene/ui_hud_btn_active.webp"><img class="ico" src="assets_scene/ui_icon_formula_on.webp"></div>
+        <div class="abs hudb" style="right:7px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_levels.webp"></div>
+        <img class="abs fcard" src="assets_scene/ui_formula_panel.webp">
+        <div class="fcard"><div class="in">
+          <h4>抛体运动 · 实时弹道</h4>
+          <p>x = x0 + v0·cosθ·t</p>
+          <p>y = y0 + v0·sinθ·t − ½gt²</p>
+          <p>画屏会横移：看准空当再出手</p>
+          <p class="g">g = 1700 px/s² · 重力恒定</p>
+        </div></div>
+        <div class="t hint">看准虚线 × 再松手</div>
+      </div>
+    </div>
+
+    <!-- 4 第3章 3-1 -->
+    <div class="cell">
+      <div class="cap"><b>4</b> 第3章 · 自然本 3-1 <small>田字格自然笔记 + 绿植/风铃 + 双扇风带</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_fg_tall.png">
+        <img class="abs" src="assets_scene/el_hoop_pole_3.webp" style="left:366px;top:526px;width:27px;height:268px;">
+        <img class="abs" src="assets_scene/el_hoop_top_3.webp" style="left:273px;top:429px;width:143px;">
+        <img class="abs" src="assets_scene/el_wind_ribbon_right.webp" style="left:208px;top:576px;width:150px;height:44px;opacity:.72;">
+        <img class="abs" src="assets_scene/el_fan_3_right.webp" style="left:154px;top:666px;width:60px;height:60px;">
+        <img class="abs" src="assets_scene/el_wind_ribbon_left.webp" style="left:270px;top:352px;width:140px;height:41px;opacity:.66;">
+        <img class="abs" src="assets_scene/el_wall_move_3.webp" style="left:272px;bottom:48px;width:40px;height:80px;">
+        <img class="abs" src="assets_scene/el_rail_3.webp" style="left:214px;bottom:122px;width:158px;height:17px;opacity:.95;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:130px;top:404px;width:34px;height:34px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:258px;top:322px;width:36px;height:36px;">
+        <img class="abs" src="assets_char/char_idle_a.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <img class="abs" src="assets_char/ball.webp" style="left:126px;top:658px;width:40px;height:40px;">
+        <img class="abs" src="assets_scene/el_floor_3.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="abs" style="left:0;bottom:49px;width:390px;height:14px;background:linear-gradient(180deg, rgba(42,21,53,0), rgba(42,21,53,.25));"></div>
+        <div class="vign"></div>
+        <div class="star-pill"><img src="assets_scene/ui_star_gold.webp">2/3</div>
+        <div class="t hud-title">自然本 <small>· 第 1 关</small></div>
+        <div class="dots"><i class="on"></i><i class="now"></i><i></i><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>
+        <div class="abs hudb" style="right:139px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_restart.webp"></div>
+        <div class="abs hudb" style="right:95px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_sound_on.webp"></div>
+        <div class="abs hudb" style="right:51px"><img class="base" src="assets_scene/ui_hud_btn_active.webp"><img class="ico" src="assets_scene/ui_icon_formula_on.webp"></div>
+        <div class="abs hudb" style="right:7px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_levels.webp"></div>
+        <img class="abs fcard" src="assets_scene/ui_formula_panel.webp">
+        <div class="fcard"><div class="in">
+          <h4>抛体运动 · 风带加速</h4>
+          <p>x = x0 + v0·cosθ·t + ½a风·t²</p>
+          <p>y = y0 + v0·sinθ·t − ½gt²</p>
+          <p>风带内：a风 = +240 px/s²</p>
+          <p class="g">g = 1700 px/s² · 出风带即停</p>
+        </div></div>
+        <div class="t hint">借一阵风 · 把球送进高处的筐</div>
+      </div>
+    </div>
+
+    <!-- 5 第1章 1-4 方块 + 移动篮筐 -->
+    <div class="cell">
+      <div class="cap"><b>5</b> 第1章 1-4 方块/移动篮筐 <small>el_block_1 + el_hoop_glow + 呼吸光圈</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_fg_tall.png">
+        <img class="abs" src="assets_scene/el_hoop_glow.webp" style="left:252px;top:380px;width:168px;height:95px;opacity:.78;">
+        <img class="abs" src="assets_scene/el_hoop_pole.webp" style="left:366px;top:488px;width:27px;height:305px;">
+        <img class="abs" src="assets_scene/el_hoop_top.webp" style="left:273px;top:391px;width:143px;">
+        <img class="abs" src="assets_scene/el_block_1.webp" style="left:178px;top:336px;width:68px;height:57px;">
+        <img class="abs" src="assets_scene/el_block_1.webp" style="left:178px;top:336px;width:68px;height:57px;opacity:.18;transform:translate(0,-10px) scale(1.04);">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:122px;top:404px;width:34px;height:34px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:244px;top:276px;width:34px;height:34px;">
+        <img class="abs" src="assets_char/char_watch.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <img class="abs" src="assets_char/ball.webp" style="left:128px;top:648px;width:40px;height:40px;">
+        <img class="abs" src="assets_scene/el_floor_1.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="abs" style="left:0;bottom:49px;width:390px;height:14px;background:linear-gradient(180deg, rgba(42,21,53,0), rgba(42,21,53,.25));"></div>
+        <div class="vign"></div>
+        <div class="star-pill"><img src="assets_scene/ui_star_gold.webp">1/3</div>
+        <div class="t hud-title">数学本 <small>· 第 4 关</small></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="now"></i><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>
+        <div class="abs hudb" style="right:139px"><img class="base" src="assets_scene/ui_hud_btn_press.webp"><img class="ico" src="assets_scene/ui_icon_restart.webp"></div>
+        <div class="abs hudb" style="right:95px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_sound_on.webp"></div>
+        <div class="abs hudb" style="right:51px"><img class="base" src="assets_scene/ui_hud_btn_active.webp"><img class="ico" src="assets_scene/ui_icon_formula_on.webp"></div>
+        <div class="abs hudb" style="right:7px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_levels.webp"></div>
+        <img class="abs fcard" src="assets_scene/ui_formula_panel.webp">
+        <div class="fcard"><div class="in">
+          <h4>抛体运动 · 实时弹道</h4>
+          <p>x = x0 + v0·cosθ·t</p>
+          <p>y = y0 + v0·sinθ·t − ½gt²</p>
+          <p>头顶有方块：弧线压低一点</p>
+          <p class="g">篮筐上下呼吸 · 看准相位出手</p>
+        </div></div>
+        <div class="t hint">方块会挡住高抛 · 篮筐在上下呼吸</div>
+      </div>
+    </div>
+
+    <!-- 6 第3章 3-3 高筐 + 双风 -->
+    <div class="cell">
+      <div class="cap"><b>6</b> 第3章 3-3 高筐 + 双风 <small>自然本 + 标本盒 + 反向风带</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_fg_tall.png">
+        <img class="abs" src="assets_scene/el_hoop_glow.webp" style="left:252px;top:330px;width:168px;height:95px;opacity:.7;">
+        <img class="abs" src="assets_scene/el_hoop_pole_3.webp" style="left:366px;top:414px;width:27px;height:379px;">
+        <img class="abs" src="assets_scene/el_hoop_top_3.webp" style="left:273px;top:317px;width:143px;">
+        <img class="abs" src="assets_scene/el_block_3.webp" style="left:196px;top:382px;width:68px;height:57px;">
+        <img class="abs" src="assets_scene/el_fan_3_right.webp" style="left:132px;top:630px;width:58px;height:58px;">
+        <img class="abs" src="assets_scene/el_wind_ribbon_right.webp" style="left:176px;top:608px;width:150px;height:44px;opacity:.72;">
+        <img class="abs" src="assets_scene/el_wind_ribbon_left.webp" style="left:286px;top:474px;width:140px;height:41px;opacity:.64;">
+        <img class="abs" src="assets_scene/el_fan_3_left.webp" style="left:392px;top:526px;width:58px;height:58px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:122px;top:396px;width:34px;height:34px;">
+        <img class="abs" src="assets_scene/ui_star_gold.webp" style="left:266px;top:262px;width:34px;height:34px;">
+        <img class="abs" src="assets_char/char_draw_3.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <img class="abs" src="assets_char/ball.webp" style="left:122px;top:650px;width:40px;height:40px;">
+        <img class="abs" src="assets_scene/el_floor_3.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="abs" style="left:0;bottom:49px;width:390px;height:14px;background:linear-gradient(180deg, rgba(42,21,53,0), rgba(42,21,53,.25));"></div>
+        <div class="vign"></div>
+        <div class="star-pill"><img src="assets_scene/ui_star_gold.webp">2/3</div>
+        <div class="t hud-title">自然本 <small>· 第 3 关</small></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i></i><b></b><i class="now"></i><i></i><i></i><b></b><i></i><i></i></div>
+        <div class="abs hudb" style="right:139px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_restart.webp"></div>
+        <div class="abs hudb" style="right:95px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_sound_on.webp"></div>
+        <div class="abs hudb" style="right:51px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_formula_off.webp"></div>
+        <div class="abs hudb" style="right:7px"><img class="base" src="assets_scene/ui_hud_btn_normal.webp"><img class="ico" src="assets_scene/ui_icon_levels.webp"></div>
+        <div class="t hint">先借右风 · 再让左风把球托高</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sheet" id="sheet2">
+  <div class="sheet-head">
+    <h1>手绘投篮 <em>·</em> v2 场景/UI 合成样张 <em>·</em> 页 2/2 · 弹窗与面板体系</h1>
+    <span>纸卡 / 亚克力 / 木牌 · 按钮三态 · 印章与奖状</span>
+  </div>
+  <div class="grid">
+
+    <!-- 7 过关弹窗 -->
+    <div class="cell">
+      <div class="cap"><b>7</b> 过关弹窗「进啦!」 <small>纸卡 + 胶带/丝带 + 糖果星 + 三态按钮 + 印章</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_fg_tall.png">
+        <img class="abs" src="assets_scene/el_floor_1.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <img class="abs" src="assets_char/char_celebrate_a.webp" style="left:24px;bottom:48px;width:120px;height:125px;">
+        <div class="dim"></div>
+        <div class="p9 p9-paper win-panel"></div>
+        <img class="abs win-tape" src="assets_scene/ui_tape_coral.webp">
+        <img class="abs win-ribbon" src="assets_scene/ui_ribbon_coral.webp">
+        <div class="t win-title">进啦!</div>
+        <div class="t win-sub">数学本 · 第 1 关</div>
+        <div class="abs win-stars">
+          <img src="assets_scene/ui_star_gold.webp" style="left:76px;transform:rotate(-9deg)">
+          <img class="mid" src="assets_scene/ui_star_gold.webp" style="left:162px;">
+          <img src="assets_scene/ui_star_gold.webp" style="left:256px;transform:rotate(8deg)">
+        </div>
+        <img class="abs win-stamp" src="assets_scene/ui_stamp_cleared.webp">
+        <div class="t win-rule">一发入魂 ★★★ · 两球 ★★ · 更多 ★</div>
+        <div class="abs win-road"><img src="assets_scene/ui_star_gold.webp">路上的星星 2/2</div>
+        <div class="abs win-btns">
+          <div class="b9 b9-c" style="width:88px">重玩</div>
+          <div class="b9 b9-c-press" style="width:88px">选关</div>
+          <div class="b9 b9-y p" style="width:102px">下一关</div>
+        </div>
+        <div class="t win-note">— 点击「下一关」继续挑战 · 课间 10 分钟 —</div>
+      </div>
+    </div>
+
+    <!-- 8 选关弹窗 -->
+    <div class="cell">
+      <div class="cap"><b>8</b> 选关弹窗「选择笔记本」 <small>标签三态 + 卡片四态 + 完美/新纪录/锁徽章</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_fg_tall.png">
+        <div class="dim"></div>
+        <div class="p9 p9-paper lv-panel"></div>
+        <div class="t lv-title">选择笔记本</div>
+        <div class="abs lv-total"><img src="assets_scene/ui_star_gold.webp" style="width:14px;height:14px"> 17/45</div>
+        <img class="abs lv-x" src="assets_scene/ui_btn_close.webp">
+        <div class="abs lv-tabs">
+          <div class="b9 b9-tab-a a">数学本</div>
+          <div class="b9 b9-tab-n">美术本</div>
+          <div class="b9 b9-tab-l l">自然本</div>
+        </div>
+        <div class="abs lv-grid">
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_cleared.webp">
+            <img class="badge" src="assets_scene/ui_badge_perfect.webp">
+            <div class="num">1</div>
+            <div class="sts"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_gold.webp"></div>
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_cleared.webp">
+            <img class="stamp" src="assets_scene/ui_stamp_cleared.webp">
+            <div class="num">2</div>
+            <div class="sts"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_empty.webp"></div>
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_cleared.webp">
+            <img class="new" src="assets_scene/ui_badge_new.webp">
+            <div class="num">3</div>
+            <div class="sts"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_gold.webp"></div>
+          </div>
+          <div class="lcard cur">
+            <img class="bg" src="assets_scene/ui_level_card_current.webp">
+            <div class="num">4</div>
+            <div class="sts"><img src="assets_scene/ui_star_gold.webp"><img src="assets_scene/ui_star_empty.webp"><img src="assets_scene/ui_star_empty.webp"></div>
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_playable.webp">
+            <div class="num">5</div>
+            <div class="sts"><img src="assets_scene/ui_star_empty.webp"><img src="assets_scene/ui_star_empty.webp"><img src="assets_scene/ui_star_empty.webp"></div>
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_locked.webp">
+            <img class="lock-b" src="assets_scene/ui_badge_lock.webp">
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_locked.webp">
+            <img class="lock-b" src="assets_scene/ui_badge_lock.webp">
+          </div>
+          <div class="lcard">
+            <img class="bg" src="assets_scene/ui_level_card_locked.webp">
+            <img class="lock-b" src="assets_scene/ui_badge_lock.webp">
+          </div>
+          <div class="lcard" style="border:2px dashed rgba(120,108,140,.55);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#6F6685;font-size:9px;font-weight:800;background:rgba(255,250,238,.35);">
+            <img src="assets_scene/ui_star_empty.webp" style="width:24px;height:24px;opacity:.65;">
+            <span>待续 · 新本子</span>
+          </div>
+        </div>
+        <div class="abs lv-close b9 b9-c">返回</div>
+        <div class="t lv-tip">— 锁定关卡需先通关上一关；跨章自动翻页 —</div>
+      </div>
+    </div>
+
+    <!-- 9 全通关 -->
+    <div class="cell">
+      <div class="cap"><b>9</b> 全通关奖状「全部通关!」 <small>金边纸卡 + 毕业章 + 三章印章 + 丝带</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_fg_tall.png">
+        <div class="dim"></div>
+        <div class="p9 p9-gold fc-panel"></div>
+        <img class="abs fc-ribbon" src="assets_scene/ui_ribbon_gold.webp">
+        <div class="t fc-title">全部通关!<i></i></div>
+        <div class="t fc-sub">三本笔记，都写满了</div>
+        <img class="abs fc-medal" src="assets_scene/ui_medal_graduation.webp">
+        <div class="abs fc-seals">
+          <div class="s"><img src="assets_scene/ui_seal_math.webp"><span>数学课</span></div>
+          <div class="s"><img src="assets_scene/ui_seal_art.webp"><span>美术课</span></div>
+          <div class="s"><img src="assets_scene/ui_seal_nature.webp"><span>自然课</span></div>
+        </div>
+        <div class="t fc-stats">
+          <div class="big">总评星 <b>45/45</b></div>
+          <div class="row"><img src="assets_scene/ui_star_gold.webp"> 总路星 40/40</div>
+        </div>
+        <div class="abs fc-btns">
+          <div class="b9 b9-c">重玩</div>
+          <div class="b9 b9-y p">选关</div>
+        </div>
+        <div class="t fc-note">— 三本笔记，一条弧线都没落下 · 毕业快乐 —</div>
+      </div>
+    </div>
+
+    <!-- 10 机制说明卡 -->
+    <div class="cell">
+      <div class="cap"><b>10</b> 机制说明卡「风带来了」 <small>亚克力面板 + ui_tip_wind + 主按钮</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch2_fg_tall.png">
+        <img class="abs" src="assets_scene/el_floor_2.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="dim"></div>
+        <div class="p9 p9-acrylic tip-panel"></div>
+        <img class="abs" src="assets_scene/ui_tape_mint.webp" style="left:142px;top:222px;width:106px;transform:rotate(-3deg);z-index:4;">
+        <img class="abs tip-icon" src="assets_scene/ui_tip_wind.webp">
+        <div class="t modal-title tip-title">风带来了</div>
+        <div class="t modal-sub tip-body">风带里的球会被轻轻推着走，<br>方向看风扇的箭头。</div>
+        <div class="abs tip-formula">x = x0 + v0·cosθ·t + ½·a风·t²</div>
+        <div class="abs tip-btn b9 b9-y">知道了</div>
+        <img class="abs" src="assets_scene/ui_btn_close.webp" style="left:322px;top:222px;width:38px;height:38px;z-index:5;">
+      </div>
+    </div>
+
+    <!-- 11 引导 -->
+    <div class="cell">
+      <div class="cap"><b>11</b> 新手引导「三步上手」 <small>纸卡 + 三步图示 + 主按钮</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch1_fg_tall.png">
+        <img class="abs" src="assets_scene/el_floor_1.webp" style="left:0;bottom:0;width:390px;height:51px;">
+        <div class="dim"></div>
+        <div class="p9 p9-paper guide-panel"></div>
+        <img class="abs" src="assets_scene/ui_tape_sun.webp" style="left:144px;top:160px;width:102px;transform:rotate(-2deg);z-index:4;">
+        <div class="t modal-title guide-title">三步上手</div>
+        <div class="t modal-sub guide-sub">跟着小橘，第一次投篮很简单</div>
+        <div class="abs guide-row" style="top:256px;">
+          <span class="no">1</span><img src="assets_scene/ui_guide_hold.webp">
+          <div class="tx"><b>按住空白处</b><span>在球场空白区按住，准备拉弓</span></div>
+        </div>
+        <div class="abs guide-row" style="top:352px;">
+          <span class="no">2</span><img src="assets_scene/ui_guide_pull.webp">
+          <div class="tx"><b>向后拖到 78%</b><span>力度条到甜点刻度，方向对准篮筐</span></div>
+        </div>
+        <div class="abs guide-row" style="top:448px;">
+          <span class="no">3</span><img src="assets_scene/ui_guide_shoot.webp">
+          <div class="tx"><b>松手投篮</b><span>松手出手，看弧线落进篮筐</span></div>
+        </div>
+        <div class="abs guide-btn b9 b9-y">我知道了</div>
+      </div>
+    </div>
+
+    <!-- 12 重置确认 -->
+    <div class="cell">
+      <div class="cap"><b>12</b> 重置确认「重置进度？」 <small>木牌面板 + 次按钮/主按钮 + 图标按钮</small></div>
+      <div class="screen">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_tall.png">
+        <img class="abs fill" src="_src/scene/png_mock/mock_ch3_fg_tall.png">
+        <div class="dim"></div>
+        <div class="p9 p9-wood reset-panel"></div>
+        <div class="t modal-title reset-title">重置进度？</div>
+        <div class="t modal-sub reset-body">关卡评星、路上星星和引导记录都会清空</div>
+        <div class="t reset-warn">此操作不可撤销</div>
+        <div class="abs reset-btns">
+          <div class="b9 b9-c">取消</div>
+          <div class="b9 b9-y p">确认重置</div>
+        </div>
+        <img class="abs" src="assets_scene/ui_btn_close.webp" style="left:326px;top:270px;width:38px;height:38px;z-index:5;">
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
